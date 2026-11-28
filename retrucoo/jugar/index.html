@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>RETRUCOO! · Jugar</title>
+  <meta name="description" content="RETRUCOO!, el truco venezolano. Juega gratis en tu navegador o en iPhone contra los compadres o en línea con tus panas.">
+  <meta name="theme-color" content="#0B1020">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="RETRUCOO!">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { margin: 0; height: 100%; background: #070a18; overscroll-behavior: none; overflow: hidden; touch-action: none; }
+    body { background: radial-gradient(1200px 700px at 50% 0%, #1b2a6b 0%, #070a18 60%) fixed, #070a18; }
+    #game { position: fixed; inset: 0; background: #0B1020; }
+    #unity-canvas { width: 100%; height: 100%; display: block; background: #0B1020; outline: none; }
+    @media (min-width: 640px) and (min-height: 560px) {
+      #game { inset: auto; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        height: min(94vh, 932px); width: min(calc(min(94vh, 932px) * 0.4625), 430px);
+        border-radius: 34px; overflow: hidden; box-shadow: 0 0 0 10px #10131f, 0 0 0 12px #2b6cff55, 0 30px 90px rgba(29,123,255,.35); }
+    }
+    #vrf-loader { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+      background: radial-gradient(circle at 50% 35%, #1a2a5a 0%, #0B1020 70%); color: #eef2ff; font-family: system-ui, sans-serif; z-index: 10; transition: opacity .4s; }
+    #vrf-loader img { width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 0 0 4px #ffc83d, 0 18px 50px rgba(255,200,61,.25); animation: vrf-b 1.4s ease-in-out infinite; }
+    #vrf-loader .bar { width: 200px; height: 8px; border-radius: 8px; background: rgba(255,255,255,.12); overflow: hidden; }
+    #vrf-loader .bar i { display: block; height: 100%; width: 0%; border-radius: 8px; background: linear-gradient(90deg, #ffc83d, #1d4fd8, #e8312b); transition: width .2s; }
+    #vrf-loader small { opacity: .6; letter-spacing: .12em; font-size: 11px; text-transform: uppercase; }
+    #vrf-loader p { margin: 0; font-size: 14px; opacity: .8; }
+    @keyframes vrf-b { 50% { transform: translateY(-8px) scale(1.03); } }
+    #ios-tip { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 20; display: none; align-items: center; gap: 12px;
+      padding: 12px 14px; border-radius: 16px; background: rgba(10,14,36,.94); color: #eef2ff; font: 14px/1.35 system-ui, sans-serif; box-shadow: 0 10px 40px rgba(0,0,0,.5), 0 0 0 1px rgba(77,163,255,.35); }
+    #ios-tip b { color: #ffc83d; }
+    #ios-tip button { flex: none; margin-left: auto; background: none; border: 0; color: #9aa8cc; font-size: 22px; padding: 4px 6px; }
+  </style>
+</head>
+<body>
+  <div id="game"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
+  <div id="vrf-loader">
+    <img src="icons/Icon-512.png" alt="RETRUCOO!">
+    <div class="bar"><i id="vrf-bar"></i></div>
+    <p id="vrf-msg">Barajando las cartas…</p>
+    <small>Visual Rocket Flyer Games</small>
+  </div>
+  <div id="ios-tip" role="note">
+    <span>Para guardar tu progreso, toca <b>Compartir</b> y luego <b>Agregar a pantalla de inicio</b>.</span>
+    <button aria-label="Cerrar">×</button>
+  </div>
+  <script>
+    (function () {
+      var canvas = document.getElementById('unity-canvas');
+      var bar = document.getElementById('vrf-bar');
+      var config = {
+        dataUrl: "Build/8f9e1e2f78d931a42ee08196ef03c06d.data.unityweb",
+        frameworkUrl: "Build/9fb50e0287db2d54be647a518be368e7.framework.js.unityweb",
+        codeUrl: "Build/b2ef8e491e654142b3d34d591c10129e.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "Visual Rocket Flyer",
+        productName: "RETRUCOO!",
+        productVersion: "1.0.2",
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+        showBanner: function (msg, type) { if (type === 'error') document.getElementById('vrf-msg').textContent = msg; }
+      };
+      var script = document.createElement('script');
+      script.src = "Build/dda68fabdc5f5d1d75c725072402b9dc.loader.js";
+      script.onload = function () {
+        createUnityInstance(canvas, config, function (p) { bar.style.width = Math.round(p * 100) + '%'; })
+          .then(function () {
+            var l = document.getElementById('vrf-loader');
+            l.style.opacity = '0'; setTimeout(function () { l.remove(); }, 450);
+            showIosTip();
+          })
+          .catch(function (e) { document.getElementById('vrf-msg').textContent = 'No se pudo cargar el juego. Recarga la página.'; console.error(e); });
+      };
+      document.body.appendChild(script);
+
+      function showIosTip() {
+        var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var standalone = window.navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+        if (!ios || standalone) return;
+        var key = 'vrf_ios_tip_retrucoo', today = new Date().toDateString();
+        try { if (localStorage.getItem(key) === today) return; } catch (e) {}
+        var tip = document.getElementById('ios-tip');
+        function hide() { tip.style.display = 'none'; try { localStorage.setItem(key, today); } catch (e) {} }
+        tip.querySelector('button').onclick = hide;
+        setTimeout(function () { tip.style.display = 'flex'; setTimeout(hide, 12000); }, 2500);
+      }
+    })();
+  </script>
+</body>
+</html>
