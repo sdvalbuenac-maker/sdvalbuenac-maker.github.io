@@ -10,16 +10,19 @@
   if (cv && cv.getContext) {
     var ctx = cv.getContext('2d'), W, H, DPR, stars = [], shoots = [], mx = 0, my = 0, t0 = performance.now();
     function resize() {
-      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      DPR = Math.min(window.devicePixelRatio || 1, 1.5);
       W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR;
-      var n = Math.round((innerWidth * innerHeight) / 2600);
+      var n = Math.min(600, Math.round((innerWidth * innerHeight) / 2600));
       stars = [];
       for (var i = 0; i < n; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, z: Math.random() * .9 + .1, tw: Math.random() * 6.28, c: Math.random() < .12 ? '#7fc3ff' : (Math.random() < .05 ? '#ffd27a' : '#ffffff') });
     }
-    resize(); addEventListener('resize', resize);
+    resize(); var rT; var lw = innerWidth, lh = innerHeight; addEventListener('resize', function () { if (innerWidth === lw && Math.abs(innerHeight - lh) < 160) return; lw = innerWidth; lh = innerHeight; clearTimeout(rT); rT = setTimeout(resize, 150); });
     addEventListener('mousemove', function (e) { mx = (e.clientX / innerWidth - .5); my = (e.clientY / innerHeight - .5); });
     var scrollY0 = 0; addEventListener('scroll', function () { scrollY0 = scrollY; }, { passive: true });
+    var last = 0;
     function frame(now) {
+      if (now - last < 32) { requestAnimationFrame(frame); return; } // ~30 fps es suficiente para estrellas
+      last = now;
       var t = (now - t0) / 1000;
       ctx.clearRect(0, 0, W, H);
       for (var i = 0; i < stars.length; i++) {

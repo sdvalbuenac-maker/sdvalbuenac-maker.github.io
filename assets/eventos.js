@@ -1,5 +1,10 @@
 // Sección Kit de Eventos: pestañas por tipo de evento y cuenta regresiva de muestra.
 (function () {
+  // Pausa las animaciones del banner y de la sección cuando no están en pantalla.
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('ev-off', !e.isIntersecting); }); }, { rootMargin: '120px' });
+    document.querySelectorAll('.ev-promo, #eventos').forEach(function (el) { io.observe(el); });
+  }
   var sec = document.getElementById('eventos');
   if (!sec) return;
   var tabs = sec.querySelectorAll('.ev-tab');
