@@ -48,6 +48,30 @@ label.l{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
 .hidden{display:none!important}
 .sec-pill{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
 @media(max-width:560px){.row2{grid-template-columns:1fr}.dqr{float:none;margin:0 auto 10px}}
+.types{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:4px}
+.types button{padding:12px 4px 10px;border-radius:18px;background:#FCF8F5;box-shadow:0 0 0 2px #F1E4EA inset;font-weight:600;font-size:12.5px;transition:.2s}
+.types button span{display:block;font-size:28px;margin-bottom:4px}
+.types button.sel{background:linear-gradient(160deg,#FFF6E3,#FDEFF5);box-shadow:0 0 0 3px var(--gold);transform:translateY(-2px)}
+@media(max-width:560px){.types{grid-template-columns:repeat(3,1fr)}}
+.qe{border-radius:18px;background:#FCF8F5;padding:14px;margin-top:10px;box-shadow:0 0 0 1px #F1E4EA inset}
+.qe.lock{opacity:.6}
+.qe .qh{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.qe .qh b{font-family:var(--round);font-size:16px}
+.qe .kb{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:#fff;box-shadow:0 0 0 1px #EADFE6 inset}
+.qe .kb.trivia{color:#C2456A}.qe .kb.poll{color:#2F7FE0}.qe .kb.guess{color:#B07A12}.qe .kb.tap{color:#7E55E0}.qe .kb.wall{color:#1FA872}
+.qe .pers{font-size:12px;font-weight:700;color:#B07A12}
+.qe .tools{margin-left:auto;display:flex;gap:4px}
+.qe .tools button{width:32px;height:32px;border-radius:10px;background:#fff;font-size:14px;box-shadow:0 0 0 1px #EADFE6 inset}
+.qe textarea,.qe input{width:100%;padding:10px 12px;border-radius:12px;border:2px solid #F1E4EA;background:#fff;font-size:14.5px;color:var(--ink);outline:none;font-family:inherit}
+.qe textarea{min-height:52px;resize:vertical}
+.qe .op{display:flex;gap:8px;align-items:center;margin-top:6px}
+.qe .op label{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--ink-s);white-space:nowrap;cursor:pointer}
+.qe .op .x{width:30px;height:30px;border-radius:9px;background:#fff;flex:none;box-shadow:0 0 0 1px #EADFE6 inset}
+.qe .addop{margin-top:6px;font-size:13px;font-weight:600;color:var(--ink-s)}
+.qe .d{font-size:13px;color:var(--ink-s)}
+.addq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;font-size:13px;font-weight:600;color:var(--ink-s)}
+.addq button{padding:8px 12px;border-radius:12px;background:#F6EEF7;font-weight:600;font-size:13px}
+.freenote{margin-top:10px;padding:10px 12px;border-radius:12px;background:#FFF5DF;color:#8A6A1C;font-size:13px}
 </style>
 <!--VRF-STATS--><script data-goatcounter="https://vrfgames.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!--/VRF-STATS-->
 </head>
@@ -82,16 +106,27 @@ label.l{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
 
   <!-- crear -->
   <div class="box hidden" id="vForm">
-    <h2 data-t="fH">Nueva revelación</h2>
-    <label class="l" data-t="fNames"></label><input class="field" id="fNames" maxlength="40">
+    <h2 id="fHead">Nueva revelación</h2>
+    <label class="l" data-t="pType">¿Qué vas a celebrar?</label>
+    <div class="types" id="types">
+      <button data-ty="reveal"><span>🍼</span><i data-t="tyReveal"></i></button>
+      <button data-ty="baby"><span>🧸</span><i data-t="tyBaby"></i></button>
+      <button data-ty="boda"><span>💍</span><i data-t="tyBoda"></i></button>
+      <button data-ty="cumple"><span>🎂</span><i data-t="tyCumple"></i></button>
+      <button data-ty="empresa"><span>🏆</span><i data-t="tyEmpresa"></i></button>
+    </div>
+    <label class="l" id="lNames" data-t="fNames"></label><input class="field" id="fNames" maxlength="40">
     <div class="row2">
       <div><label class="l" data-t="fDate"></label><input class="field" id="fDate" type="date"></div>
       <div><label class="l" data-t="fTime"></label><input class="field" id="fTime" type="time" value="16:00"></div>
     </div>
     <label class="l" data-t="fPlace"></label><input class="field" id="fPlace" maxlength="60">
-    <label class="l" data-t="fSecret"></label>
-    <div class="secret"><button class="g" data-r="g" data-t="girl">Niña</button><button class="b" data-r="b" data-t="boy">Niño</button></div>
-    <p class="msg" data-t="fSecretS"></p>
+    <div id="secBox">
+      <label class="l" data-t="fSecret"></label>
+      <div class="secret"><button class="g" data-r="g" data-t="girl">Niña</button><button class="b" data-r="b" data-t="boy">Niño</button></div>
+      <p class="msg" data-t="fSecretS"></p>
+    </div>
+    <div id="teamsBox" class="hidden"><label class="l" data-t="fTeams"></label><input class="field" id="fTeams" maxlength="120" data-ph="fTeamsPh"></div>
     <label class="l" data-t="planH">Elige tu versión</label>
     <div class="plans2"><button data-p="free"><em>R$ 0</em><b data-t="planFree">Gratis</b><small data-t="planFreeS"></small></button><button class="pro" data-p="pro"><em>R$ 49,90</em><b data-t="planPro">Evento completo</b><small data-t="planProS"></small></button></div>
     <div class="btns"><button class="btn2" id="fCancel" data-t="fCancel">Cancelar</button><button class="big" id="fCreate" disabled data-t="fCreate">Crear evento</button></div>
@@ -109,7 +144,7 @@ label.l{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
     </div>
     <div class="box pay hidden" id="dPay">
       <h2 data-t="pPayH">Desbloquea el evento completo</h2>
-      <ul><li data-t="lPaid1"></li><li data-t="lPaid2"></li><li data-t="lPaid3"></li><li data-t="lPaid4"></li><li data-t="lPaid5"></li></ul>
+      <ul id="payList"></ul>
       <button class="big" id="bPay" data-t="pPayBtn">Pagar R$ 49,90</button>
       <p class="msg" id="payMsg"></p>
     </div>
@@ -121,6 +156,16 @@ label.l{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
       <div class="linkrow"><a class="wa" id="dWa" target="_blank" rel="noopener" data-t="pWhats">Enviar por WhatsApp</a></div>
       <h2 style="font-size:19px;margin-top:18px;clear:both" data-t="pRoom">Sala en vivo</h2>
       <div class="linkrow"><input id="dRoom" readonly><button id="cRoom" data-t="pCopy">Copiar</button><a id="oRoom" target="_blank" data-t="pOpenRoom">Abrir la sala</a></div>
+    </div>
+    <div class="box hidden" id="dGames">
+      <h2 style="font-size:19px" data-t="gamesH">Juegos del evento</h2>
+      <p class="s" data-t="gamesS"></p>
+      <p class="s"><a href="../guia/juegos/" target="_blank" data-t="gGuide" style="color:inherit;font-weight:700"></a></p>
+      <div id="qList"></div>
+      <div class="addq"><span data-t="qAdd"></span><button data-k="trivia" data-t="kTrivia"></button><button data-k="poll" data-t="kPoll"></button><button data-k="guess" data-t="kGuess"></button><button data-k="tap" data-t="kTap"></button><button data-k="wall" data-t="kWall"></button></div>
+      <div class="freenote hidden" id="freeNote"></div>
+      <button class="big" id="qSave" data-t="qSave">Guardar juegos</button>
+      <p class="msg" id="qMsg"></p>
     </div>
     <div class="box">
       <h2 style="font-size:19px" data-t="pRsvps">Confirmaciones</h2>
@@ -136,6 +181,7 @@ label.l{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
 
 <script src="../js/firebase-config.js"></script>
 <script src="../js/i18n.js"></script>
+<script src="../js/games.js"></script>
 <script src="../js/qr.js"></script>
 <script src="../js/fx.js"></script>
 <script type="module">
@@ -152,7 +198,7 @@ const fmtWhen = d => { if (!d) return ''; const dt = new Date(d); if (isNaN(dt))
   const s = new Intl.DateTimeFormat(t('dateFmt'), {weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'}).format(dt);
   return s.charAt(0).toUpperCase() + s.slice(1); };
 
-const relang = i18nInit(() => { if (!$('vForm').classList.contains('hidden')) setPlan(plan); if (cur) renderDetail(); if (!$('vList').classList.contains('hidden')) loadList(); });
+const relang = i18nInit(() => { if (!$('vForm').classList.contains('hidden')) { setPlan(plan); setType(evType); } if (cur) { renderDetail(); renderGames(); } if (!$('vList').classList.contains('hidden')) loadList(); });
 
 /* ---------- sesión ---------- */
 onUser(async u => {
@@ -162,7 +208,7 @@ onUser(async u => {
   $('logout').classList.toggle('hidden', !u);
   if (!u) { stopAll(); show('vLogin'); return; }
   const q = new URLSearchParams(location.search);
-  if (q.get('e')) openEvent(q.get('e')); else if (q.get('plan')) { await loadList(); $('bNew').click(); } else loadList();
+  if (q.get('e')) openEvent(q.get('e')); else if (q.get('plan') || q.get('type')) { await loadList(); $('bNew').click(); } else loadList();
 });
 $('gLogin').onclick = async () => { $('loginErr').textContent = '';
   try { await googleLogin(); } catch (e) { $('loginErr').textContent = e.code === 'auth/popup-blocked' ? 'Popup bloqueado: permite ventanas emergentes.' : (e.message || e); } };
@@ -173,13 +219,14 @@ async function loadList() {
   stopAll(); cur = null; history.replaceState(null, '', location.pathname); show('vList');
   const snap = await getDocs(query(collection(db, 'events'), where('ownerUid', '==', me.uid)));
   const evs = snap.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-  $('evList').innerHTML = evs.length ? evs.map(e => `<div class="ev" data-id="${e.id}"><div><b>${esc(e.names || '—')}</b><small>${esc(fmtWhen(e.date))} · ${e.id}</small></div>
+  const ico = ty => (EV[ty] || {icon: '🍼'}).icon;
+  $('evList').innerHTML = evs.length ? evs.map(e => `<div class="ev" data-id="${e.id}"><span style="font-size:28px">${ico(e.type)}</span><div><b>${esc(e.names || '—')}</b><small>${esc(fmtWhen(e.date))} · ${e.id}</small></div>
     <span class="badge ${e.paid ? 'paid' : 'free'}">${t(e.paid ? 'pPaidB' : 'pFreeB')}</span></div>`).join('') : `<p class="msg">${t('pNone')}</p>`;
   document.querySelectorAll('.ev').forEach(el => el.onclick = () => openEvent(el.dataset.id));
 }
 $('bNew').onclick = () => { secret = null; ['fNames', 'fPlace'].forEach(i => $(i).value = '');
   const d = new Date(Date.now() + 14 * 864e5); $('fDate').value = d.toISOString().slice(0, 10);
-  document.querySelectorAll('.secret button').forEach(b => b.classList.remove('sel')); setPlan(plan); check(); show('vForm'); };
+  document.querySelectorAll('.secret button').forEach(b => b.classList.remove('sel')); $('fTeams').value = ''; setPlan(plan); setType(evType); show('vForm'); };
 $('fCancel').onclick = loadList;
 $('bBack').onclick = loadList;
 
@@ -188,7 +235,17 @@ let secret = null;
 let plan = (new URLSearchParams(location.search).get('plan') === 'pro') ? 'pro' : 'free';
 function setPlan(p) { plan = p; document.querySelectorAll('.plans2 button').forEach(x => x.classList.toggle('sel', x.dataset.p === p)); $('fCreate').textContent = t(p === 'pro' ? 'fCreatePay' : 'fCreate'); }
 document.querySelectorAll('.plans2 button').forEach(b => b.onclick = () => { setPlan(b.dataset.p); blip(b.dataset.p === 'pro' ? 880 : 660); });
-const check = () => $('fCreate').disabled = !($('fNames').value.trim() && $('fDate').value && secret);
+const TYPES = ['reveal', ...PARTY_TYPES];
+let evType = TYPES.includes(new URLSearchParams(location.search).get('type')) ? new URLSearchParams(location.search).get('type') : 'reveal';
+function setType(ty) {
+  evType = ty; const party = isParty(ty);
+  document.querySelectorAll('#types button').forEach(b => b.classList.toggle('sel', b.dataset.ty === ty));
+  $('secBox').classList.toggle('hidden', party); $('teamsBox').classList.toggle('hidden', ty !== 'empresa');
+  $('lNames').textContent = party ? evText(ty, 'honor') : t('fNames'); $('fNames').placeholder = party ? evText(ty, 'honorPh') : '';
+  $('fHead').textContent = party ? t('fHParty') + ' · ' + evText(ty, 'name') : t('fH'); check();
+}
+document.querySelectorAll('#types button').forEach(b => b.onclick = () => { setType(b.dataset.ty); blip(760); });
+const check = () => $('fCreate').disabled = !($('fNames').value.trim() && $('fDate').value && (secret || isParty(evType)));
 ['fNames', 'fDate'].forEach(i => $(i).oninput = check);
 document.querySelectorAll('.secret button').forEach(b => b.onclick = () => { secret = b.dataset.r;
   document.querySelectorAll('.secret button').forEach(x => x.classList.toggle('sel', x === b)); check(); blip(700); });
@@ -196,11 +253,19 @@ $('fCreate').onclick = async () => {
   $('fCreate').disabled = true; $('fErr').textContent = '';
   try {
     const id = newEventId();
-    await setDoc(doc(db, 'events', id), {ownerUid: me.uid, type: 'reveal', names: $('fNames').value.trim(),
-      date: `${$('fDate').value}T${$('fTime').value || '16:00'}`, place: $('fPlace').value.trim(), lang: L, paid: false, createdAt: serverTimestamp()});
+    const party = isParty(evType);
+    const teams = evType === 'empresa' ? $('fTeams').value.split(',').map(x => x.trim().slice(0, 30)).filter(Boolean).slice(0, 8) : [];
+    await setDoc(doc(db, 'events', id), {ownerUid: me.uid, type: evType, names: $('fNames').value.trim(),
+      date: `${$('fDate').value}T${$('fTime').value || '16:00'}`, place: $('fPlace').value.trim(), lang: L, paid: false, createdAt: serverTimestamp(), ...(teams.length ? {teams} : {})});
     const b = writeBatch(db);
-    b.set(doc(db, 'events', id, 'private', 'secret'), {result: secret});
-    b.set(doc(db, 'events', id, 'live', 'state'), {stage: 'lobby', round: 1, result: null, winner: null, countStart: 0});
+    if (party) {
+      b.set(doc(db, 'events', id, 'private', 'games'), {qs: template(evType, L)});
+      b.set(doc(db, 'events', id, 'live', 'state'), {stage: 'lobby', round: 1, pi: -1});
+      b.set(doc(db, 'events', id, 'live', 'scores'), {pts: {}, last: {}});
+    } else {
+      b.set(doc(db, 'events', id, 'private', 'secret'), {result: secret});
+      b.set(doc(db, 'events', id, 'live', 'state'), {stage: 'lobby', round: 1, result: null, winner: null, countStart: 0});
+    }
     await b.commit();
     SFX.fanfare(); await openEvent(id);
     if (plan === 'pro') $('bPay').click();
@@ -210,7 +275,7 @@ $('fCreate').onclick = async () => {
 /* ---------- detalle ---------- */
 let ev = null, sec = null, guests = [];
 async function openEvent(id) {
-  stopAll(); cur = id; history.replaceState(null, '', `?e=${id}`); show('vDetail');
+  stopAll(); cur = id; ev = null; sec = null; games = null; dirty = false; shownUrls = ''; history.replaceState(null, '', `?e=${id}`); show('vDetail');
   const ps = new URLSearchParams(location.search); const back = new URLSearchParams(window.__ret || '');
   unsub.push(onSnapshot(doc(db, 'events', id), s => {
     if (!s.exists()) { loadList(); return; }
@@ -218,21 +283,76 @@ async function openEvent(id) {
     if (!was && ev.paid && window.__waitingPay) { window.__waitingPay = false; SFX.climax(); burst($('dPaidOk')); }
   }));
   try { sec = (await getDoc(doc(db, 'events', id, 'private', 'secret'))).data(); } catch (e) { sec = null; }
+  unsub.push(onSnapshot(doc(db, 'events', id, 'private', 'games'), s => { if (s.exists() && !dirty) { games = s.data().qs || []; renderGames(); } }));
   unsub.push(onSnapshot(collection(db, 'events', id, 'guests'), s => { guests = s.docs.map(d => d.data()); renderRsvp(); }));
-  const inv = inviteUrl(id); $('dInv').value = inv; $('dRoom').value = roomUrl(id); $('oRoom').href = roomUrl(id);
-  $('dQr').innerHTML = vrfQR.svg(inv, {color: '#5A4A63', margin: 1});
+
   renderDetail();
 }
+let shownUrls = '';
 function renderDetail() {
-  if (!ev) return;
-  $('dTitle').textContent = ev.names; $('dWhen').textContent = [fmtWhen(ev.date), ev.place].filter(Boolean).join(' · ');
+  if (!ev) return; const party = isParty(ev.type);
+  $('dTitle').textContent = (party ? EV[ev.type].icon + ' ' : '') + ev.names; $('dWhen').textContent = [party ? evText(ev.type, 'name') : '', fmtWhen(ev.date), ev.place].filter(Boolean).join(' · ');
   $('dBadge').className = 'badge ' + (ev.paid ? 'paid' : 'free'); $('dBadge').textContent = t(ev.paid ? 'pPaidB' : 'pFreeB');
-  if (sec) { $('dSecret').textContent = t('pSecretIs', {r: t(sec.result === 'g' ? 'girl' : 'boy')});
+  $('dSecret').classList.toggle('hidden', party || !sec);
+  if (sec && !party) { $('dSecret').textContent = t('pSecretIs', {r: t(sec.result === 'g' ? 'girl' : 'boy')});
     $('dSecret').style.background = sec.result === 'g' ? 'var(--pink)' : 'var(--blue)'; }
+  $('payList').innerHTML = (party ? ['pPaid1', 'pPaid2', 'pPaid3', 'pPaid4', 'lPaid5'] : ['lPaid1', 'lPaid2', 'lPaid3', 'lPaid4', 'lPaid5']).map(k => `<li>${esc(t(k))}</li>`).join('');
   $('dPay').classList.toggle('hidden', !!ev.paid); $('dPaidOk').classList.toggle('hidden', !ev.paid);
-  $('dWa').href = 'https://wa.me/?text=' + encodeURIComponent(t('waText', {u: inviteUrl(cur)}));
+  const inv = inviteUrl(cur, ev.type), rm = roomUrl(cur, ev.type);
+  if (shownUrls !== inv) { shownUrls = inv; $('dInv').value = inv; $('dRoom').value = rm; $('oRoom').href = rm; $('dQr').innerHTML = vrfQR.svg(inv, {color: '#5A4A63', margin: 1}); }
+  $('dWa').href = 'https://wa.me/?text=' + encodeURIComponent(t('waText', {u: inv}));
+  $('dGames').classList.toggle('hidden', !party);
   if (window.__waitingPay && !ev.paid) $('payMsg').textContent = t('pPayWait');
+  renderGames();
 }
+
+/* ---------- editor de juegos ---------- */
+let games = null, dirty = false;
+const KB = {trivia: 'kTrivia', poll: 'kPoll', guess: 'kGuess', tap: 'kTap', wall: 'kWall'};
+function renderGames() {
+  if (!ev || !isParty(ev.type) || !games) return;
+  const paid = !!ev.paid; let n = 0;
+  $('qList').innerHTML = games.map((q, i) => {
+    const pro = PRO_KINDS.includes(q.k), counted = !pro && (paid || ++n <= FREE_QS), lock = pro ? !paid : !counted;
+    const tools = `<div class="tools"><button data-a="up" title="↑">↑</button><button data-a="down" title="↓">↓</button><button data-a="del" title="${esc(t('qDel'))}">🗑</button></div>`;
+    let body = '';
+    if (q.k === 'trivia' || q.k === 'poll') {
+      body = `<textarea data-f="q" placeholder="${esc(t('qText'))}">${esc(q.q)}</textarea>` + (q.o || []).map((o, j) => `<div class="op"><input data-o="${j}" value="${esc(o)}" placeholder="${esc(t('qOpt', {n: j + 1}))}">${q.k === 'trivia' ? `<label><input type="radio" name="r${i}" data-r="${j}" ${q.a === j ? 'checked' : ''} style="width:auto"> ${esc(t('qRight'))}</label>` : ''}${q.o.length > 2 ? `<button class="x" data-x="${j}">✕</button>` : ''}</div>`).join('')
+        + (q.o.length < 4 ? `<button class="addop" data-a="addop">+ ${esc(t('qOpt', {n: q.o.length + 1}))}</button>` : '');
+    } else if (q.k === 'guess') {
+      body = `<textarea data-f="q" placeholder="${esc(t('qText'))}">${esc(q.q)}</textarea><div class="row2" style="margin-top:6px"><input data-f="a" type="number" step="any" value="${q.a ?? ''}" placeholder="${esc(t('qAns'))}"><input data-f="unit" value="${esc(q.unit || '')}" placeholder="${esc(t('qUnit'))}"></div><p class="d" style="margin-top:6px">${esc(t('qGuessD'))}</p>`;
+    } else body = `<p class="d">${esc(q.k === 'tap' ? evText(ev.type, 'tap') + ' — ' + t('qTapD') : evText(ev.type, 'wall') + ' — ' + t('qWallD'))}</p>`;
+    return `<div class="qe ${lock ? 'lock' : ''}" data-i="${i}"><div class="qh"><b>${i + 1}</b><span class="kb ${q.k}">${esc(t(KB[q.k]))}</span>${q.e ? `<span class="pers">${esc(t('qPers'))}</span>` : ''}${lock ? `<span class="pers">${esc(t('qLock'))}</span>` : ''}${tools}</div>${body}</div>`;
+  }).join('');
+  $('freeNote').classList.toggle('hidden', paid); $('freeNote').textContent = t('qFree', {n: FREE_QS});
+  $('qList').querySelectorAll('.qe').forEach(el => {
+    const i = +el.dataset.i, q = games[i], touch = () => { dirty = true; delete q.e; $('qMsg').textContent = ''; };
+    el.querySelectorAll('[data-f]').forEach(inp => inp.oninput = () => { touch(); const f = inp.dataset.f; q[f] = f === 'a' ? (inp.value === '' ? null : +inp.value) : inp.value; });
+    el.querySelectorAll('[data-o]').forEach(inp => inp.oninput = () => { touch(); q.o[+inp.dataset.o] = inp.value; });
+    el.querySelectorAll('[data-r]').forEach(inp => inp.onchange = () => { touch(); q.a = +inp.dataset.r; });
+    el.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { touch(); const j = +b.dataset.x; q.o.splice(j, 1); if (q.a === j) q.a = 0; else if (q.a > j) q.a--; renderGames(); });
+    el.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { dirty = true; const a = b.dataset.a;
+      if (a === 'addop') q.o.push('');
+      if (a === 'del') games.splice(i, 1);
+      if (a === 'up' && i > 0) [games[i - 1], games[i]] = [games[i], games[i - 1]];
+      if (a === 'down' && i < games.length - 1) [games[i + 1], games[i]] = [games[i], games[i + 1]];
+      renderGames(); });
+  });
+}
+document.querySelectorAll('.addq button').forEach(b => b.onclick = () => { if (!games) return; dirty = true; const k = b.dataset.k;
+  games.push(k === 'trivia' ? {k, q: '', o: ['', '', '', ''], a: 0} : k === 'poll' ? {k, q: '', o: ['', ''], a: null} : k === 'guess' ? {k, q: '', o: null, a: null, unit: ''} : {k, q: '', o: null, a: null});
+  renderGames(); const last = $('qList').lastElementChild; last && last.scrollIntoView({behavior: 'smooth', block: 'center'}); blip(700); });
+$('qSave').onclick = async () => {
+  const clean = games.filter(q => q.k === 'tap' || q.k === 'wall' || (q.q || '').trim()).map(q => {
+    const o = {k: q.k, q: (q.q || '').trim().slice(0, 160), o: q.o ? q.o.map(x => String(x).trim().slice(0, 60)).filter(Boolean) : null, a: q.a ?? null};
+    if (q.unit) o.unit = String(q.unit).slice(0, 12); if (q.e) o.e = 1;
+    if (o.o && o.k === 'trivia' && (o.a === null || o.a >= o.o.length)) o.a = 0;
+    return o; }).filter(q => !q.o || q.o.length >= 2);
+  $('qSave').disabled = true;
+  try { await setDoc(doc(db, 'events', cur, 'private', 'games'), {qs: clean}); games = clean; dirty = false; renderGames(); $('qMsg').textContent = t('qSaved'); SFX.sparkle(); }
+  catch (e) { $('qMsg').textContent = e.message || e; }
+  $('qSave').disabled = false;
+};
 function renderRsvp() {
   const c = {y: 0, n: 0, m: 0}; guests.forEach(g => { if (c[g.rsvp] !== undefined) c[g.rsvp]++; });
   $('cY').textContent = c.y; $('cN').textContent = c.n; $('cM').textContent = c.m;

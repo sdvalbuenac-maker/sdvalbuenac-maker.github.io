@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Guía de juegos para fiestas · Kit de Eventos · Visual Rocket Flyers</title>
+<meta name="description" content="Cómo usar los juegos del Kit de Eventos en tu baby shower, boda, cumpleaños o fiesta de empresa: trivia, votaciones, predicciones y ranking en vivo en la TV.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/kit.css">
+<style>
+body{min-height:100vh}
+.top a.brand{text-decoration:none}
+.top .right{display:flex;gap:10px;align-items:center;margin-left:auto}
+.top .right a.lnk{font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;background:#fff;box-shadow:0 1px 0 #eadbd0 inset}
+main{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:26px 18px 80px}
+.ghead{text-align:center;padding:26px 0 8px}
+.ghead .k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#c9789c;background:#fff;padding:6px 14px;border-radius:999px;box-shadow:0 6px 18px -10px rgba(150,90,130,.5)}
+.ghead h1{font-family:var(--round);font-weight:700;font-size:clamp(30px,5.4vw,48px);line-height:1.08;margin:14px auto 10px;max-width:700px}
+.ghead p{color:var(--ink-s);font-size:17px;max-width:600px;margin:0 auto;line-height:1.55}
+.jump{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:22px 0 6px}
+.jump a{font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.9);padding:9px 15px;border-radius:999px;box-shadow:0 8px 20px -14px rgba(120,80,120,.6)}
+.phase{margin-top:40px}
+.phase h2{font-family:var(--round);font-weight:600;font-size:28px;display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.phase h2 span{font-size:30px}
+.phase>p{color:var(--ink-s);margin-bottom:16px}
+.steps{position:relative;display:grid;gap:14px}
+.steps:before{content:'';position:absolute;left:31px;top:20px;bottom:20px;width:3px;border-radius:3px;background:linear-gradient(var(--pink),var(--blue));opacity:.35}
+.st{position:relative;display:grid;grid-template-columns:64px 1fr;gap:16px;background:rgba(255,255,255,.93);border-radius:24px;padding:20px 22px 20px 16px;box-shadow:0 18px 44px -26px rgba(120,80,120,.45)}
+.st .n{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:28px;background:linear-gradient(145deg,#FFE3EE,#E2F0FF);position:relative;z-index:1;box-shadow:0 0 0 4px #fff}
+.st .n b{position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#fff;background:linear-gradient(135deg,var(--pink-d),var(--blue-d));font-family:var(--round)}
+.st h3{font-family:var(--round);font-weight:600;font-size:20px;margin:4px 0 6px}
+.st p{line-height:1.6;font-size:15.5px}
+.st p+p{margin-top:8px}
+.st .tip{margin-top:10px;font-size:14px;line-height:1.5;background:#FFF7E3;border-radius:14px;padding:10px 12px;color:#6b5320}
+.st .tip:before{content:'💡 '}
+.st .warn{margin-top:10px;font-size:14px;line-height:1.5;background:#FDECEF;border-radius:14px;padding:10px 12px;color:#8a3550}
+.st .warn:before{content:'⚠️ '}
+.st kbd{font-family:inherit;font-weight:700;font-size:13px;background:#F6EEF7;border-radius:8px;padding:2px 8px;white-space:nowrap}
+.st a{color:var(--pink-dd,#c2557f);font-weight:600}
+.check{background:linear-gradient(160deg,#FFF6E3,#FDEFF5);border-radius:26px;padding:24px;box-shadow:0 0 0 3px var(--gold-l) inset}
+.check h2{font-family:var(--round);font-weight:600;font-size:26px;margin-bottom:12px}
+.check ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.45;cursor:pointer;user-select:none}
+.check li i{flex:none;width:24px;height:24px;border-radius:8px;background:#fff;box-shadow:0 0 0 2px #E8D3B0 inset;display:grid;place-items:center;font-style:normal;font-weight:700;color:#3aa66b;transition:.2s}
+.check li.ok i{background:#DCF6E6;box-shadow:0 0 0 2px #9ED9B5 inset}
+.check li.ok span{text-decoration:line-through;opacity:.6}
+.faq details{background:rgba(255,255,255,.93);border-radius:18px;padding:16px 20px;margin-top:10px;box-shadow:0 12px 30px -24px rgba(120,80,120,.5)}
+.faq summary{font-weight:600;cursor:pointer;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary:after{content:'+';font-size:22px;line-height:1;color:var(--pink-d)}
+.faq details[open] summary:after{content:'–'}
+.faq details p{margin-top:10px;line-height:1.6;color:var(--ink-s)}
+.endcta{text-align:center;margin-top:44px}
+.endcta a{display:inline-block;padding:16px 28px;border-radius:18px;font-weight:700;font-size:17px;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--pink-d),#c77dff 50%,var(--blue-d));box-shadow:0 14px 30px -14px rgba(150,80,160,.7)}
+.endcta p{margin-top:12px;color:var(--ink-s);font-size:14px}
+@media(max-width:560px){.st{grid-template-columns:1fr;padding:18px}.steps:before{display:none}.st .n{width:52px;height:52px;font-size:24px;border-radius:16px}}
+@media print{.sky,.top,.jump,.endcta{display:none}.st,.check,.faq details{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.faq details{display:block}}
+</style>
+<!--VRF-STATS--><script data-goatcounter="https://vrfgames.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!--/VRF-STATS-->
+</head>
+<body>
+<div class="sky" id="sky" style="position:fixed"></div>
+<div class="top">
+  <a class="brand" href="../../"><b data-t="kit">Kit de Eventos</b> · Visual Rocket Flyers</a>
+  <div class="right"><a class="lnk" href="../../panel/" id="toPanel">Panel</a><div class="langs"><button data-l="es">ES</button><button data-l="pt">PT</button><button data-l="en">EN</button></div></div>
+</div>
+<main id="guide"></main>
+
+<script src="../../js/i18n.js"></script>
+<script src="../../js/fx.js"></script>
+<script>
+/* Contenido de la guía por idioma. Texto propio (HTML de confianza, escrito aquí). */
+const G = {
+es: {
+  title: 'Guía de juegos para fiestas · Kit de Eventos',
+  k: 'Guía paso a paso', h: 'Cómo usar los juegos en tu fiesta',
+  sub: 'Baby shower, boda, cumpleaños o fiesta de empresa: trivia, votaciones, predicciones y ranking en vivo en la TV. Léela una vez antes de la fiesta: toma 5 minutos.',
+  jump: ['Antes de la fiesta', 'El día de la fiesta', 'Ideas por evento', 'Lista del día', 'Preguntas'],
+  panel: 'Ir al panel',
+  before: ['🗓️', 'Antes de la fiesta', 'Lo preparas con calma desde tu celular o computadora.'],
+  stepsA: [
+    ['✨', 'Crea tu evento', '<p>Entra al <a href="../../panel/">panel</a> con tu cuenta de Google, toca <kbd>+ Nuevo evento</kbd> y elige qué vas a celebrar: <b>Baby shower, Boda, Cumpleaños o Empresa</b>. Escribe los nombres, la fecha, la hora y el lugar.</p><p>En una fiesta de empresa puedes crear <b>equipos</b> (por ejemplo: Ventas, Marketing, Finanzas). Cada invitado elige el suyo al entrar y la TV muestra el puntaje por equipo.</p>'],
+    ['🎮', 'Prepara los juegos', '<p>Tu evento ya viene con preguntas de ejemplo. En <b>Juegos del evento</b> puedes cambiar cualquier texto, marcar la respuesta correcta, cambiar el orden con <kbd>↑</kbd> <kbd>↓</kbd>, borrar y agregar más.</p><p>• <b>Trivia</b>: 4 opciones, una correcta. Suma puntos quien acierta, y más rápido, más puntos.<br>• <b>Votación</b>: sin respuesta correcta, como el juego del zapato o los premios de la noche.<br>• <b>Predicción</b>: cada uno escribe un número (peso del bebé, edad, invitados). Gana el más cercano.<br>• <b>Toques</b>: todos tocan el celular a la vez para llenar la barra en la TV.<br>• <b>Muro de mensajes</b>: los invitados escriben y los mensajes aparecen en la TV.</p><p>Al terminar toca <kbd>Guardar juegos</kbd>.</p>',
+      'warn', 'Las preguntas marcadas con <b>✏️ Personalízala</b> hablan de los homenajeados (“¿Dónde fue la primera cita?”). Cambia las opciones y la respuesta por las reales antes de la fiesta.'],
+    ['💌', 'Comparte la invitación', '<p>Toca <kbd>Enviar por WhatsApp</kbd> o <kbd>Copiar</kbd>. Tus invitados ven una invitación animada con cuenta regresiva y confirman con un toque. No descargan nada ni crean cuenta.</p>'],
+    ['💎', 'Desbloquea el evento completo (opcional)', '<p>La versión gratis permite hasta <b>15 invitados</b> y las <b>primeras 5 preguntas</b>. El <b>evento completo</b> (R$ 49,90, pago único) trae invitados ilimitados, todas las preguntas que quieras, el juego de toques, el muro de mensajes, el sorteo animado y el podio con música, sin la marca de “versión gratis”.</p>',
+      'tip', 'Paga unos días antes: Pix y tarjeta se confirman al momento, pero el boleto puede tardar hasta 3 días hábiles.'],
+  ],
+  day: ['🎉', 'El día de la fiesta', 'La sala se ve en la TV, tú la manejas desde la laptop y cada invitado juega desde su celular.'],
+  stepsB: [
+    ['📺', 'Prepara la pantalla', '<p>Necesitas una <b>TV o proyector</b>, una <b>laptop</b> conectada por HDMI (o duplicando la pantalla), <b>internet</b> y un <b>parlante</b>.</p>',
+      'tip', 'Haz una prueba completa media hora antes: abre la sala, entra con tu celular y responde una pregunta.'],
+    ['🚪', 'Abre la sala', '<p>En tu panel, en <b>Sala en vivo</b>, toca <kbd>Abrir la sala</kbd> con la <b>misma cuenta de Google</b> del evento. Pon pantalla completa con <kbd>⛶</kbd> y revisa que el sonido esté en <kbd>🔊</kbd>.</p>',
+      'warn', 'En la TV va solo la <b>sala</b>, nunca el panel: el panel muestra las respuestas correctas.'],
+    ['📱', 'Que todos entren', '<p>Los invitados escanean el QR de la TV, escriben su nombre y aparecen en la pantalla. Si alguien no puede escanear, que abra el enlace de la invitación y toque <kbd>Entrar a la sala</kbd>.</p>',
+      'tip', 'Pon la clave del Wi-Fi en un cartelito al lado de la TV.'],
+    ['▶️', 'Juega con un solo botón', '<p>Toca <kbd>Empezar ▶</kbd>. Cada pregunta sale en la TV con sus opciones de colores y en los celulares aparecen los botones. Hay un reloj de 20 segundos (30 en las predicciones).</p><p>Al terminar el tiempo, o si tocas <kbd>Mostrar respuesta</kbd>, la TV muestra la respuesta, cuántos votaron cada opción y los puntos. Toca <kbd>Siguiente ▶</kbd> para seguir. Cada 3 preguntas de trivia aparece el <b>ranking en vivo</b>.</p><p>En el menú puedes saltar a cualquier juego.</p>'],
+    ['🏆', 'Ranking, sorteo y gran final', '<p><kbd>Ranking</kbd> muestra la tabla cuando quieras. <kbd>Sorteo</kbd> elige al azar a un ganador entre todos los que están en la sala. <kbd>Final 🏆</kbd> muestra el podio de los 3 mejores con confeti.</p><p><kbd>Reiniciar</kbd> borra los puntos y empieza de nuevo desde la sala de espera.</p>',
+      'tip', 'Ten listos los premios para el podio y el sorteo: es el momento que todos esperan.'],
+  ],
+  ideasH: '💡 Ideas por evento',
+  ideas: [
+    ['🧸', 'Baby shower', 'Trivia de bebés, “¿a quién se parecerá?”, la quiniela del peso al nacer y el globo que se infla con los toques de todos. En el muro, consejos para los papás.'],
+    ['💍', 'Boda', 'El juego del zapato en la TV (¿quién cocina mejor?, ¿quién se duerme primero?), la trivia de la pareja y un brindis con toques. En el muro, mensajes para los novios.'],
+    ['🎂', 'Cumpleaños', 'La trivia del cumpleañero, la predicción de la edad y la piñata digital que se rompe con los toques de todos. En el muro, los deseos de cumpleaños.'],
+    ['🏆', 'Empresa', 'Trivia por equipos, los premios de la noche (pon los nombres de tus compañeros en las votaciones) y el cohete del equipo con toques. En el muro, reconocimientos.'],
+  ],
+  checkH: '✅ Lista para el día de la fiesta',
+  check: ['Preguntas personalizadas y guardadas', 'TV o proyector conectado a la laptop', 'Sesión de Google abierta en la laptop (la misma del evento)', 'Internet probado', 'Clave del Wi-Fi a la vista', 'Parlante conectado y sonido en 🔊', 'Sala abierta en pantalla completa (no el panel)', 'Premios del podio y del sorteo listos'],
+  faqH: '❓ Preguntas frecuentes',
+  faq: [
+    ['¿Los invitados tienen que descargar una app?', 'No. Todo funciona en el navegador del celular. Solo escriben su nombre.'],
+    ['¿Cómo se calculan los puntos?', 'En la trivia, quien acierta gana entre 500 y 1.000 puntos: más rápido, más puntos. En las votaciones todos los que votan ganan 100. En las predicciones con respuesta real, los 3 más cercanos ganan 800, 500 y 300. En el juego de toques, el más rápido gana 300.'],
+    ['¿Y si no sé la respuesta de una predicción?', 'Déjala en blanco. La TV mostrará lo que predice la sala (el promedio), que también es muy divertido.'],
+    ['¿Se puede hacer trampa?', 'Cada invitado responde una sola vez por pregunta, solo mientras está abierta, y la hora la marca el servidor. Las respuestas correctas solo las ves tú en el panel.'],
+    ['¿Y si se cae el internet?', 'No se pierde nada: los invitados y los puntos quedan guardados. Recarga la sala y sigue donde ibas.'],
+    ['¿El pago es una suscripción?', 'No. Son R$ 49,90 una sola vez por evento, con Pix, tarjeta o boleto.'],
+    ['Necesito ayuda', 'Escríbenos desde la página de <a href="/contacto/">contacto</a>.'],
+  ],
+  cta: 'Crear mi evento', ctaS: 'Gratis para probar · Evento completo R$ 49,90',
+},
+pt: {
+  title: 'Guia de jogos para festas · Kit de Eventos',
+  k: 'Guia passo a passo', h: 'Como usar os jogos na sua festa',
+  sub: 'Chá de bebê, casamento, aniversário ou festa da empresa: quiz, votações, palpites e ranking ao vivo na TV. Leia uma vez antes da festa: leva 5 minutos.',
+  jump: ['Antes da festa', 'No dia da festa', 'Ideias por evento', 'Lista do dia', 'Perguntas'],
+  panel: 'Ir ao painel',
+  before: ['🗓️', 'Antes da festa', 'Você prepara com calma pelo celular ou computador.'],
+  stepsA: [
+    ['✨', 'Crie seu evento', '<p>Entre no <a href="../../panel/">painel</a> com sua conta Google, toque em <kbd>+ Novo evento</kbd> e escolha o que vai comemorar: <b>Chá de bebê, Casamento, Aniversário ou Empresa</b>. Escreva os nomes, a data, a hora e o local.</p><p>Numa festa de empresa você pode criar <b>equipes</b> (por exemplo: Vendas, Marketing, Financeiro). Cada convidado escolhe a sua ao entrar e a TV mostra a pontuação por equipe.</p>'],
+    ['🎮', 'Prepare os jogos', '<p>Seu evento já vem com perguntas de exemplo. Em <b>Jogos do evento</b> você pode mudar qualquer texto, marcar a resposta correta, mudar a ordem com <kbd>↑</kbd> <kbd>↓</kbd>, apagar e adicionar mais.</p><p>• <b>Quiz</b>: 4 opções, uma correta. Quem acerta ganha pontos, e quanto mais rápido, mais pontos.<br>• <b>Votação</b>: sem resposta correta, como o jogo do sapato ou os prêmios da noite.<br>• <b>Palpite</b>: cada um escreve um número (peso do bebê, idade, convidados). Ganha quem chegar mais perto.<br>• <b>Toques</b>: todos tocam no celular ao mesmo tempo para encher a barra na TV.<br>• <b>Mural de mensagens</b>: os convidados escrevem e as mensagens aparecem na TV.</p><p>No final toque em <kbd>Salvar jogos</kbd>.</p>',
+      'warn', 'As perguntas marcadas com <b>✏️ Personalize</b> falam dos homenageados (“Onde foi o primeiro encontro?”). Troque as opções e a resposta pelas verdadeiras antes da festa.'],
+    ['💌', 'Compartilhe o convite', '<p>Toque em <kbd>Enviar pelo WhatsApp</kbd> ou <kbd>Copiar</kbd>. Seus convidados veem um convite animado com contagem regressiva e confirmam com um toque. Não baixam nada nem criam conta.</p>'],
+    ['💎', 'Desbloqueie o evento completo (opcional)', '<p>A versão grátis permite até <b>15 convidados</b> e as <b>primeiras 5 perguntas</b>. O <b>evento completo</b> (R$ 49,90, pagamento único) traz convidados ilimitados, todas as perguntas que você quiser, o jogo de toques, o mural de mensagens, o sorteio animado e o pódio com música, sem a marca de “versão grátis”.</p>',
+      'tip', 'Pague alguns dias antes: Pix e cartão confirmam na hora, mas o boleto pode levar até 3 dias úteis.'],
+  ],
+  day: ['🎉', 'No dia da festa', 'A sala aparece na TV, você comanda pelo notebook e cada convidado joga pelo celular.'],
+  stepsB: [
+    ['📺', 'Prepare a tela', '<p>Você precisa de uma <b>TV ou projetor</b>, um <b>notebook</b> ligado por HDMI (ou espelhando a tela), <b>internet</b> e uma <b>caixa de som</b>.</p>',
+      'tip', 'Faça um teste completo meia hora antes: abra a sala, entre com seu celular e responda uma pergunta.'],
+    ['🚪', 'Abra a sala', '<p>No painel, em <b>Sala ao vivo</b>, toque em <kbd>Abrir a sala</kbd> com a <b>mesma conta Google</b> do evento. Coloque em tela cheia com <kbd>⛶</kbd> e confira se o som está em <kbd>🔊</kbd>.</p>',
+      'warn', 'Na TV vai só a <b>sala</b>, nunca o painel: o painel mostra as respostas corretas.'],
+    ['📱', 'Todos entram', '<p>Os convidados escaneiam o QR da TV, escrevem o nome e aparecem na tela. Se alguém não conseguir escanear, abra o link do convite e toque em <kbd>Entrar na sala</kbd>.</p>',
+      'tip', 'Deixe a senha do Wi-Fi num cartãozinho ao lado da TV.'],
+    ['▶️', 'Jogue com um só botão', '<p>Toque em <kbd>Começar ▶</kbd>. Cada pergunta aparece na TV com opções coloridas e os botões surgem nos celulares. Há um relógio de 20 segundos (30 nos palpites).</p><p>Quando o tempo acaba, ou se você tocar em <kbd>Mostrar resposta</kbd>, a TV mostra a resposta, quantos votaram em cada opção e os pontos. Toque em <kbd>Próximo ▶</kbd> para seguir. A cada 3 perguntas de quiz aparece o <b>ranking ao vivo</b>.</p><p>No menu você pode pular para qualquer jogo.</p>'],
+    ['🏆', 'Ranking, sorteio e grande final', '<p><kbd>Ranking</kbd> mostra a tabela quando você quiser. <kbd>Sorteio</kbd> escolhe ao acaso um vencedor entre todos que estão na sala. <kbd>Final 🏆</kbd> mostra o pódio dos 3 melhores com confete.</p><p><kbd>Reiniciar</kbd> zera os pontos e começa de novo.</p>',
+      'tip', 'Deixe os prêmios do pódio e do sorteio prontos: é o momento que todos esperam.'],
+  ],
+  ideasH: '💡 Ideias por evento',
+  ideas: [
+    ['🧸', 'Chá de bebê', 'Quiz de bebês, “com quem vai se parecer?”, o bolão do peso ao nascer e o balão que enche com os toques de todos. No mural, conselhos para os papais.'],
+    ['💍', 'Casamento', 'O jogo do sapato na TV (quem cozinha melhor?, quem dorme primeiro?), o quiz do casal e um brinde com toques. No mural, mensagens para os noivos.'],
+    ['🎂', 'Aniversário', 'O quiz do aniversariante, o palpite da idade e a piñata digital que quebra com os toques de todos. No mural, os desejos de aniversário.'],
+    ['🏆', 'Empresa', 'Quiz por equipes, os prêmios da noite (coloque os nomes dos colegas nas votações) e o foguete da equipe com toques. No mural, reconhecimentos.'],
+  ],
+  checkH: '✅ Lista para o dia da festa',
+  check: ['Perguntas personalizadas e salvas', 'TV ou projetor ligado ao notebook', 'Conta Google aberta no notebook (a mesma do evento)', 'Internet testada', 'Senha do Wi-Fi à vista', 'Caixa de som ligada e som em 🔊', 'Sala aberta em tela cheia (não o painel)', 'Prêmios do pódio e do sorteio prontos'],
+  faqH: '❓ Perguntas frequentes',
+  faq: [
+    ['Os convidados precisam baixar um app?', 'Não. Tudo funciona no navegador do celular. Só escrevem o nome.'],
+    ['Como os pontos são calculados?', 'No quiz, quem acerta ganha entre 500 e 1.000 pontos: quanto mais rápido, mais pontos. Nas votações todos que votam ganham 100. Nos palpites com resposta real, os 3 mais próximos ganham 800, 500 e 300. No jogo de toques, o mais rápido ganha 300.'],
+    ['E se eu não souber a resposta de um palpite?', 'Deixe em branco. A TV mostrará o palpite da sala (a média), o que também é muito divertido.'],
+    ['Dá para trapacear?', 'Cada convidado responde uma só vez por pergunta, só enquanto ela está aberta, e o horário é marcado pelo servidor. As respostas corretas só você vê no painel.'],
+    ['E se a internet cair?', 'Nada se perde: convidados e pontos ficam salvos. Recarregue a sala e continue de onde parou.'],
+    ['O pagamento é uma assinatura?', 'Não. São R$ 49,90 uma única vez por evento, com Pix, cartão ou boleto.'],
+    ['Preciso de ajuda', 'Escreva para a gente pela página de <a href="/pt/contacto/">contato</a>.'],
+  ],
+  cta: 'Criar meu evento', ctaS: 'Grátis para testar · Evento completo R$ 49,90',
+},
+en: {
+  title: 'Party games guide · Event Kit',
+  k: 'Step-by-step guide', h: 'How to use the games at your party',
+  sub: 'Baby shower, wedding, birthday or company party: trivia, polls, guesses and a live ranking on the TV. Read it once before the party: it takes 5 minutes.',
+  jump: ['Before the party', 'On party day', 'Ideas by event', 'Party-day checklist', 'Questions'],
+  panel: 'Go to panel',
+  before: ['🗓️', 'Before the party', 'Set it up calmly from your phone or computer.'],
+  stepsA: [
+    ['✨', 'Create your event', '<p>Open the <a href="../../panel/">panel</a> with your Google account, tap <kbd>+ New event</kbd> and choose what you are celebrating: <b>Baby shower, Wedding, Birthday or Company</b>. Add the names, date, time and place.</p><p>For a company party you can create <b>teams</b> (for example: Sales, Marketing, Finance). Each guest picks one when joining and the TV shows the team scores.</p>'],
+    ['🎮', 'Set up the games', '<p>Your event comes with sample questions. In <b>Event games</b> you can change any text, mark the correct answer, reorder with <kbd>↑</kbd> <kbd>↓</kbd>, delete and add more.</p><p>• <b>Trivia</b>: 4 options, one correct. Right answers score points, faster means more.<br>• <b>Poll</b>: no right answer, like the shoe game or the awards of the night.<br>• <b>Guess</b>: everyone types a number (baby weight, age, guests). Closest wins.<br>• <b>Taps</b>: everyone taps their phone at once to fill the bar on the TV.<br>• <b>Message wall</b>: guests write and the messages show up on the TV.</p><p>When you are done, tap <kbd>Save games</kbd>.</p>',
+      'warn', 'Questions marked <b>✏️ Personalize it</b> are about the guests of honor (“Where was the first date?”). Change the options and the answer to the real ones before the party.'],
+    ['💌', 'Share the invitation', '<p>Tap <kbd>Send on WhatsApp</kbd> or <kbd>Copy</kbd>. Guests see an animated invitation with a countdown and RSVP with one tap. No downloads, no accounts.</p>'],
+    ['💎', 'Unlock the full event (optional)', '<p>The free version allows up to <b>15 guests</b> and the <b>first 5 questions</b>. The <b>full event</b> (R$ 49.90, one-time payment) brings unlimited guests, as many questions as you want, the tap game, the message wall, the animated prize draw and the podium with music, without the “free version” mark.</p>',
+      'tip', 'Pay a few days early: Pix and cards confirm instantly, but boleto can take up to 3 business days.'],
+  ],
+  day: ['🎉', 'On party day', 'The room shows on the TV, you run it from the laptop and every guest plays on their phone.'],
+  stepsB: [
+    ['📺', 'Set up the screen', '<p>You need a <b>TV or projector</b>, a <b>laptop</b> connected by HDMI (or screen mirroring), <b>internet</b> and a <b>speaker</b>.</p>',
+      'tip', 'Do a full test half an hour before: open the room, join with your phone and answer a question.'],
+    ['🚪', 'Open the room', '<p>In your panel, under <b>Live room</b>, tap <kbd>Open the room</kbd> with the <b>same Google account</b> as the event. Go fullscreen with <kbd>⛶</kbd> and check the sound is on <kbd>🔊</kbd>.</p>',
+      'warn', 'Only the <b>room</b> goes on the TV, never the panel: the panel shows the correct answers.'],
+    ['📱', 'Everyone joins', '<p>Guests scan the QR code on the TV, type their name and appear on the screen. If someone cannot scan, they can open the invitation link and tap <kbd>Join the room</kbd>.</p>',
+      'tip', 'Put the Wi-Fi password on a little sign next to the TV.'],
+    ['▶️', 'Play with one button', '<p>Tap <kbd>Start ▶</kbd>. Each question shows on the TV with colored options and the buttons appear on the phones. There is a 20-second clock (30 for guesses).</p><p>When time runs out, or if you tap <kbd>Show answer</kbd>, the TV shows the answer, the votes per option and the points. Tap <kbd>Next ▶</kbd> to continue. Every 3 trivia questions the <b>live ranking</b> appears.</p><p>Use the menu to jump to any game.</p>'],
+    ['🏆', 'Ranking, prize draw and grand finale', '<p><kbd>Ranking</kbd> shows the table anytime. <kbd>Prize draw</kbd> randomly picks a winner among everyone in the room. <kbd>Final 🏆</kbd> shows the top-3 podium with confetti.</p><p><kbd>Restart</kbd> clears the points and starts over.</p>',
+      'tip', 'Have the podium and prize-draw gifts ready: it is the moment everyone waits for.'],
+  ],
+  ideasH: '💡 Ideas by event',
+  ideas: [
+    ['🧸', 'Baby shower', 'Baby trivia, “who will the baby look like?”, the birth-weight guess and a balloon that inflates with everyone’s taps. On the wall, advice for the parents.'],
+    ['💍', 'Wedding', 'The shoe game on the TV (who cooks better?, who falls asleep first?), couple trivia and a toast with taps. On the wall, messages for the couple.'],
+    ['🎂', 'Birthday', 'Birthday trivia, guess the age and a digital piñata that breaks with everyone’s taps. On the wall, birthday wishes.'],
+    ['🏆', 'Company', 'Team trivia, the awards of the night (put your coworkers’ names in the polls) and the team rocket with taps. On the wall, shout-outs.'],
+  ],
+  checkH: '✅ Party-day checklist',
+  check: ['Questions personalized and saved', 'TV or projector connected to the laptop', 'Google account open on the laptop (same as the event)', 'Internet tested', 'Wi-Fi password visible', 'Speaker connected and sound on 🔊', 'Room open in fullscreen (not the panel)', 'Podium and prize-draw gifts ready'],
+  faqH: '❓ Frequently asked questions',
+  faq: [
+    ['Do guests need to download an app?', 'No. Everything runs in the phone browser. They just type their name.'],
+    ['How are points calculated?', 'In trivia, a right answer scores 500 to 1,000 points: faster means more. In polls everyone who votes gets 100. In guesses with a real answer, the 3 closest get 800, 500 and 300. In the tap game, the fastest gets 300.'],
+    ["What if I don't know the answer to a guess?", 'Leave it blank. The TV will show what the room predicts (the average), which is a lot of fun too.'],
+    ['Can people cheat?', 'Each guest answers once per question, only while it is open, and the server sets the time. Only you can see the correct answers in the panel.'],
+    ['What if the internet drops?', 'Nothing is lost: guests and points are saved. Reload the room and continue where you left off.'],
+    ['Is it a subscription?', 'No. It is R$ 49.90 once per event, with Pix, card or boleto.'],
+    ['I need help', 'Write to us from the <a href="/en/contacto/">contact</a> page.'],
+  ],
+  cta: 'Create my event', ctaS: 'Free to try · Full event R$ 49.90',
+}};
+
+decorate('sky', {clouds: 5, balloons: 7, sparks: 14});
+const done = new Set(JSON.parse(localStorage.getItem('vrf_kit_check_juegos') || '[]'));
+function step([ico, h, body, kind, note], i) {
+  return `<div class="st"><div class="n">${ico}<b>${i}</b></div><div><h3>${h}</h3>${body}${kind ? `<div class="${kind}">${note}</div>` : ''}</div></div>`;
+}
+function render() {
+  const g = G[L] || G.es; document.title = g.title;
+  document.getElementById('toPanel').textContent = g.panel;
+  const a = g.stepsA.length;
+  document.getElementById('guide').innerHTML = `
+  <header class="ghead"><span class="k">${g.k}</span><h1>${g.h}</h1><p>${g.sub}</p>
+    <nav class="jump"><a href="#antes">${g.jump[0]}</a><a href="#dia">${g.jump[1]}</a><a href="#ideas">${g.jump[2]}</a><a href="#lista">${g.jump[3]}</a><a href="#faq">${g.jump[4]}</a></nav></header>
+  <section class="phase" id="antes"><h2><span>${g.before[0]}</span>${g.before[1]}</h2><p>${g.before[2]}</p>
+    <div class="steps">${g.stepsA.map((s, i) => step(s, i + 1)).join('')}</div></section>
+  <section class="phase" id="dia"><h2><span>${g.day[0]}</span>${g.day[1]}</h2><p>${g.day[2]}</p>
+    <div class="steps">${g.stepsB.map((s, i) => step(s, a + i + 1)).join('')}</div></section>
+  <section class="phase" id="ideas"><h2>${g.ideasH}</h2><div class="steps">${g.ideas.map(([i, h, p]) => `<div class="st"><div class="n">${i}</div><div><h3>${h}</h3><p>${p}</p></div></div>`).join('')}</div></section>
+  <section class="phase check" id="lista"><h2>${g.checkH}</h2><ul>${g.check.map((c, i) => `<li data-i="${i}" class="${done.has(i) ? 'ok' : ''}"><i>${done.has(i) ? '✓' : ''}</i><span>${c}</span></li>`).join('')}</ul></section>
+  <section class="phase faq" id="faq"><h2>${g.faqH}</h2>${g.faq.map(([q, r]) => `<details><summary>${q}</summary><p>${r}</p></details>`).join('')}</section>
+  <div class="endcta"><a href="../../panel/">${g.cta}</a><p>${g.ctaS}</p></div>`;
+  document.querySelectorAll('.check li').forEach(li => li.onclick = () => {
+    const i = +li.dataset.i; done.has(i) ? done.delete(i) : done.add(i);
+    localStorage.setItem('vrf_kit_check_juegos', JSON.stringify([...done]));
+    li.classList.toggle('ok', done.has(i)); li.querySelector('i').textContent = done.has(i) ? '✓' : '';
+  });
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+}
+i18nInit(render);
+</script>
+</body>
+</html>

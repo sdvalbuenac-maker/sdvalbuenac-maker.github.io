@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Invitación · Kit de Eventos · Visual Rocket Flyers</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="¡Estás invitado! 🎉">
+<meta property="og:description" content="Kit de Eventos · Visual Rocket Flyers">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/kit.css">
+<link rel="stylesheet" href="../css/party.css">
+<style>
+body{min-height:100vh}
+.wrap{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.minitop{display:flex;justify-content:flex-end;padding:12px 14px 0}
+.hidden{display:none!important}
+.live{margin:18px 18px 10px;padding:18px;border-radius:24px;text-align:center}
+.live .gh{font-size:22px;margin:0 0 10px}
+.center{margin:auto;text-align:center}
+.err{text-align:center;padding:80px 24px;font-size:16px;color:var(--ink-s)}
+</style>
+<!--VRF-STATS--><script data-goatcounter="https://vrfgames.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!--/VRF-STATS-->
+</head>
+<body class="party th-baby">
+<div class="psky" id="psky" style="position:fixed"></div>
+<div class="wrap">
+  <div class="minitop"><div class="langs"><button data-l="es">ES</button><button data-l="pt">PT</button><button data-l="en">EN</button></div></div>
+  <div class="err" id="loading" data-t="loading">Cargando…</div>
+  <div class="err hidden" id="nf" data-t="notFound"></div>
+
+  <div id="inv" class="hidden">
+    <div class="pcard" id="card">
+      <div class="kick" id="cKick"></div>
+      <h1 id="cTitle"></h1>
+      <div class="names" id="cNames"></div>
+      <div class="emb" id="cEmb"></div>
+      <div class="when" id="when"></div>
+      <div class="where" id="where"></div>
+      <div class="count" id="count"></div>
+    </div>
+    <div class="live hidden" id="liveBox">
+      <div class="gh" data-t="gLiveH">¡La sala en vivo está abierta!</div>
+      <button class="big" id="bLive" data-t="gLiveBtn">Entrar a la sala</button>
+    </div>
+    <div class="rsvp">
+      <div id="rsvpForm">
+        <h3 data-t="rsvpH">¿Nos acompañas?</h3>
+        <input class="field" id="rsvpName" maxlength="30" data-ph="yourName" placeholder="Tu nombre">
+        <div class="opts"><button data-r="y" data-t="yes">Voy</button><button data-r="n" data-t="no">No voy</button><button data-r="m" data-t="maybe">Tal vez</button></div>
+        <button class="big" id="rsvpSend" disabled data-t="confirm">Confirmar</button>
+      </div>
+      <div class="done hidden" id="rsvpDone"><div class="ok" id="rsvpOk"></div><p class="gs" style="margin-top:6px" data-t="rsvpThanks"></p></div>
+    </div>
+    <div class="foot">Visual Rocket Flyers · <a href="../" style="color:inherit">Kit de Eventos</a></div>
+  </div>
+</div>
+
+<!-- juego en vivo -->
+<div id="game" class="hidden">
+  <div class="psky" id="psky2"></div>
+  <div class="mybar hidden" id="mybar"><span class="av" id="myAv"></span><span id="myName"></span><em id="myPts"></em></div>
+  <div class="langs"><button data-l="es">ES</button><button data-l="pt">PT</button><button data-l="en">EN</button></div>
+
+  <div class="gstep" id="g-name">
+    <div class="bigicon" id="gEmb"></div>
+    <div class="gh" id="gWelcomeH"></div>
+    <div class="gs" data-t="gWelcome"></div>
+    <input class="field" id="gName" maxlength="20" style="margin-top:22px" data-ph="yourName" placeholder="Tu nombre">
+    <div id="teamBox" class="hidden"><div class="gs" style="margin-top:16px;font-weight:700" data-t="gTeam"></div><div class="teams" id="teams"></div></div>
+    <button class="big" id="gJoin" disabled data-t="gJoin">Entrar</button>
+    <div class="tiny" data-t="gNoApp">Sin descargar nada · Sin registro</div>
+  </div>
+  <div class="gstep" id="g-full"><div class="center"><div class="bigicon">🎈</div><div class="gs" data-t="gFull"></div></div></div>
+  <div class="gstep" id="g-wait"><div class="center"><div class="bigicon" id="wEmb"></div><div class="gh" data-t="gLook"></div><div class="gs" id="wSub"></div></div></div>
+
+  <div class="gstep" id="g-q">
+    <div class="tbar"><i id="qBar"></i></div>
+    <div class="gq" id="qText"></div>
+    <div class="ans" id="qAns"></div>
+    <div id="qGuess" class="hidden"><input class="field" id="gGuess" type="number" inputmode="decimal" step="any" data-ph="gGuessPh" style="font-size:24px;text-align:center"><button class="big" id="gGuessBtn" data-t="gSendA"></button></div>
+  </div>
+  <div class="gstep" id="g-sent"><div class="center"><div class="bigicon">✨</div><div class="gh" id="sentH"></div><div class="gs" data-t="gWaitRes"></div></div></div>
+  <div class="gstep" id="g-res"><div class="center"><div class="bigicon" id="rIcon"></div><div class="gh" id="rH"></div><div class="ptsup" id="rPts"></div><div class="gs" id="rS"></div></div></div>
+  <div class="gstep" id="g-rank"><div class="myrank"><div class="gs" data-t="gPos"></div><div class="pos" id="kPos">—</div><div class="gh" id="kPts"></div><div class="gs" data-t="gLook"></div></div></div>
+  <div class="gstep" id="g-tap">
+    <div class="gh" id="tapH"></div><div class="gs" data-t="gTapS"></div>
+    <div class="tapbtn" id="tapBtn"></div>
+    <div class="tapn" id="tapN">0</div><div class="gs" data-t="gTaps"></div>
+  </div>
+  <div class="gstep" id="g-wall">
+    <div class="bigicon">💌</div><div class="gh" id="wallH"></div>
+    <textarea class="field" id="wallMsg" maxlength="80" style="margin-top:14px"></textarea>
+    <button class="big" id="wallSend" disabled data-t="gSendA"></button>
+    <div class="gs hidden" id="wallOk" style="margin-top:14px;font-weight:700;color:var(--ac1)"></div>
+  </div>
+  <div class="gstep" id="g-raffle"><div class="center"><div class="bigicon" id="raIcon">🎁</div><div class="gh" id="raH"></div><div class="gs" id="raS"></div></div></div>
+  <div class="gstep" id="g-end"><div class="myrank"><div class="bigicon" id="eIcon">🏆</div><div class="gh" id="eH"></div><div class="ptsup" id="ePts"></div><div class="gs" data-t="gThanks"></div></div></div>
+  <canvas class="fx" id="fx" style="position:fixed"></canvas>
+</div>
+
+<script src="../js/firebase-config.js"></script>
+<script src="../js/i18n.js"></script>
+<script src="../js/games.js"></script>
+<script src="../js/fx.js"></script>
+<script type="module">
+import {db, doc, setDoc, updateDoc, onSnapshot, collection, query, where, serverTimestamp, getCountFromServer, ensureGuest, eventId, inviteUrl, FREE_LIMIT} from '../js/fb.js';
+
+const $ = id => document.getElementById(id);
+const ID = eventId();
+const SHAPES = ['▲', '◆', '●', '■', '★', '♥'];
+let ev = null, live = null, me = null, mine = {}, scores = {pts: {}, last: {}}, inGame = false, lastKey = '', team = '', bar = 0;
+const relang = i18nInit(() => { renderInv(); renderGame(true); });
+const ms = ts => ts && ts.toMillis ? ts.toMillis() : (typeof ts === 'number' ? ts : 0);
+
+/* ---------- arranque ---------- */
+(async () => {
+  if (!ID) { $('loading').classList.add('hidden'); $('nf').classList.remove('hidden'); return; }
+  me = await ensureGuest();
+  onSnapshot(doc(db, 'events', ID), s => {
+    $('loading').classList.add('hidden');
+    if (!s.exists()) { $('nf').classList.remove('hidden'); return; }
+    const first = !ev; ev = s.data();
+    if (!isParty(ev.type)) { location.replace(inviteUrl(ID, ev.type) + location.search.replace(/^\?id=[^&]*/, '').replace(/^&?/, '&')); return; }
+    $('inv').classList.remove('hidden');
+    if (first && ev.lang && !localStorage.getItem('vrf_lang')) { L = ev.lang; relang(); }
+    document.body.className = 'party th-' + EV[ev.type].theme; sky(); renderInv(); renderGame(true);
+  }, () => { $('loading').classList.add('hidden'); $('nf').classList.remove('hidden'); });
+  onSnapshot(doc(db, 'events', ID, 'guests', me.uid), s => { mine = s.exists() ? s.data() : {}; renderRsvp(); renderGame(); });
+  onSnapshot(doc(db, 'events', ID, 'live', 'state'), s => { live = s.exists() ? s.data({serverTimestamps: 'estimate'}) : null; onLive(); });
+  onSnapshot(doc(db, 'events', ID, 'live', 'scores'), s => { scores = s.data() || {pts: {}, last: {}}; renderGame(); });
+  if (new URLSearchParams(location.search).get('live')) openGame();
+})();
+
+let skyDone = '';
+function sky() {
+  if (skyDone === ev.type) return; skyDone = ev.type;
+  ['psky', 'psky2'].forEach(id => { const s = $(id); s.innerHTML = '';
+    for (let i = 0; i < 26; i++) { const d = document.createElement('i'); d.className = 'st'; d.style.left = Math.random() * 100 + '%'; d.style.top = Math.random() * 100 + '%'; d.style.animationDelay = -Math.random() * 3 + 's'; s.appendChild(d); }
+    const fl = {baby: ['🎈', '🍼', '🧸'], boda: ['🤍', '✨', '🕊️'], cumple: ['🎈', '🎉', '⭐'], empresa: ['✨', '⭐', '🏆']}[ev.type];
+    for (let i = 0; i < 4; i++) { const d = document.createElement('div'); d.className = 'fl'; d.textContent = fl[i % 3]; d.style.left = (8 + i * 24) + '%'; d.style.animationDuration = (16 + i * 4) + 's'; d.style.animationDelay = -i * 5 + 's'; s.appendChild(d); } });
+}
+
+/* ---------- invitación ---------- */
+function renderInv() {
+  if (!ev) return; const ty = ev.type;
+  $('cKick').textContent = evText(ty, 'kick');
+  $('cTitle').textContent = ty === 'baby' ? evText(ty, 'title') : (ev.names || '');
+  $('cNames').textContent = ty === 'baby' ? (ev.names || '') : ''; $('cNames').classList.toggle('hidden', ty !== 'baby');
+  $('cEmb').textContent = EV[ty].icon; $('gEmb').textContent = EV[ty].icon; $('wEmb').textContent = EV[ty].icon;
+  $('gWelcomeH').textContent = evText(ty, 'welcome');
+  $('where').textContent = ev.place || '';
+  const d = new Date(ev.date);
+  if (!isNaN(d)) { const s = new Intl.DateTimeFormat(t('dateFmt'), {weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'}).format(d); $('when').textContent = s.charAt(0).toUpperCase() + s.slice(1); }
+  const tm = ev.teams || []; $('teamBox').classList.toggle('hidden', !tm.length);
+  $('teams').innerHTML = tm.map(x => `<button data-t2="${esc(x)}" class="${x === team ? 'sel' : ''}">${esc(x)}</button>`).join('');
+  document.querySelectorAll('#teams button').forEach(b => b.onclick = () => { team = b.dataset.t2; document.querySelectorAll('#teams button').forEach(x => x.classList.toggle('sel', x === b)); joinCheck(); blip(700); });
+  tick();
+}
+function tick() {
+  if (!ev) return; const end = new Date(ev.date); if (isNaN(end)) return; let d = Math.max(0, end - Date.now()) / 1000;
+  $('count').innerHTML = [[Math.floor(d / 86400), 'days'], [Math.floor(d % 86400 / 3600), 'hours'], [Math.floor(d % 3600 / 60), 'mins'], [Math.floor(d % 60), 'secs']].map(([v, k]) => `<div><b>${String(v).padStart(2, '0')}</b><small>${t(k)}</small></div>`).join('');
+}
+setInterval(tick, 1000);
+let rChoice = null;
+const rCheck = () => $('rsvpSend').disabled = !($('rsvpName').value.trim() && rChoice);
+$('rsvpName').oninput = rCheck;
+document.querySelectorAll('.opts button').forEach(b => b.onclick = () => { rChoice = b.dataset.r; document.querySelectorAll('.opts button').forEach(x => x.classList.toggle('on', x === b)); rCheck(); blip(660); });
+$('rsvpSend').onclick = async () => {
+  const n = $('rsvpName').value.trim(); $('rsvpSend').disabled = true;
+  try { await setDoc(doc(db, 'events', ID, 'guests', me.uid), {name: n, rsvp: rChoice, lang: L, updatedAt: serverTimestamp(), ...(mine.name ? {} : {joinedAt: serverTimestamp()})}, {merge: true});
+    if (rChoice === 'y') { burst($('card')); SFX.fanfare(); } else SFX.join(); } catch (e) { rCheck(); alert(e.message || e); }
+};
+function renderRsvp() {
+  const done = !!mine.rsvp; $('rsvpForm').classList.toggle('hidden', done); $('rsvpDone').classList.toggle('hidden', !done);
+  if (done) $('rsvpOk').textContent = t({y: 'okY', n: 'okN', m: 'okM'}[mine.rsvp], {n: mine.name});
+  if (mine.name && !$('gName').value) { $('gName').value = mine.name; joinCheck(); }
+  if (mine.team) team = mine.team;
+}
+
+/* ---------- sala en vivo ---------- */
+$('bLive').onclick = openGame;
+function openGame() { inGame = true; $('game').classList.remove('hidden'); renderGame(true); }
+function gstep(id) { document.querySelectorAll('#game .gstep').forEach(s => s.classList.toggle('on', s.id === 'g-' + id)); }
+const joinCheck = () => $('gJoin').disabled = !($('gName').value.trim() && (!(ev && (ev.teams || []).length) || team));
+$('gName').oninput = joinCheck;
+$('gJoin').onclick = async () => {
+  const n = $('gName').value.trim(); if (!n) return; $('gJoin').disabled = true;
+  try {
+    if (!ev.paid && !mine.inRoom) { const c = await getCountFromServer(query(collection(db, 'events', ID, 'guests'), where('inRoom', '==', true)));
+      if (c.data().count >= FREE_LIMIT) { gstep('full'); return; } }
+    await setDoc(doc(db, 'events', ID, 'guests', me.uid), {name: n, inRoom: true, lang: L, ...(team ? {team} : {}), updatedAt: serverTimestamp(), ...(mine.name ? {} : {joinedAt: serverTimestamp()})}, {merge: true});
+    blip(880);
+  } catch (e) { joinCheck(); alert(e.message || e); }
+};
+
+/* responder */
+async function answer(v) {
+  if (!live || live.stage !== 'q' || mine.ansQ === live.qKey) return;
+  pendingKey = live.qKey; renderGame();
+  try { await updateDoc(doc(db, 'events', ID, 'guests', me.uid), {ans: v, ansQ: live.qKey, ansAt: serverTimestamp()}); SFX.sparkle(); if (navigator.vibrate) navigator.vibrate([20, 30, 20]); }
+  catch (e) { pendingKey = ''; renderGame(); }
+}
+let pendingKey = '';
+$('gGuessBtn').onclick = () => { const v = parseFloat(String($('gGuess').value).replace(',', '.')); if (isFinite(v)) answer(v); };
+
+/* toques */
+let taps = 0, tapKey = '', tapSent = 0, tapTimer = 0;
+$('tapBtn').addEventListener('pointerdown', e => { e.preventDefault(); if (!live || live.stage !== 'tap') return;
+  if (tapKey !== live.tapKey) { tapKey = live.tapKey; taps = 0; tapSent = 0; }
+  taps++; $('tapN').textContent = taps; const b = $('tapBtn'); b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
+  if (navigator.vibrate) navigator.vibrate(8); blip(500 + (taps % 12) * 40, .04, .03);
+  if (!tapTimer) tapTimer = setTimeout(flushTaps, 700); });
+async function flushTaps() { tapTimer = 0; if (taps === tapSent || !live || live.stage !== 'tap') return; const n = taps; tapSent = n;
+  try { await updateDoc(doc(db, 'events', ID, 'guests', me.uid), {taps: n, tapR: tapKey}); } catch (e) { tapSent = 0; } }
+
+/* muro */
+$('wallMsg').oninput = () => $('wallSend').disabled = !$('wallMsg').value.trim();
+$('wallSend').onclick = async () => { const m = $('wallMsg').value.trim().slice(0, 80); if (!m) return; $('wallSend').disabled = true;
+  try { await updateDoc(doc(db, 'events', ID, 'guests', me.uid), {msg: m, wallAt: serverTimestamp()}); $('wallMsg').value = ''; $('wallOk').textContent = t('gWallSent') + ' · ' + t('gWallMore'); $('wallOk').classList.remove('hidden'); SFX.sparkle(); }
+  catch (e) { $('wallSend').disabled = false; } };
+
+function onLive() {
+  if (!live) return;
+  $('liveBox').classList.toggle('hidden', !(live.stage && live.stage !== 'lobby') && !live.open);
+  const key = live.stage + ':' + (live.qKey || '') + ':' + (live.tapKey || '') + ':' + (live.raffleAt || '');
+  if (key !== lastKey) { const prev = lastKey; lastKey = key; if (inGame && prev) onEnter(live.stage); }
+  renderGame();
+}
+function onEnter(st) {
+  if (st === 'q') { SFX.join(); if (navigator.vibrate) navigator.vibrate(30); $('gGuess').value = ''; }
+  if (st === 'reveal') { const p = (scores.last || {})[me.uid]; if (live.q && live.q.k === 'trivia' && mine.ansQ === live.qKey && mine.ans === live.ans) { confetti(EV[ev.type].confetti, 120); SFX.fanfare(); } }
+  if (st === 'tapdone') { confetti(EV[ev.type].confetti, 160); SFX.climax(); }
+  if (st === 'wall') { $('wallOk').classList.add('hidden'); }
+  if (st === 'raffle') setTimeout(() => { if (live.winnerUid === me.uid) { confetti(EV[ev.type].confetti, 220); SFX.winner(); if (navigator.vibrate) navigator.vibrate([80, 60, 200]); } renderGame(); }, ev.paid ? 6300 : 2300);
+  if (st === 'podium') setTimeout(() => { const p = myPos(); if (p && p <= 3) { confetti(EV[ev.type].confetti, 220); SFX.climax(); } }, 1200);
+}
+function myPos() {
+  const arr = Object.entries(scores.pts || {}).sort((a, b) => b[1] - a[1]); const i = arr.findIndex(([u]) => u === me.uid); return i < 0 ? 0 : i + 1;
+}
+function renderGame(force) {
+  if (!inGame || !ev) return;
+  if (mine.name) { $('myAv').style.background = avColor(mine.name); $('myAv').textContent = mine.name[0].toUpperCase(); $('myName').textContent = mine.name; }
+  const myP = (scores.pts || {})[me.uid] || 0; $('myPts').textContent = myP ? myP.toLocaleString(t('dateFmt')) : '';
+  $('mybar').classList.toggle('hidden', !mine.inRoom);
+  if (!mine.inRoom) { if (!$('g-full').classList.contains('on')) gstep('name'); return; }
+  const st = live ? live.stage : 'lobby';
+  if (st === 'lobby') { $('wSub').textContent = ''; return gstep('wait'); }
+  if (st === 'q') {
+    const q = live.q || {}; const done = mine.ansQ === live.qKey || pendingKey === live.qKey;
+    if (done) { $('sentH').textContent = t(q.k === 'poll' ? 'gVoted' : 'gSent'); return gstep('sent'); }
+    $('qText').textContent = q.q + (q.unit ? ` (${q.unit})` : '');
+    if (q.k === 'guess') { $('qAns').innerHTML = ''; $('qGuess').classList.remove('hidden'); }
+    else { $('qGuess').classList.add('hidden');
+      if ($('qAns').dataset.k !== live.qKey || force) { $('qAns').dataset.k = live.qKey;
+        $('qAns').innerHTML = (q.o || []).map((o, i) => `<button class="c${i}" data-i="${i}"><i>${SHAPES[i]}</i>${esc(o)}</button>`).join('');
+        $('qAns').querySelectorAll('button').forEach(b => b.onclick = () => answer(+b.dataset.i)); } }
+    clearInterval(bar); const step = () => { const left = Math.max(0, ms(live.qStart) + (live.qDur || 20) * 1000 - Date.now()); $('qBar').style.transform = `scaleX(${left / ((live.qDur || 20) * 1000)})`; if (!left) clearInterval(bar); };
+    step(); bar = setInterval(step, 250);
+    return gstep('q');
+  }
+  if (st === 'reveal') {
+    const q = live.q || {}, answered = mine.ansQ === live.qKey, gain = (scores.key === live.qKey ? (scores.last || {})[me.uid] : undefined);
+    let icon = '👀', h = t('gLook'), s = '';
+    if (!answered) { icon = '⏰'; h = t('gTimeUp'); }
+    else if (q.k === 'trivia') { const ok = mine.ans === live.ans; icon = ok ? '🎉' : '🤍'; h = t(ok ? 'gRight' : 'gWrong'); if (!ok && q.o) s = t('xRight') + ' ' + q.o[live.ans]; }
+    else if (q.k === 'poll') { icon = '🗳️'; h = t('gVoted'); }
+    else { icon = '🎯'; h = live.ans !== null && live.ans !== undefined ? t('xReal') + ': ' + live.ans + (q.unit ? ' ' + q.unit : '') : t('gLook'); }
+    $('rIcon').textContent = icon; $('rH').textContent = h; $('rS').textContent = s; $('rPts').textContent = gain ? t('gPts', {n: gain}) : '';
+    return gstep('res');
+  }
+  if (st === 'rank') { const p = myPos(); $('kPos').textContent = p ? p + 'º' : '—'; $('kPts').textContent = t('gTot', {n: myP.toLocaleString(t('dateFmt'))}); return gstep('rank'); }
+  if (st === 'tap') { $('tapH').textContent = evText(ev.type, 'tap'); $('tapBtn').textContent = EV[ev.type].tapIcon; if (tapKey !== live.tapKey) $('tapN').textContent = 0; return gstep('tap'); }
+  if (st === 'tapdone') { $('rIcon').textContent = EV[ev.type].tapEnd; $('rH').textContent = evText(ev.type, 'tapDone'); $('rS').textContent = live.mvp ? '⚡ ' + t('xMvp', {n: live.mvp}) : '';
+    const g = scores.key === live.tapKey ? (scores.last || {})[me.uid] : 0; $('rPts').textContent = g ? t('gPts', {n: g}) : ''; return gstep('res'); }
+  if (st === 'wall') { $('wallH').textContent = evText(ev.type, 'wall'); return gstep('wall'); }
+  if (st === 'raffle') { const done = Date.now() - (live.raffleAt || 0) > (ev.paid ? 6200 : 2200), won = live.winnerUid === me.uid;
+    $('raIcon').textContent = done ? (won ? '👑' : '🎁') : '🎁'; $('raH').textContent = done ? (won ? t('gYouWin') : (live.winner || '')) : t('xRaffle'); $('raS').textContent = done && !won ? t('wins') : t('gLook'); return gstep('raffle'); }
+  if (st === 'podium') { const p = myPos(); $('eIcon').textContent = p === 1 ? '🏆' : p === 2 ? '🥈' : p === 3 ? '🥉' : '🎉'; $('eH').textContent = p === 1 ? t('gChamp') : p ? t('gFinal', {n: p}) : t('gThanks');
+    $('ePts').textContent = myP ? t('gTot', {n: myP.toLocaleString(t('dateFmt'))}) : ''; return gstep('end'); }
+  gstep('wait');
+}
+</script>
+</body>
+</html>

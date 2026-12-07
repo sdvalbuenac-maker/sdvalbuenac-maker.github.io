@@ -124,7 +124,7 @@ function sizeFx(){fx=fx||document.getElementById('fx');if(!fx)return;fctx=fctx||
 addEventListener('resize',sizeFx);
 function confetti(kind,amount=220){
   sizeFx();if(!fx)return;const W=fx.width,H=fx.height;
-  const pal=kind==='g'?['#FFC2D6','#F28DB2','#FFE1EC','#D9B45A','#F2DDA0','#fff']:kind==='b'?['#BFE3FF','#7FC0F2','#E3F3FF','#D9B45A','#F2DDA0','#fff']:['#FFC2D6','#BFE3FF','#E8D9FF','#D9B45A','#F2DDA0'];
+  const pal=Array.isArray(kind)?kind:kind==='g'?['#FFC2D6','#F28DB2','#FFE1EC','#D9B45A','#F2DDA0','#fff']:kind==='b'?['#BFE3FF','#7FC0F2','#E3F3FF','#D9B45A','#F2DDA0','#fff']:['#FFC2D6','#BFE3FF','#E8D9FF','#D9B45A','#F2DDA0'];
   for(let i=0;i<amount;i++){const L0=i%2===0,a=-Math.PI/2+(L0?.55:-.55)+(Math.random()-.5)*.5,sp=(.7+Math.random()*.6)*H*.032;
     parts.push({x:L0?W*.02:W*.98,y:H*1.02,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,w:(6+Math.random()*8)*devicePixelRatio,h:(3+Math.random()*5)*devicePixelRatio,
       r:Math.random()*6,vr:(Math.random()-.5)*.35,c:pal[i%pal.length],sh:Math.random()<.25?'c':'r',life:1})}

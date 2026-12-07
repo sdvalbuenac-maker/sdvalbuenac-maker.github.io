@@ -139,6 +139,7 @@ const relang = i18nInit(() => { renderInv(); renderGame(true); });
   onSnapshot(doc(db, 'events', ID), s => {
     $('loading').classList.add('hidden');
     if (!s.exists()) { $('nf').classList.remove('hidden'); return; }
+    if (s.data().type && s.data().type !== 'reveal') { location.replace('../fiesta/' + location.search); return; }
     const first = !ev; ev = s.data(); $('inv').classList.remove('hidden');
     if (first && ev.lang && !localStorage.getItem('vrf_lang')) { L = ev.lang; relang(); }
     renderInv();

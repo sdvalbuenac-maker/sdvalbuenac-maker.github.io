@@ -126,6 +126,7 @@ onUser(async u => {
   me = u;
   let s; try { s = await getDoc(doc(db, 'events', ID)); } catch (e) { return gate(t('notFound'), '', false); }
   if (!s.exists()) return gate(t('notFound'), '', false);
+  if (s.data().type && s.data().type !== 'reveal') { location.replace('../tv/' + location.search); return; }
   if (s.data().ownerUid !== u.uid) return gate(t('onlyOwner'), u.email || '', true);
   try { secret = (await getDoc(doc(db, 'events', ID, 'private', 'secret'))).data()?.result || null; } catch (e) {}
   $('gate').classList.add('hidden'); $('room').classList.remove('hidden');

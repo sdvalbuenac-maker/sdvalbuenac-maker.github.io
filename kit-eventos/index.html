@@ -41,6 +41,11 @@ main{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:30px 18px
 .plan li:before{content:'✓';position:absolute;left:0;top:6px;font-weight:700;color:#3aa66b}
 .plan a{text-align:center;padding:14px;border-radius:16px;font-weight:700;text-decoration:none;background:#fff;color:var(--ink);box-shadow:0 0 0 2px #EADFE6 inset}
 .plan.pro a{background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#5b4413;box-shadow:none}
+.types{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
+.types a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px;border-radius:18px;background:#fff;box-shadow:0 0 0 2px #EADFE6 inset;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;text-align:center;transition:transform .2s,box-shadow .2s}
+.types a:hover{transform:translateY(-3px);box-shadow:0 0 0 2px var(--gold) inset,0 10px 24px rgba(90,74,99,.12)}
+.types a span{font-size:34px}
+@media(max-width:720px){.types{grid-template-columns:repeat(3,1fr)}}
 footer{text-align:center;font-size:13px;color:var(--ink-s);margin-top:34px}
 footer a{color:inherit}
 @media(max-width:720px){.steps,.plans{grid-template-columns:1fr}.sec{padding:22px}}
@@ -64,10 +69,23 @@ footer a{color:inherit}
       <ellipse cx="60" cy="72" rx="6" ry="4.5" fill="#5A4A63"/><path d="M53 82q7 6 14 0" stroke="#5A4A63" stroke-width="3" fill="none" stroke-linecap="round"/>
       <circle cx="36" cy="72" r="6" fill="#FFB3CB" opacity=".7"/><circle cx="84" cy="72" r="6" fill="#A9D8FF" opacity=".7"/>
     </svg>
-    <h1 data-t="lHero">La revelación que todos van a recordar</h1>
+    <h1 data-t="lHero">La fiesta que todos van a recordar</h1>
     <p data-t="lSub"></p>
     <div class="cta"><a class="p" href="panel/" data-t="lCreate">Crear mi evento</a><a class="s" href="demo/" data-t="lDemo">Ver la demostración</a></div>
     <p style="margin-top:16px"><a href="guia/" data-t="guideL" style="color:var(--ink);font-weight:600">Ver la guía paso a paso</a> →</p>
+  </section>
+
+  <section class="sec">
+    <h2 data-t="lTypesH">¿Qué vas a celebrar?</h2>
+    <p style="text-align:center;margin:0" data-t="lTypesS"></p>
+    <div class="types">
+      <a href="panel/?type=reveal"><span>🍼</span><b data-t="tyReveal">Revelación</b></a>
+      <a href="panel/?type=baby"><span>🧸</span><b data-t="tyBaby">Baby shower</b></a>
+      <a href="panel/?type=boda"><span>💍</span><b data-t="tyBoda">Boda</b></a>
+      <a href="panel/?type=cumple"><span>🎂</span><b data-t="tyCumple">Cumpleaños</b></a>
+      <a href="panel/?type=empresa"><span>🏆</span><b data-t="tyEmpresa">Empresa</b></a>
+    </div>
+    <p style="text-align:center;margin-top:16px"><a href="guia/juegos/" style="color:var(--ink);font-weight:600" data-t="gGuide"></a></p>
   </section>
 
   <section class="sec">

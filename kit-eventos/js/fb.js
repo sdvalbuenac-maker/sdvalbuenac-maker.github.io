@@ -3,20 +3,22 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
 import {getAuth, onAuthStateChanged, signInAnonymously, signInWithPopup, GoogleAuthProvider, signOut}
   from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
-import {getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, collection, query, where, getDocs, serverTimestamp, writeBatch}
+import {getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, collection, query, where, getDocs, serverTimestamp, writeBatch, getCountFromServer}
   from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
 
 export const app = initializeApp(window.VRF_FIREBASE);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
-export {doc, getDoc, setDoc, updateDoc, onSnapshot, collection, query, where, getDocs, serverTimestamp, writeBatch, signOut};
+export {doc, getDoc, setDoc, updateDoc, onSnapshot, collection, query, where, getDocs, serverTimestamp, writeBatch, signOut, getCountFromServer};
 
 export const PAY_API = 'https://kit-eventos-pagos.sdvalbuenac.workers.dev';
 export const FREE_LIMIT = 15;
 export const SITE = location.origin.includes('visualrocketflyers.com') ? 'https://visualrocketflyers.com' : location.origin;
 export const BASE = (location.pathname.match(/^(.*\/kit-eventos)\//) || ['', '/kit-eventos'])[1];
-export const inviteUrl = id => `${SITE}${BASE}/e/?id=${id}`;
-export const roomUrl = id => `${SITE}${BASE}/sala/?id=${id}`;
+/* revelación usa e/ y sala/; el resto de eventos (motor de juegos) usa fiesta/ y tv/ */
+const isReveal = type => !type || type === 'reveal';
+export const inviteUrl = (id, type) => `${SITE}${BASE}/${isReveal(type) ? 'e' : 'fiesta'}/?id=${id}`;
+export const roomUrl = (id, type) => `${SITE}${BASE}/${isReveal(type) ? 'sala' : 'tv'}/?id=${id}`;
 
 /* usuario actual (espera a que Firebase lo sepa) */
 export function currentUser() {

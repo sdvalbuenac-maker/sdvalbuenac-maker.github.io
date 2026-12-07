@@ -41,7 +41,7 @@ const T={
 };
 /* ---- textos de la versión real (panel, invitación, sala) ---- */
 Object.assign(T.es,{
-  lHero:'La revelación que todos van a recordar',lSub:'Invitación animada, confirmaciones y un juego en vivo en la pantalla grande. Los invitados votan desde el celular con un QR, sin descargar nada.',
+  lHero:'La fiesta que todos van a recordar',lSub:'Invitación animada, confirmaciones y un juego en vivo en la pantalla grande. Los invitados votan desde el celular con un QR, sin descargar nada.',
   lCreate:'Crear mi evento',lDemo:'Ver la demostración',lHowH:'Así funciona',
   lHow1:'Creas tu evento en un minuto y eliges en secreto: niña o niño.',lHow2:'Compartes la invitación por WhatsApp. Los invitados confirman con un toque.',lHow3:'El día de la fiesta abres la sala en la TV. Todos votan y llega la gran revelación.',
   lFreeH:'Gratis',lFreeP:'para probar',lFree1:'Invitación y confirmaciones',lFree2:'Sala en vivo hasta 15 invitados',lFree3:'Revelación sencilla',lFree4:'Sorteo simple',
@@ -60,7 +60,7 @@ Object.assign(T.es,{
   bNext:'Siguiente',noVotes:'Todavía no hay votos.',
 });
 Object.assign(T.pt,{
-  lHero:'O chá revelação que todos vão lembrar',lSub:'Convite animado, confirmações e um jogo ao vivo no telão. Os convidados votam pelo celular com um QR, sem baixar nada.',
+  lHero:'A festa que todos vão lembrar',lSub:'Convite animado, confirmações e um jogo ao vivo no telão. Os convidados votam pelo celular com um QR, sem baixar nada.',
   lCreate:'Criar meu evento',lDemo:'Ver a demonstração',lHowH:'Como funciona',
   lHow1:'Você cria o evento em um minuto e escolhe em segredo: menina ou menino.',lHow2:'Compartilha o convite pelo WhatsApp. Os convidados confirmam com um toque.',lHow3:'No dia da festa você abre a sala na TV. Todos votam e chega a grande revelação.',
   lFreeH:'Grátis',lFreeP:'para testar',lFree1:'Convite e confirmações',lFree2:'Sala ao vivo até 15 convidados',lFree3:'Revelação simples',lFree4:'Sorteio simples',
@@ -79,7 +79,7 @@ Object.assign(T.pt,{
   bNext:'Seguinte',noVotes:'Ainda não há votos.',
 });
 Object.assign(T.en,{
-  lHero:'The reveal everyone will remember',lSub:'Animated invitation, RSVPs and a live game on the big screen. Guests vote from their phones with a QR code, nothing to download.',
+  lHero:'The party everyone will remember',lSub:'Animated invitation, RSVPs and a live game on the big screen. Guests vote from their phones with a QR code, nothing to download.',
   lCreate:'Create my event',lDemo:'See the demo',lHowH:'How it works',
   lHow1:'Create your event in a minute and secretly choose: girl or boy.',lHow2:'Share the invitation on WhatsApp. Guests RSVP with one tap.',lHow3:'On party day, open the room on the TV. Everyone votes, then the big reveal.',
   lFreeH:'Free',lFreeP:'to try it',lFree1:'Invitation and RSVPs',lFree2:'Live room up to 15 guests',lFree3:'Simple reveal',lFree4:'Simple prize draw',
@@ -103,6 +103,33 @@ Object.assign(T.es,{guide:'¿Cómo se usa?',guideL:'Ver la guía paso a paso'});
 Object.assign(T.es,{planH:'Elige tu versión',planFree:'Gratis',planFreeS:'Hasta 15 invitados · para probar',planPro:'Evento completo',planProS:'Ilimitado · cuenta de 10 s · ruleta · sin marca',fCreatePay:'Crear y pagar R$ 49,90',lTryFree:'Probar gratis',lGetPro:'Obtener el evento completo'});
 Object.assign(T.pt,{planH:'Escolha sua versão',planFree:'Grátis',planFreeS:'Até 15 convidados · para testar',planPro:'Evento completo',planProS:'Ilimitado · contagem de 10 s · roleta · sem marca',fCreatePay:'Criar e pagar R$ 49,90',lTryFree:'Testar grátis',lGetPro:'Obter o evento completo'});
 Object.assign(T.en,{planH:'Choose your version',planFree:'Free',planFreeS:'Up to 15 guests · to try it',planPro:'Full event',planProS:'Unlimited · 10 s countdown · wheel · no mark',fCreatePay:'Create and pay R$ 49.90',lTryFree:'Try it free',lGetPro:'Get the full event'});
+
+/* motor de juegos: baby shower, bodas, cumpleaños, empresas */
+Object.assign(T.es,{pType:'¿Qué vas a celebrar?',lTypesH:'¿Qué vas a celebrar?',lTypesS:'Elige tu evento: cada uno trae sus juegos listos para personalizar.',tyReveal:'Revelación',tyBaby:'Baby shower',tyBoda:'Boda',tyCumple:'Cumpleaños',tyEmpresa:'Empresa',fHParty:'Nuevo evento',fTeams:'Equipos (opcional, separados por coma)',fTeamsPh:'Ventas, Marketing, Finanzas',
+ gGuide:'📖 Guía de los juegos paso a paso',gamesH:'Juegos del evento',gamesS:'Edita las preguntas a tu gusto. Las marcadas con ✏️ son personales: cámbialas antes de la fiesta.',kTrivia:'Trivia',kPoll:'Votación',kGuess:'Predicción',kTap:'Toques',kWall:'Muro de mensajes',
+ qText:'Pregunta',qOpt:'Opción {n}',qRight:'Correcta',qAns:'Respuesta real (opcional)',qUnit:'Unidad',qAdd:'Agregar:',qSave:'Guardar juegos',qSaved:'¡Guardado!',qDel:'Borrar',qPers:'✏️ Personalízala',qLock:'🔒 Evento completo',qFree:'Versión gratis: se juegan las primeras {n} preguntas. Los toques y el muro de mensajes vienen en el evento completo.',
+ qTapD:'Todos tocan su celular a la vez para llenar la barra en la TV.',qWallD:'Los invitados escriben y los mensajes aparecen en la TV.',qGuessD:'Gana quien quede más cerca. Si no sabes la respuesta, la TV muestra lo que predice la sala.',
+ xNext:'Siguiente ▶',xStart:'Empezar ▶',xReveal:'Mostrar respuesta',xRank:'Ranking',xRaffle:'Sorteo',xEnd:'Final 🏆',xNow:'En pantalla: {s}',xQof:'{a} de {b}',xAnswered:'{n} respondieron',xLobbyS:'Escanea el QR y juega desde tu celular',xRankH:'Ranking en vivo',xTeamsH:'Equipos',xPodiumH:'¡Los campeones de la noche!',
+ xRoomAvg:'La sala predice',xReal:'Respuesta real',xClosest:'Más cerca',xNoAns:'Nadie respondió todavía',xTapGo:'¡Toquen sin parar!',xMvp:'El más rápido: {n}',xRaffleS:'Entre todos los que están en la sala',xWallS:'Escanea el QR y escribe el tuyo',xRight:'¡Correcta!',xPolls:'votos',
+ gLook:'Mira la pantalla grande 👀',gTeam:'Elige tu equipo',gSent:'¡Respuesta enviada!',gWaitRes:'Espera el resultado en la TV…',gRight:'¡Correcto!',gWrong:'¡Uy! No era esa',gTimeUp:'Se acabó el tiempo',gPts:'+{n} puntos',gPos:'Vas en el puesto',gTot:'{n} puntos',gGuessPh:'Tu respuesta',gSendA:'Enviar',gVoted:'¡Voto registrado!',gTapS:'¡Toca sin parar!',gWallSent:'¡Tu mensaje ya está en la pantalla!',gWallMore:'Puedes enviar otro cuando quieras',gYouWin:'¡Ganaste el sorteo! 👑',gChamp:'¡Eres el campeón!',gFinal:'Terminaste en el puesto {n}',gThanks:'¡Gracias por jugar!',gTaps:'toques',gWelcome:'Escribe tu nombre para entrar a la sala'});
+Object.assign(T.pt,{pType:'O que você vai comemorar?',lTypesH:'O que você vai comemorar?',lTypesS:'Escolha seu evento: cada um vem com jogos prontos para personalizar.',tyReveal:'Chá revelação',tyBaby:'Chá de bebê',tyBoda:'Casamento',tyCumple:'Aniversário',tyEmpresa:'Empresa',fHParty:'Novo evento',fTeams:'Equipes (opcional, separadas por vírgula)',fTeamsPh:'Vendas, Marketing, Financeiro',
+ gGuide:'📖 Guia dos jogos passo a passo',gamesH:'Jogos do evento',gamesS:'Edite as perguntas do seu jeito. As marcadas com ✏️ são pessoais: troque antes da festa.',kTrivia:'Quiz',kPoll:'Votação',kGuess:'Palpite',kTap:'Toques',kWall:'Mural de mensagens',
+ qText:'Pergunta',qOpt:'Opção {n}',qRight:'Correta',qAns:'Resposta real (opcional)',qUnit:'Unidade',qAdd:'Adicionar:',qSave:'Salvar jogos',qSaved:'Salvo!',qDel:'Apagar',qPers:'✏️ Personalize',qLock:'🔒 Evento completo',qFree:'Versão grátis: são jogadas as primeiras {n} perguntas. Os toques e o mural de mensagens vêm no evento completo.',
+ qTapD:'Todos tocam no celular ao mesmo tempo para encher a barra na TV.',qWallD:'Os convidados escrevem e as mensagens aparecem na TV.',qGuessD:'Ganha quem chegar mais perto. Se você não souber a resposta, a TV mostra o palpite da sala.',
+ xNext:'Próximo ▶',xStart:'Começar ▶',xReveal:'Mostrar resposta',xRank:'Ranking',xRaffle:'Sorteio',xEnd:'Final 🏆',xNow:'Na tela: {s}',xQof:'{a} de {b}',xAnswered:'{n} responderam',xLobbyS:'Escaneie o QR e jogue pelo celular',xRankH:'Ranking ao vivo',xTeamsH:'Equipes',xPodiumH:'Os campeões da noite!',
+ xRoomAvg:'A sala aposta',xReal:'Resposta real',xClosest:'Mais perto',xNoAns:'Ninguém respondeu ainda',xTapGo:'Toquem sem parar!',xMvp:'O mais rápido: {n}',xRaffleS:'Entre todos que estão na sala',xWallS:'Escaneie o QR e escreva a sua',xRight:'Correta!',xPolls:'votos',
+ gLook:'Olhe para o telão 👀',gTeam:'Escolha sua equipe',gSent:'Resposta enviada!',gWaitRes:'Aguarde o resultado na TV…',gRight:'Correto!',gWrong:'Ops! Não era essa',gTimeUp:'O tempo acabou',gPts:'+{n} pontos',gPos:'Você está na posição',gTot:'{n} pontos',gGuessPh:'Seu palpite',gSendA:'Enviar',gVoted:'Voto registrado!',gTapS:'Toque sem parar!',gWallSent:'Sua mensagem já está na tela!',gWallMore:'Você pode enviar outra quando quiser',gYouWin:'Você ganhou o sorteio! 👑',gChamp:'Você é o campeão!',gFinal:'Você terminou na posição {n}',gThanks:'Obrigado por jogar!',gTaps:'toques',gWelcome:'Escreva seu nome para entrar na sala'});
+Object.assign(T.en,{pType:'What are you celebrating?',lTypesH:'What are you celebrating?',lTypesS:'Pick your event: each one comes with games ready to customize.',tyReveal:'Gender reveal',tyBaby:'Baby shower',tyBoda:'Wedding',tyCumple:'Birthday',tyEmpresa:'Company',fHParty:'New event',fTeams:'Teams (optional, comma separated)',fTeamsPh:'Sales, Marketing, Finance',
+ gGuide:'📖 Step-by-step games guide',gamesH:'Event games',gamesS:'Edit the questions as you like. The ones marked ✏️ are personal: change them before the party.',kTrivia:'Trivia',kPoll:'Poll',kGuess:'Guess',kTap:'Taps',kWall:'Message wall',
+ qText:'Question',qOpt:'Option {n}',qRight:'Correct',qAns:'Real answer (optional)',qUnit:'Unit',qAdd:'Add:',qSave:'Save games',qSaved:'Saved!',qDel:'Delete',qPers:'✏️ Personalize it',qLock:'🔒 Full event',qFree:'Free version: the first {n} questions are played. Taps and the message wall come with the full event.',
+ qTapD:'Everyone taps their phone at once to fill the bar on the TV.',qWallD:'Guests write and the messages show up on the TV.',qGuessD:"Closest guess wins. If you don't know the answer, the TV shows what the room predicts.",
+ xNext:'Next ▶',xStart:'Start ▶',xReveal:'Show answer',xRank:'Ranking',xRaffle:'Prize draw',xEnd:'Final 🏆',xNow:'On screen: {s}',xQof:'{a} of {b}',xAnswered:'{n} answered',xLobbyS:'Scan the QR code and play from your phone',xRankH:'Live ranking',xTeamsH:'Teams',xPodiumH:'Champions of the night!',
+ xRoomAvg:'The room predicts',xReal:'Real answer',xClosest:'Closest',xNoAns:'Nobody answered yet',xTapGo:'Keep tapping!',xMvp:'Fastest: {n}',xRaffleS:'Among everyone in the room',xWallS:'Scan the QR code and write yours',xRight:'Correct!',xPolls:'votes',
+ gLook:'Look at the big screen 👀',gTeam:'Choose your team',gSent:'Answer sent!',gWaitRes:'Wait for the result on the TV…',gRight:'Correct!',gWrong:'Oops! Not that one',gTimeUp:"Time's up",gPts:'+{n} points',gPos:'Your position',gTot:'{n} points',gGuessPh:'Your answer',gSendA:'Send',gVoted:'Vote counted!',gTapS:'Keep tapping!',gWallSent:'Your message is on the screen!',gWallMore:'You can send another one anytime',gYouWin:'You won the prize draw! 👑',gChamp:"You're the champion!",gFinal:'You finished in position {n}',gThanks:'Thanks for playing!',gTaps:'taps',gWelcome:'Type your name to join the room'});
+
+Object.assign(T.es,{pPaid1:'Invitados ilimitados',pPaid2:'Todas las preguntas que quieras',pPaid3:'Juego de toques y muro de mensajes en la TV',pPaid4:'Sorteo animado y podio con música, sin marca'});
+Object.assign(T.pt,{pPaid1:'Convidados ilimitados',pPaid2:'Todas as perguntas que você quiser',pPaid3:'Jogo de toques e mural de mensagens na TV',pPaid4:'Sorteio animado e pódio com música, sem marca'});
+Object.assign(T.en,{pPaid1:'Unlimited guests',pPaid2:'As many questions as you want',pPaid3:'Tap game and message wall on the TV',pPaid4:'Animated prize draw and podium with music, no mark'});
 
 let L=localStorage.getItem('vrf_lang')||'es'; if(!T[L])L='es';
 const t=(k,v={})=>(T[L][k]??T.es[k]??k).replace(/\{(\w)\}/g,(_,x)=>v[x]??'');
