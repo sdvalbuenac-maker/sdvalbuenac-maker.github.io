@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kit de Eventos · Revelación — Demo · Visual Rocket Flyers</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#FFC2D6; --pink-d:#F28DB2; --pink-dd:#D9668F;
+  --blue:#BFE3FF; --blue-d:#7FC0F2; --blue-dd:#4E9BD6;
+  --cream:#FFF6EC; --lilac:#E8D9FF; --gold:#D9B45A; --gold-l:#F2DDA0;
+  --ink:#5A4A63; --ink-s:#8C7C94;
+  --round:'Fredoka',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--body);color:var(--ink);background:#F7EFE8;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font:inherit}
+
+/* ---------- barra superior (solo demo) ---------- */
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:10px 18px;background:rgba(255,250,245,.86);backdrop-filter:blur(10px);border-bottom:1px solid #f0e2d6}
+.top .brand{font-family:var(--round);font-weight:600;font-size:15px;color:var(--ink-s);letter-spacing:.3px}
+.top .brand b{color:var(--ink)}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tabs button,.langs button{padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px;color:var(--ink-s);transition:.25s}
+.tabs button.on{background:var(--ink);color:#fff}
+.langs{display:flex;gap:2px;background:#fff;border-radius:999px;padding:3px;box-shadow:0 1px 0 #eadbd0 inset}
+.langs button{padding:6px 11px;font-size:13px}
+.langs button.on{background:linear-gradient(135deg,var(--pink),var(--blue));color:var(--ink)}
+
+.view{display:none;min-height:calc(100vh - 58px);position:relative}
+.view.on{display:flex}
+
+/* ---------- fondo pastel compartido ---------- */
+.sky{position:absolute;inset:0;overflow:hidden;
+  background:
+   radial-gradient(1200px 600px at 15% 10%,#FFE3EC 0,transparent 60%),
+   radial-gradient(1000px 700px at 90% 20%,#DDF0FF 0,transparent 60%),
+   radial-gradient(900px 600px at 50% 110%,#EFE4FF 0,transparent 60%),
+   var(--cream)}
+.cloud{position:absolute;opacity:.9;filter:drop-shadow(0 10px 18px rgba(170,140,170,.12));animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+.balloon{position:absolute;bottom:-160px;animation:rise linear infinite;filter:drop-shadow(0 8px 10px rgba(150,110,140,.15))}
+@keyframes rise{0%{transform:translate(0,0) rotate(-3deg)}50%{transform:translate(18px,-60vh) rotate(3deg)}100%{transform:translate(-8px,-125vh) rotate(-2deg)}}
+.sparkle{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px rgba(242,221,160,.9);animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
+
+/* ---------- vista 1: invitación ---------- */
+#v-inv{align-items:center;justify-content:center;gap:56px;padding:36px 20px;flex-wrap:wrap}
+.phone{position:relative;width:360px;height:740px;border-radius:52px;background:#2b2230;padding:12px;
+  box-shadow:0 40px 80px -20px rgba(90,60,90,.45),0 0 0 2px #463a4c inset;flex:none}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:var(--cream)}
+.phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:110px;height:28px;border-radius:0 0 18px 18px;background:#2b2230;z-index:5}
+.scroll{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+
+.card{position:relative;margin:54px 18px 0;border-radius:28px;padding:30px 22px 26px;text-align:center;
+  background:linear-gradient(170deg,#FFFDF9 0%,#FFF1F5 55%,#EEF7FF 100%);
+  box-shadow:0 18px 40px -16px rgba(200,140,170,.5)}
+.card.has-img{padding:0;background:#fff;overflow:hidden}
+.card.has-img img{display:block;width:100%;height:auto}
+.card::before{content:"";position:absolute;inset:0;border-radius:28px;padding:2px;
+  background:conic-gradient(from var(--a),transparent 0 70%,var(--gold-l) 80%,#fff 85%,var(--gold) 90%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:spinA 4s linear infinite;pointer-events:none;z-index:3}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spinA{to{--a:360deg}}
+.card .kick{font-family:var(--round);font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--pink-dd)}
+.card h1{font-family:var(--round);font-weight:600;font-size:36px;line-height:1.05;margin:10px 0 6px;
+  background:linear-gradient(90deg,var(--pink-dd),#B48AD9,var(--blue-dd));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card .who{font-size:15px;color:var(--ink-s)}
+.card .q{display:flex;justify-content:center;gap:14px;margin:18px 0 8px}
+.card .q span{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:var(--round);font-weight:700;font-size:28px;color:#fff}
+.card .q .g{background:linear-gradient(145deg,var(--pink),var(--pink-d))}
+.card .q .b{background:linear-gradient(145deg,var(--blue),var(--blue-d))}
+.card .q i{align-self:center;font-family:var(--round);font-style:normal;font-size:18px;color:var(--gold)}
+.card .when{margin-top:14px;font-weight:600;font-size:15px}
+.card .where{font-size:14px;color:var(--ink-s);margin-top:2px}
+.count{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.count div{min-width:58px;padding:8px 4px;border-radius:14px;background:rgba(255,255,255,.8);box-shadow:0 2px 0 rgba(217,180,90,.25)}
+.count b{display:block;font-family:var(--round);font-size:24px;font-weight:600;color:var(--ink)}
+.count small{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-s)}
+.bear{width:86px;margin:-6px auto 0;display:block;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+
+.rsvp{margin:18px 18px 30px;padding:20px;border-radius:24px;background:#fff;box-shadow:0 10px 30px -14px rgba(150,110,140,.35)}
+.rsvp h3{font-family:var(--round);font-weight:600;font-size:19px;margin-bottom:12px;text-align:center}
+.field{width:100%;padding:15px 16px;border-radius:16px;border:2px solid #F1E4EA;background:#FFFCFA;font-size:16px;color:var(--ink);outline:none;transition:.2s}
+.field:focus{border-color:var(--pink-d)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.opts button{padding:14px 4px;border-radius:16px;font-weight:600;font-size:14px;background:#FAF4F7;transition:.2s}
+.opts button.on{background:linear-gradient(135deg,var(--pink),var(--lilac));box-shadow:0 6px 16px -8px var(--pink-dd)}
+.big{display:block;width:100%;margin-top:14px;padding:17px;border-radius:18px;font-family:var(--round);font-weight:600;font-size:19px;color:#fff;
+  background:linear-gradient(135deg,var(--pink-d),#B48AD9 55%,var(--blue-d));box-shadow:0 12px 24px -12px rgba(180,110,170,.8);transition:transform .15s}
+.big:active{transform:scale(.97)}
+.big:disabled{opacity:.5}
+.done{text-align:center;padding:8px 0}
+.done .ok{font-family:var(--round);font-size:22px;font-weight:600;color:var(--pink-dd)}
+.foot{text-align:center;font-size:11px;color:#bfaebd;padding:0 0 26px;letter-spacing:.4px}
+
+.host{width:380px;max-width:100%;align-self:center}
+.panel{background:rgba(255,255,255,.88);border-radius:26px;padding:22px;box-shadow:0 20px 50px -24px rgba(120,80,120,.4);backdrop-filter:blur(6px)}
+.panel h2{font-family:var(--round);font-weight:600;font-size:22px;margin-bottom:4px}
+.panel p.s{font-size:14px;color:var(--ink-s);margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stats div{border-radius:16px;padding:12px 6px;text-align:center}
+.stats b{display:block;font-family:var(--round);font-size:30px;font-weight:600}
+.stats small{font-size:12px;font-weight:600}
+.st-y{background:#E9F7EE;color:#3D8A5C}.st-n{background:#FBECEF;color:#B4566E}.st-m{background:#FFF5DF;color:#A7832D}
+.list{max-height:230px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.list div{display:flex;align-items:center;gap:10px;font-size:14px;padding:8px 10px;border-radius:12px;background:#FCF8F5}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--round);font-weight:600;color:#fff;flex:none}
+.list em{margin-left:auto;font-style:normal;font-size:12px;font-weight:600}
+.upl{display:flex;gap:8px;margin-top:14px}
+.upl label,.upl button{flex:1;text-align:center;padding:11px;border-radius:14px;font-size:13px;font-weight:600;background:#F6EEF7;cursor:pointer}
+
+/* ---------- vista 2: sala en vivo ---------- */
+#v-sala{align-items:flex-start;justify-content:center;gap:28px;padding:26px 20px 40px;flex-wrap:wrap}
+.tvwrap{flex:1 1 860px;max-width:1180px}
+.tv{position:relative;aspect-ratio:16/9;width:100%;border-radius:22px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(90,60,90,.5),0 0 0 10px #2b2230}
+.tv .sky{border-radius:0}
+.stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:scale(1.04);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.stage.on{opacity:1;transform:none;pointer-events:auto}
+.cq{container-type:inline-size}
+.tv-title{font-family:var(--round);font-weight:600;font-size:4.4cqw;line-height:1;text-align:center;
+  background:linear-gradient(90deg,var(--pink-dd),#B48AD9,var(--blue-dd));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tv-sub{font-size:1.6cqw;color:var(--ink-s);margin-top:.8cqw;text-align:center}
+.vrf{position:absolute;right:1.6cqw;bottom:1.2cqw;font-size:.95cqw;color:#bba9b8;letter-spacing:.5px;z-index:9}
+
+/* lobby */
+.lobby{display:grid;grid-template-columns:auto 1fr;gap:4cqw;align-items:center;width:84%}
+.qr{width:22cqw;padding:1.4cqw;border-radius:2cqw;background:#fff;box-shadow:0 1.5cqw 3cqw -1cqw rgba(160,110,150,.35)}
+.qr svg{display:block;width:100%}
+.qr p{text-align:center;font-weight:700;font-size:1.3cqw;margin-top:.8cqw;letter-spacing:.15cqw}
+.joined{display:flex;flex-wrap:wrap;gap:.8cqw;margin-top:2cqw;max-height:15cqw;overflow:hidden}
+.chip{display:flex;align-items:center;gap:.6cqw;padding:.5cqw 1.2cqw .5cqw .5cqw;border-radius:999px;background:#fff;font-weight:600;font-size:1.4cqw;
+  box-shadow:0 .4cqw 1cqw -.4cqw rgba(160,110,150,.4);animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.chip .av{width:2.4cqw;height:2.4cqw;font-size:1.2cqw}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+.bignum{font-family:var(--round);font-weight:600;font-size:3cqw;color:var(--ink)}
+
+/* votación */
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;width:80%;margin-top:3cqw}
+.side{position:relative;border-radius:2.4cqw;padding:2cqw;height:25cqw;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:rgba(255,255,255,.7)}
+.side .fill{position:absolute;left:0;right:0;bottom:0;height:0;transition:height 1s cubic-bezier(.2,.9,.2,1)}
+.side.g .fill{background:linear-gradient(0deg,var(--pink-d),var(--pink))}
+.side.b .fill{background:linear-gradient(0deg,var(--blue-d),var(--blue))}
+.side .lbl{position:relative;font-family:var(--round);font-weight:600;font-size:3.2cqw;color:#fff;text-shadow:0 .2cqw .8cqw rgba(120,70,110,.3)}
+.side .num{position:relative;font-family:var(--round);font-weight:700;font-size:7cqw;line-height:1;color:#fff;text-shadow:0 .3cqw 1cqw rgba(120,70,110,.3)}
+.side .pct{position:relative;font-size:1.6cqw;font-weight:700;color:#fff;opacity:.95}
+.side .lbl,.side .num,.side .pct{text-shadow:0 .1cqw 0 rgba(255,255,255,.7)}
+.side.g .lbl,.side.g .num,.side.g .pct{color:#B9406E}
+.side.b .lbl,.side.b .num,.side.b .pct{color:#2F78B3}
+.feed{position:absolute;top:2cqw;left:2cqw;right:2cqw;display:flex;flex-direction:column;gap:.6cqw}
+.feed .msg{align-self:flex-start;max-width:100%;background:rgba(255,255,255,.92);border-radius:1.2cqw;padding:.6cqw 1cqw;font-size:1.15cqw;color:var(--ink);animation:pop .5s both;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed .msg b{font-weight:700}
+
+/* cuenta regresiva */
+.cd{font-family:var(--round);font-weight:700;font-size:26cqw;line-height:1;color:#fff;
+  -webkit-text-stroke:.5cqw rgba(255,255,255,.4);
+  background:linear-gradient(160deg,var(--pink-d),#B48AD9,var(--blue-d));-webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 1.5cqw 3cqw rgba(160,110,170,.35))}
+.cd.beat{animation:beat .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes beat{0%{transform:scale(1.6);opacity:0}25%{opacity:1}100%{transform:scale(.92);opacity:.85}}
+.ring{position:absolute;width:40cqw;height:40cqw;border-radius:50%;border:.4cqw solid rgba(217,180,90,.5);animation:ring .9s ease-out}
+@keyframes ring{from{transform:scale(.4);opacity:1}to{transform:scale(1.5);opacity:0}}
+
+/* veredicto */
+.verdict{font-family:var(--round);font-weight:700;font-size:13cqw;line-height:.95;text-align:center;animation:boom 1.4s cubic-bezier(.2,1.4,.3,1) both}
+.verdict.g{color:var(--pink-dd)}.verdict.b{color:var(--blue-dd)}
+@keyframes boom{0%{transform:scale(.1) rotate(-8deg);opacity:0}60%{transform:scale(1.08) rotate(1deg);opacity:1}100%{transform:none}}
+.wash{position:absolute;inset:0;opacity:0;transition:opacity 1.2s}
+.wash.on{opacity:1}
+.wash.g{background:radial-gradient(circle at 50% 50%,rgba(255,194,214,.9),rgba(255,194,214,.35) 60%,transparent)}
+.wash.b{background:radial-gradient(circle at 50% 50%,rgba(191,227,255,.95),rgba(191,227,255,.35) 60%,transparent)}
+.hits{margin-top:2cqw;font-size:1.9cqw;font-weight:600;color:var(--ink)}
+
+/* ruleta */
+.raffle{display:grid;grid-template-columns:auto 1fr;gap:4cqw;align-items:center;width:86%}
+.wheelbox{position:relative;width:38cqw;height:38cqw}
+.wheelbox canvas{width:100%;height:100%;filter:drop-shadow(0 1.6cqw 3cqw rgba(160,110,150,.35))}
+.pointer{position:absolute;top:-1.4cqw;left:50%;transform:translateX(-50%);width:0;height:0;border-left:1.8cqw solid transparent;border-right:1.8cqw solid transparent;border-top:3.4cqw solid var(--gold);filter:drop-shadow(0 .4cqw .6cqw rgba(120,90,40,.4));z-index:2}
+.hub{position:absolute;inset:0;margin:auto;width:7cqw;height:7cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--gold-l) 40%,var(--gold));box-shadow:0 .5cqw 1.2cqw rgba(120,90,40,.4)}
+.winner{opacity:0;transform:translateY(2cqw);transition:all .8s cubic-bezier(.2,1.4,.3,1)}
+.winner.on{opacity:1;transform:none}
+.winner .crown{font-size:5cqw;line-height:1}
+.winner .wn{font-family:var(--round);font-weight:700;font-size:6cqw;line-height:1;color:var(--ink)}
+
+/* tarjeta 9:16 */
+.share{height:88%;aspect-ratio:9/16;border-radius:2cqw;overflow:hidden;position:relative;box-shadow:0 2cqw 4cqw -1.5cqw rgba(120,80,120,.5);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2cqw}
+.share.g{background:linear-gradient(170deg,#FFF6F9,#FFD3E2 70%,#F7B7CD)}
+.share.b{background:linear-gradient(170deg,#F5FBFF,#CFE9FF 70%,#A9D5F7)}
+.share .t1{font-family:var(--round);font-size:1.1cqw;letter-spacing:.3cqw;text-transform:uppercase;color:var(--ink-s)}
+.share .t2{font-family:var(--round);font-weight:700;font-size:4.2cqw;line-height:1;margin:.8cqw 0}
+.share.g .t2{color:var(--pink-dd)}.share.b .t2{color:var(--blue-dd)}
+.share .t3{font-family:var(--round);font-weight:600;font-size:1.9cqw;color:var(--ink)}
+.share .t4{font-size:1.05cqw;color:var(--ink-s);margin-top:.6cqw}
+.share .mini{position:absolute;bottom:1.4cqw;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:.6cqw;font-size:.8cqw;color:var(--ink-s)}
+.share .mini svg{width:2.8cqw;height:2.8cqw;background:#fff;padding:.2cqw;border-radius:.4cqw}
+.share .ava{width:7cqw;height:7cqw;border-radius:50%;display:grid;place-items:center;font-family:var(--round);font-weight:700;font-size:3cqw;color:#fff;margin-bottom:1cqw;box-shadow:0 0 0 .4cqw #fff,0 0 0 .7cqw var(--gold-l)}
+.sharerow{display:flex;gap:3cqw;align-items:center;height:100%;padding:3cqw 0}
+.sharetxt{max-width:30cqw}
+
+canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+
+/* controles del anfitrión */
+.ctrl{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-radius:20px;background:#fff;box-shadow:0 10px 30px -18px rgba(120,80,120,.5)}
+.ctrl b{font-family:var(--round);font-size:14px;color:var(--ink-s);margin-right:6px}
+.ctrl button{padding:10px 15px;border-radius:14px;font-weight:600;font-size:14px;background:#F6EEF7;transition:.2s}
+.ctrl button:hover{background:#EEDDF2}
+.ctrl button.go{background:linear-gradient(135deg,var(--pink-d),#B48AD9);color:#fff}
+.ctrl button:disabled{opacity:.4;cursor:default}
+
+/* celular invitado */
+.guest .scr{background:transparent}
+.gstep{position:absolute;inset:0;display:none;flex-direction:column;padding:62px 22px 28px}
+.gstep.on{display:flex;animation:fadeup .5s both}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}}
+.gh{font-family:var(--round);font-weight:600;font-size:28px;line-height:1.1;text-align:center;margin:8px 0 6px}
+.gs{text-align:center;font-size:15px;color:var(--ink-s)}
+.pick{display:grid;gap:14px;margin-top:22px}
+.pick button{height:120px;border-radius:28px;font-family:var(--round);font-weight:600;font-size:30px;color:#fff;position:relative;overflow:hidden;transition:transform .15s,box-shadow .3s}
+.pick .g{background:linear-gradient(145deg,var(--pink),var(--pink-d));box-shadow:0 14px 28px -14px var(--pink-dd)}
+.pick .b{background:linear-gradient(145deg,var(--blue),var(--blue-d));box-shadow:0 14px 28px -14px var(--blue-dd)}
+.pick button.sel{transform:scale(1.03);box-shadow:0 0 0 5px #fff,0 0 0 8px var(--gold-l),0 18px 30px -12px rgba(150,110,140,.6)}
+.pick button:active{transform:scale(.96)}
+.bubble{position:absolute;inset:auto auto 0 50%;width:240px;height:240px;margin-left:-120px;border-radius:50%;background:rgba(255,255,255,.25);transform:translateY(60%)}
+.voted{margin:auto;text-align:center}
+.voted .heart{font-size:64px;animation:bob 2s ease-in-out infinite}
+.me{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:6px}
+.me .av{width:36px;height:36px}
+.tiny{font-size:12px;color:var(--ink-s);text-align:center;margin-top:auto}
+
+@media (max-width:700px){
+  .tabs{margin-left:0;order:3;width:100%;justify-content:center}
+  .phone{transform:scale(.92);transform-origin:top center}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand"><b data-t="kit">Kit de Eventos</b> · <span data-t="demo">Revelación · demo</span></div>
+  <div class="tabs">
+    <button data-v="inv" class="on" data-t="tabInv">Invitación</button>
+    <button data-v="sala" data-t="tabSala">Sala en vivo</button>
+  </div>
+  <div class="langs"><button data-l="es" class="on">ES</button><button data-l="pt">PT</button><button data-l="en">EN</button></div>
+</div>
+
+<!-- ===================== INVITACIÓN ===================== -->
+<section class="view on" id="v-inv">
+  <div class="sky" id="sky1"></div>
+
+  <div class="phone" style="z-index:2">
+    <div class="notch"></div>
+    <div class="scr"><div class="sky" id="sky2"></div>
+      <div class="scroll">
+        <div class="card" id="card">
+          <div class="kick" data-t="cardKick">Te invitamos a nuestra</div>
+          <h1 data-t="cardTitle">Revelación de sexo</h1>
+          <div class="who"><span data-t="cardOf">de</span> <b id="hostNames">Ana & Pedro</b></div>
+          <div class="q"><span class="g">?</span><i>✦</i><span class="b">?</span></div>
+          <svg class="bear" viewBox="0 0 120 110" aria-hidden="true">
+            <circle cx="28" cy="26" r="16" fill="#E9C9A8"/><circle cx="92" cy="26" r="16" fill="#E9C9A8"/>
+            <circle cx="28" cy="26" r="8" fill="#F6DCC4"/><circle cx="92" cy="26" r="8" fill="#F6DCC4"/>
+            <ellipse cx="60" cy="58" rx="42" ry="38" fill="#EDD1B3"/>
+            <ellipse cx="60" cy="72" rx="18" ry="13" fill="#F8E6D3"/>
+            <circle cx="46" cy="52" r="4.5" fill="#5A4A63"/><circle cx="74" cy="52" r="4.5" fill="#5A4A63"/>
+            <ellipse cx="60" cy="67" rx="6" ry="4" fill="#5A4A63"/>
+            <path d="M54 76q6 5 12 0" stroke="#5A4A63" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <circle cx="38" cy="66" r="6" fill="#FFC2D6" opacity=".8"/><circle cx="82" cy="66" r="6" fill="#BFE3FF" opacity=".9"/>
+            <path d="M44 96q16 -10 32 0l-4 12h-24z" fill="#E8D9FF"/>
+          </svg>
+          <div class="when" id="when"></div>
+          <div class="where" data-t="where">Salón Jardín de Luz · São Paulo</div>
+          <div class="count" id="count"></div>
+        </div>
+
+        <div class="rsvp" id="rsvp">
+          <div id="rsvpForm">
+            <h3 data-t="rsvpH">¿Nos acompañas?</h3>
+            <input class="field" id="rsvpName" maxlength="30" data-ph="yourName" placeholder="Tu nombre">
+            <div class="opts">
+              <button data-r="y" data-t="yes">Voy</button>
+              <button data-r="n" data-t="no">No voy</button>
+              <button data-r="m" data-t="maybe">Tal vez</button>
+            </div>
+            <button class="big" id="rsvpSend" disabled data-t="confirm">Confirmar</button>
+          </div>
+          <div class="done" id="rsvpDone" hidden>
+            <div class="ok" id="rsvpOk"></div>
+            <p class="gs" style="margin-top:6px" data-t="rsvpThanks">Los anfitriones ya lo ven. Te esperamos.</p>
+          </div>
+        </div>
+        <div class="foot">Visual Rocket Flyers</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="host" style="z-index:2">
+    <div class="panel">
+      <h2 data-t="hostH">Panel del anfitrión</h2>
+      <p class="s" data-t="hostS">Así ves las confirmaciones en tiempo real.</p>
+      <div class="stats">
+        <div class="st-y"><b id="cY">0</b><small data-t="yes">Voy</small></div>
+        <div class="st-n"><b id="cN">0</b><small data-t="no">No voy</small></div>
+        <div class="st-m"><b id="cM">0</b><small data-t="maybe">Tal vez</small></div>
+      </div>
+      <div class="list" id="rlist"></div>
+      <div class="upl">
+        <label><input type="file" accept="image/png,image/jpeg,image/webp" id="upCard" hidden><span data-t="upload">Subir mi tarjeta</span></label>
+        <button id="resetCard" data-t="useTpl">Usar plantilla</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SALA EN VIVO ===================== -->
+<section class="view" id="v-sala">
+  <div class="sky" id="sky3"></div>
+  <div class="tvwrap" style="z-index:2">
+    <div class="tv cq" id="tv">
+      <div class="sky" id="sky4"></div>
+      <div class="wash" id="wash"></div>
+
+      <div class="stage on" id="s-lobby">
+        <div class="lobby">
+          <div class="qr"><svg id="qrSvg" viewBox="0 0 29 29" shape-rendering="crispEdges"></svg><p>KIT · 4827</p></div>
+          <div>
+            <div class="tv-title" style="text-align:left" data-t="lobbyH">¿Niña o niño?</div>
+            <div class="tv-sub" style="text-align:left" data-t="lobbyS">Escanea el código con tu celular y vota. Sin descargar nada.</div>
+            <div style="margin-top:1.6cqw"><span class="bignum" id="nJoined">0</span> <span class="tv-sub" data-t="inRoom">invitados en la sala</span></div>
+            <div class="joined" id="joined"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage" id="s-vote">
+        <div class="tv-title" data-t="voteH">¿Qué será?</div>
+        <div class="tv-sub" data-t="voteS">Los votos llegan en vivo</div>
+        <div class="vote">
+          <div class="side g"><div class="fill" id="fG"></div><div class="feed" id="feedG"></div><div class="pct" id="pG">0%</div><div class="num" id="nG">0</div><div class="lbl" data-t="girl">Niña</div></div>
+          <div class="side b"><div class="fill" id="fB"></div><div class="feed" id="feedB"></div><div class="pct" id="pB">0%</div><div class="num" id="nB">0</div><div class="lbl" data-t="boy">Niño</div></div>
+        </div>
+      </div>
+
+      <div class="stage" id="s-count"><div class="ring" id="ring"></div><div class="cd" id="cd">10</div></div>
+
+      <div class="stage" id="s-verdict">
+        <div class="verdict" id="vText"></div>
+        <div class="hits" id="vHits"></div>
+      </div>
+
+      <div class="stage" id="s-raffle">
+        <div class="raffle">
+          <div class="wheelbox"><div class="pointer"></div><canvas id="wheel" width="760" height="760"></canvas><div class="hub"></div></div>
+          <div>
+            <div class="tv-title" style="text-align:left" data-t="raffleH">Sorteo</div>
+            <div class="tv-sub" style="text-align:left" data-t="raffleS">Entre los presentes que acertaron</div>
+            <div class="winner" id="winner" style="margin-top:3cqw">
+              <div class="crown">👑</div>
+              <div class="wn" id="wName"></div>
+              <div class="tv-sub" style="text-align:left" data-t="wins">¡se lleva el premio!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage" id="s-share">
+        <div class="sharerow">
+          <div class="share" id="shareCard"></div>
+          <div class="sharetxt">
+            <div class="tv-title" style="text-align:left;font-size:3.4cqw" data-t="shareH">Tarjeta para compartir</div>
+            <div class="tv-sub" style="text-align:left" data-t="shareS">Cada invitado recibe la suya en el celular, lista para Stories y WhatsApp.</div>
+          </div>
+        </div>
+      </div>
+
+      <canvas class="fx" id="fx"></canvas>
+      <div class="vrf">Visual Rocket Flyers</div>
+    </div>
+
+    <div class="ctrl" id="ctrl">
+      <b data-t="ctrlH">Control del anfitrión</b>
+      <button id="bSim" data-t="bSim">+ Invitados de prueba</button>
+      <button id="bVote" class="go" data-t="bVote">Abrir votación</button>
+      <button id="bGirl" data-t="bGirl">Revelar: niña</button>
+      <button id="bBoy" data-t="bBoy">Revelar: niño</button>
+      <button id="bRaffle" data-t="bRaffle">Sorteo</button>
+      <button id="bShare" data-t="bShare">Tarjeta</button>
+      <button id="bReset" data-t="bReset">Reiniciar</button>
+      <button id="bSound" style="margin-left:auto">🔊</button>
+    </div>
+  </div>
+
+  <div class="phone guest" style="z-index:2">
+    <div class="notch"></div>
+    <div class="scr"><div class="sky" id="sky5"></div>
+      <div class="gstep on" id="g-name">
+        <div class="gh" data-t="gJoinH">¡Bienvenido a la revelación!</div>
+        <div class="gs" data-t="gJoinS">Escribe tu nombre para entrar a la sala</div>
+        <input class="field" id="gName" maxlength="20" style="margin-top:26px" data-ph="yourName" placeholder="Tu nombre">
+        <button class="big" id="gJoin" disabled data-t="gJoin">Entrar</button>
+        <div class="tiny" data-t="gNoApp">Sin descargar nada · Sin registro</div>
+      </div>
+      <div class="gstep" id="g-wait">
+        <div class="me"><div class="av" id="gAv1"></div><b id="gMe1"></b></div>
+        <div class="voted"><div class="heart">🍼</div><div class="gh" data-t="gWaitH">¡Ya estás en la sala!</div><div class="gs" data-t="gWaitS">Mira la pantalla grande. La votación empieza pronto.</div></div>
+      </div>
+      <div class="gstep" id="g-vote">
+        <div class="me"><div class="av" id="gAv2"></div><b id="gMe2"></b></div>
+        <div class="gh" data-t="gVoteH">¿Niña o niño?</div>
+        <div class="pick">
+          <button class="g" data-p="g"><div class="bubble"></div><span data-t="girl">Niña</span></button>
+          <button class="b" data-p="b"><div class="bubble"></div><span data-t="boy">Niño</span></button>
+        </div>
+        <input class="field" id="gMsg" maxlength="60" style="margin-top:16px" data-ph="gMsgPh" placeholder="Un mensajito para el bebé (opcional)">
+        <button class="big" id="gSend" disabled data-t="gSend">Votar</button>
+      </div>
+      <div class="gstep" id="g-voted">
+        <div class="me"><div class="av" id="gAv3"></div><b id="gMe3"></b></div>
+        <div class="voted"><div class="heart" id="gHeart">💗</div><div class="gh" data-t="gVotedH">¡Voto registrado!</div><div class="gs" data-t="gVotedS">Atento a la cuenta regresiva…</div></div>
+      </div>
+      <div class="gstep" id="g-res">
+        <div class="voted"><div class="heart" id="gResIcon">🎉</div><div class="gh" id="gResH"></div><div class="gs" id="gResS"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="../js/qr.js"></script>
+<script>
+/* =================== TEXTOS ES / PT / EN =================== */
+const T={
+ es:{kit:'Kit de Eventos',demo:'Revelación · demo',tabInv:'Invitación',tabSala:'Sala en vivo',cardKick:'Te invitamos a nuestra',cardTitle:'Revelación de sexo',cardOf:'de',
+  where:'Salón Jardín de Luz · São Paulo',days:'días',hours:'horas',mins:'min',secs:'seg',rsvpH:'¿Nos acompañas?',yourName:'Tu nombre',yes:'Voy',no:'No voy',maybe:'Tal vez',confirm:'Confirmar',
+  rsvpThanks:'Los anfitriones ya lo ven. Te esperamos.',okY:'¡Gracias, {n}! Te esperamos 💕',okN:'Gracias por avisar, {n}.',okM:'¡Ojalá puedas venir, {n}!',
+  hostH:'Panel del anfitrión',hostS:'Así ves las confirmaciones en tiempo real.',upload:'Subir mi tarjeta',useTpl:'Usar plantilla',
+  lobbyH:'¿Niña o niño?',lobbyS:'Escanea el código con tu celular y vota. Sin descargar nada.',inRoom:'invitados en la sala',
+  voteH:'¿Qué será?',voteS:'Los votos llegan en vivo',girl:'Niña',boy:'Niño',itsGirl:'¡Es niña!',itsBoy:'¡Es niño!',hits:'{n} invitados acertaron',
+  raffleH:'Sorteo',raffleS:'Entre los presentes que acertaron',wins:'¡se lleva el premio!',shareH:'Tarjeta para compartir',shareS:'Cada invitado recibe la suya en el celular, lista para Stories y WhatsApp.',
+  shareK:'Revelación de {h}',iGuessed:'¡Yo acerté!',winnerT:'¡Gané el sorteo!',createYours:'Crea el tuyo en visualrocketflyers.com',
+  ctrlH:'Control del anfitrión',bSim:'+ Invitados de prueba',bVote:'Abrir votación',bGirl:'Revelar: niña',bBoy:'Revelar: niño',bRaffle:'Sorteo',bShare:'Tarjeta',bReset:'Reiniciar',
+  gJoinH:'¡Bienvenido a la revelación!',gJoinS:'Escribe tu nombre para entrar a la sala',gJoin:'Entrar',gNoApp:'Sin descargar nada · Sin registro',
+  gWaitH:'¡Ya estás en la sala!',gWaitS:'Mira la pantalla grande. La votación empieza pronto.',gVoteH:'¿Niña o niño?',gMsgPh:'Un mensajito para el bebé (opcional)',gSend:'Votar',
+  gVotedH:'¡Voto registrado!',gVotedS:'Atento a la cuenta regresiva…',gWinH:'¡Acertaste!',gWinS:'Entras al sorteo. ¡Suerte!',gLoseH:'¡Casi!',gLoseS:'Esta vez no, pero la fiesta sigue 💕',gPrizeH:'¡Ganaste el sorteo!',gPrizeS:'Busca a los anfitriones para tu premio 🎁',
+  dateFmt:'es-ES'},
+ pt:{kit:'Kit de Eventos',demo:'Chá revelação · demo',tabInv:'Convite',tabSala:'Sala ao vivo',cardKick:'Convidamos você para o nosso',cardTitle:'Chá revelação',cardOf:'de',
+  where:'Salão Jardim de Luz · São Paulo',days:'dias',hours:'horas',mins:'min',secs:'seg',rsvpH:'Você vem?',yourName:'Seu nome',yes:'Vou',no:'Não vou',maybe:'Talvez',confirm:'Confirmar',
+  rsvpThanks:'Os anfitriões já estão vendo. Esperamos você.',okY:'Obrigado, {n}! Esperamos você 💕',okN:'Obrigado por avisar, {n}.',okM:'Tomara que você possa vir, {n}!',
+  hostH:'Painel do anfitrião',hostS:'Assim você vê as confirmações em tempo real.',upload:'Enviar meu convite',useTpl:'Usar modelo',
+  lobbyH:'Menina ou menino?',lobbyS:'Escaneie o código com o celular e vote. Sem baixar nada.',inRoom:'convidados na sala',
+  voteH:'O que será?',voteS:'Os votos chegam ao vivo',girl:'Menina',boy:'Menino',itsGirl:'É menina!',itsBoy:'É menino!',hits:'{n} convidados acertaram',
+  raffleH:'Sorteio',raffleS:'Entre os presentes que acertaram',wins:'leva o prêmio!',shareH:'Cartão para compartilhar',shareS:'Cada convidado recebe o seu no celular, pronto para Stories e WhatsApp.',
+  shareK:'Chá revelação de {h}',iGuessed:'Eu acertei!',winnerT:'Ganhei o sorteio!',createYours:'Crie o seu em visualrocketflyers.com',
+  ctrlH:'Controle do anfitrião',bSim:'+ Convidados de teste',bVote:'Abrir votação',bGirl:'Revelar: menina',bBoy:'Revelar: menino',bRaffle:'Sorteio',bShare:'Cartão',bReset:'Reiniciar',
+  gJoinH:'Bem-vindo ao chá revelação!',gJoinS:'Digite seu nome para entrar na sala',gJoin:'Entrar',gNoApp:'Sem baixar nada · Sem cadastro',
+  gWaitH:'Você está na sala!',gWaitS:'Olhe para o telão. A votação começa em breve.',gVoteH:'Menina ou menino?',gMsgPh:'Um recadinho para o bebê (opcional)',gSend:'Votar',
+  gVotedH:'Voto registrado!',gVotedS:'Fique de olho na contagem regressiva…',gWinH:'Você acertou!',gWinS:'Você está no sorteio. Boa sorte!',gLoseH:'Quase!',gLoseS:'Dessa vez não, mas a festa continua 💕',gPrizeH:'Você ganhou o sorteio!',gPrizeS:'Procure os anfitriões para pegar seu prêmio 🎁',
+  dateFmt:'pt-BR'},
+ en:{kit:'Event Kit',demo:'Gender reveal · demo',tabInv:'Invitation',tabSala:'Live room',cardKick:'You are invited to our',cardTitle:'Gender Reveal',cardOf:'by',
+  where:'Jardim de Luz Hall · São Paulo',days:'days',hours:'hours',mins:'min',secs:'sec',rsvpH:'Will you join us?',yourName:'Your name',yes:'Going',no:'Can\'t go',maybe:'Maybe',confirm:'Confirm',
+  rsvpThanks:'The hosts can already see it. See you there.',okY:'Thank you, {n}! See you there 💕',okN:'Thanks for letting us know, {n}.',okM:'We hope you can make it, {n}!',
+  hostH:'Host panel',hostS:'This is how you see replies in real time.',upload:'Upload my card',useTpl:'Use template',
+  lobbyH:'Girl or boy?',lobbyS:'Scan the code with your phone and vote. Nothing to download.',inRoom:'guests in the room',
+  voteH:'What will it be?',voteS:'Votes arrive live',girl:'Girl',boy:'Boy',itsGirl:'It\'s a girl!',itsBoy:'It\'s a boy!',hits:'{n} guests guessed right',
+  raffleH:'Prize draw',raffleS:'Among guests present who guessed right',wins:'wins the prize!',shareH:'Card to share',shareS:'Every guest gets their own on their phone, ready for Stories and WhatsApp.',
+  shareK:'{h}\'s gender reveal',iGuessed:'I guessed right!',winnerT:'I won the draw!',createYours:'Create yours at visualrocketflyers.com',
+  ctrlH:'Host controls',bSim:'+ Test guests',bVote:'Open voting',bGirl:'Reveal: girl',bBoy:'Reveal: boy',bRaffle:'Prize draw',bShare:'Card',bReset:'Restart',
+  gJoinH:'Welcome to the reveal!',gJoinS:'Type your name to enter the room',gJoin:'Enter',gNoApp:'Nothing to download · No sign-up',
+  gWaitH:'You\'re in the room!',gWaitS:'Watch the big screen. Voting starts soon.',gVoteH:'Girl or boy?',gMsgPh:'A little note for the baby (optional)',gSend:'Vote',
+  gVotedH:'Vote received!',gVotedS:'Watch for the countdown…',gWinH:'You got it!',gWinS:'You\'re in the prize draw. Good luck!',gLoseH:'So close!',gLoseS:'Not this time, but the party goes on 💕',gPrizeH:'You won the draw!',gPrizeS:'Find the hosts to get your prize 🎁',
+  dateFmt:'en-US'}
+};
+let L=localStorage.getItem('vrf_lang')||'es'; if(!T[L])L='es';
+const t=(k,v={})=>(T[L][k]??T.es[k]??k).replace(/\{(\w)\}/g,(_,x)=>v[x]??'');
+function applyLang(){
+  document.documentElement.lang=L==='pt'?'pt-BR':L;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+  document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+  renderWhen(); renderRsvp(); refreshDynamic();
+}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{L=b.dataset.l;localStorage.setItem('vrf_lang',L);applyLang()});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));
+  sizeFx();
+});
+
+/* =================== DECORADO PASTEL =================== */
+const cloudSvg=c=>`<svg width="${c}" viewBox="0 0 200 90"><path fill="#fff" d="M40 80c-22 0-36-12-36-28s16-28 34-26c6-16 22-26 40-24 16 1 28 10 33 24 6-4 14-6 22-5 20 2 34 16 34 32 0 16-14 27-34 27z"/></svg>`;
+const balloonSvg=(col)=>`<svg width="54" viewBox="0 0 54 150"><defs><radialGradient id="h${col.slice(1)}" cx="35%" cy="30%"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".35" stop-color="${col}"/><stop offset="1" stop-color="${col}"/></radialGradient></defs><ellipse cx="27" cy="30" rx="25" ry="30" fill="url(#h${col.slice(1)})"/><path d="M23 59l4 6 4-6z" fill="${col}"/><path d="M27 65q-6 20 2 40t-2 44" stroke="#d9c7d2" stroke-width="1.2" fill="none"/></svg>`;
+function decorate(id,{clouds=4,balloons=6,sparks=14,scale=1}={}){
+  const s=document.getElementById(id); if(!s)return;
+  const cols=['#FFC2D6','#BFE3FF','#E8D9FF','#FFE3A8','#FFD6E5','#CDEBFF'];
+  for(let i=0;i<clouds;i++){const d=document.createElement('div');d.className='cloud';d.innerHTML=cloudSvg((120+Math.random()*140)*scale);
+    d.style.top=(Math.random()*70)+'%';d.style.animationDuration=(60+Math.random()*60)+'s';d.style.animationDelay=(-Math.random()*100)+'s';d.style.opacity=.55+Math.random()*.4;s.appendChild(d)}
+  for(let i=0;i<balloons;i++){const d=document.createElement('div');d.className='balloon';d.innerHTML=balloonSvg(cols[i%cols.length]);
+    d.style.left=(4+Math.random()*92)+'%';d.style.transform=`scale(${scale})`;d.style.animationDuration=(18+Math.random()*16)+'s';d.style.animationDelay=(-Math.random()*30)+'s';d.style.opacity=.7+Math.random()*.3;s.appendChild(d)}
+  for(let i=0;i<sparks;i++){const d=document.createElement('div');d.className='sparkle';d.style.left=Math.random()*100+'%';d.style.top=Math.random()*100+'%';d.style.animationDelay=(-Math.random()*3)+'s';s.appendChild(d)}
+}
+decorate('sky1',{clouds:5,balloons:7});decorate('sky2',{clouds:3,balloons:3,sparks:8,scale:.7});
+decorate('sky3',{clouds:4,balloons:5,sparks:10});decorate('sky4',{clouds:4,balloons:6,sparks:18});decorate('sky5',{clouds:2,balloons:2,sparks:6,scale:.6});
+
+/* =================== INVITACIÓN + RSVP =================== */
+const eventDate=new Date(Date.now()+14*864e5);eventDate.setHours(16,0,0,0);
+function renderWhen(){
+  const f=new Intl.DateTimeFormat(t('dateFmt'),{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+  const s=f.format(eventDate); document.getElementById('when').textContent=s.charAt(0).toUpperCase()+s.slice(1);
+}
+function tick(){
+  let d=Math.max(0,eventDate-Date.now())/1000;const parts=[[Math.floor(d/86400),'days'],[Math.floor(d%86400/3600),'hours'],[Math.floor(d%3600/60),'mins'],[Math.floor(d%60),'secs']];
+  document.getElementById('count').innerHTML=parts.map(([v,k])=>`<div><b>${String(v).padStart(2,'0')}</b><small>${t(k)}</small></div>`).join('');
+}
+setInterval(tick,1000);
+
+const AVC=['#F28DB2','#7FC0F2','#B48AD9','#E6B85C','#7CC9A6','#F2A27F','#8FA8F0','#E58FC8'];
+const avColor=n=>AVC[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%AVC.length];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rsvps=[{n:'Mariana',r:'y'},{n:'Carlos',r:'y'},{n:'Beatriz',r:'m'},{n:'João',r:'y'},{n:'Lucía',r:'n'},{n:'Rafael',r:'y'}];
+function renderRsvp(){
+  const c={y:0,n:0,m:0};rsvps.forEach(x=>c[x.r]++);
+  cY.textContent=c.y;cN.textContent=c.n;cM.textContent=c.m;
+  const lab={y:['yes','#3D8A5C'],n:['no','#B4566E'],m:['maybe','#A7832D']};
+  rlist.innerHTML=rsvps.slice().reverse().map(x=>`<div><span class="av" style="background:${avColor(x.n)}">${esc(x.n[0].toUpperCase())}</span>${esc(x.n)}<em style="color:${lab[x.r][1]}">${t(lab[x.r][0])}</em></div>`).join('');
+}
+let rChoice=null;
+const rName=document.getElementById('rsvpName'),rSend=document.getElementById('rsvpSend');
+const rCheck=()=>rSend.disabled=!(rName.value.trim()&&rChoice);
+rName.oninput=rCheck;
+document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{rChoice=b.dataset.r;document.querySelectorAll('.opts button').forEach(x=>x.classList.toggle('on',x===b));rCheck();blip(660)});
+rSend.onclick=()=>{
+  const n=rName.value.trim();rsvps.push({n,r:rChoice});renderRsvp();
+  rsvpForm.hidden=true;rsvpDone.hidden=false;rsvpOk.textContent=t({y:'okY',n:'okN',m:'okM'}[rChoice],{n});
+  if(rChoice==='y'){burst(document.getElementById('card'));SFX.fanfare();setTimeout(()=>SFX.sparkle(),500)}else SFX.join();
+};
+const cardTpl=document.getElementById('card').innerHTML;
+upCard.onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);const c=document.getElementById('card');
+  c.classList.add('has-img');c.innerHTML=`<img src="${u}" alt="">`;};
+resetCard.onclick=()=>{const c=document.getElementById('card');c.classList.remove('has-img');c.innerHTML=cardTpl;applyLang();tick()};
+
+/* =================== QR REAL (kit-eventos/js/qr.js) =================== */
+const QR_URL='https://visualrocketflyers.com/kit-eventos/';
+document.getElementById('qrSvg').outerHTML=vrfQR.svg(QR_URL,{color:'#5A4A63',margin:0});
+window.QRSVG=vrfQR.svg(QR_URL,{color:'#5A4A63',margin:1});
+/* =================== SONIDO SUAVE =================== */
+let AC;function blip(f=700,d=.09,v=.06,type='sine'){if(!SOUND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function chord(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>blip(f,.6,.05,'triangle'),i*90))}
+let SOUND=true;
+/* ===== Motor de sonido emotivo (todo sintetizado, sin audio de terceros) ===== */
+const SFX={
+  c:null,out:null,rev:null,nb:null,
+  init(ctx){
+    const c=ctx||(AC=AC||new (window.AudioContext||window.webkitAudioContext)());
+    if(this.c===c){if(c.state==='suspended')c.resume();return c}
+    this.c=c;
+    const comp=c.createDynamicsCompressor();comp.threshold.value=-16;comp.knee.value=12;comp.ratio.value=4;comp.attack.value=.004;comp.release.value=.25;
+    const mg=c.createGain();mg.gain.value=.95;comp.connect(mg).connect(c.destination);
+    this.out=c.createGain();this.out.connect(comp);
+    const conv=c.createConvolver(),len=Math.floor(c.sampleRate*3),ir=c.createBuffer(2,len,c.sampleRate);
+    for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+    conv.buffer=ir;this.rev=c.createGain();this.rev.gain.value=.5;this.rev.connect(conv).connect(comp);
+    const nl=c.sampleRate*4;this.nb=c.createBuffer(1,nl,c.sampleRate);const nd=this.nb.getChannelData(0);for(let i=0;i<nl;i++)nd[i]=Math.random()*2-1;
+    return c},
+  now(){return this.init().currentTime},
+  bus(node,wet=.25,pan=0){let n=node;if(pan&&this.c.createStereoPanner){const p=this.c.createStereoPanner();p.pan.value=pan;node.connect(p);n=p}
+    n.connect(this.out);if(wet){const s=this.c.createGain();s.gain.value=wet;n.connect(s).connect(this.rev)}},
+  noise(t,dur){const s=this.c.createBufferSource();s.buffer=this.nb;s.loop=true;s.start(t,Math.random()*3);s.stop(t+dur+.05);return s},
+  env(g,t,v,att,dur){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.setValueAtTime(v,t+Math.max(att,dur*.35));g.gain.exponentialRampToValueAtTime(.0001,t+dur)},
+  tone(f,t,dur,{type='triangle',v=.06,att=.01,filt=0,wet=.25,pan=0,det=0}={}){const c=this.c,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;o.detune.value=det;
+    let n=o;if(filt){const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=filt;o.connect(lp);n=lp}
+    n.connect(g);this.env(g,t,v,att,dur);this.bus(g,wet,pan);o.start(t);o.stop(t+dur+.05);return o},
+
+  /* --- piezas --- */
+  heart(t,v=.5){const c=this.c;[[0,1],[.2,.7]].forEach(([d,k])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';
+    o.frequency.setValueAtTime(75,t+d);o.frequency.exponentialRampToValueAtTime(38,t+d+.18);g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(v*k,t+d+.012);
+    g.gain.exponentialRampToValueAtTime(.0001,t+d+.25);o.connect(g);this.bus(g,.08);o.start(t+d);o.stop(t+d+.3)})},
+  snare(t,v=.2){const c=this.c,s=this.noise(t,.25),bp=c.createBiquadFilter(),g=c.createGain();bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=.7;
+    g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.18);s.connect(bp).connect(g);this.bus(g,.2);this.tone(185,t,.12,{type:'triangle',v:v*.8,wet:.1})},
+  roll(t,sec,v0=.02,v1=.16){const c=this.c,s=this.noise(t,sec),bp=c.createBiquadFilter(),g=c.createGain(),am=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();
+    bp.type='bandpass';bp.frequency.value=1600;bp.Q.value=.6;lfo.frequency.value=22;lg.gain.value=.5;am.gain.value=.5;lfo.connect(lg).connect(am.gain);
+    g.gain.setValueAtTime(v0,t);g.gain.exponentialRampToValueAtTime(v1,t+sec);g.gain.setValueAtTime(v1,t+sec);g.gain.linearRampToValueAtTime(0,t+sec+.05);
+    s.connect(bp).connect(am).connect(g);this.bus(g,.2);lfo.start(t);lfo.stop(t+sec+.1)},
+  riser(t,sec){const c=this.c,s=this.noise(t,sec),bp=c.createBiquadFilter(),g=c.createGain();bp.type='bandpass';bp.Q.value=2;
+    bp.frequency.setValueAtTime(300,t);bp.frequency.exponentialRampToValueAtTime(6000,t+sec);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.12,t+sec);g.gain.linearRampToValueAtTime(0,t+sec+.04);
+    s.connect(bp).connect(g);this.bus(g,.3);
+    [110,165,220].forEach((f,i)=>{const o=c.createOscillator(),lp=c.createBiquadFilter(),og=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*4,t+sec);
+      lp.type='lowpass';lp.frequency.setValueAtTime(400,t);lp.frequency.exponentialRampToValueAtTime(5000,t+sec);og.gain.setValueAtTime(.001,t);og.gain.exponentialRampToValueAtTime(.035,t+sec);og.gain.linearRampToValueAtTime(0,t+sec+.04);
+      o.connect(lp).connect(og);this.bus(og,.3,(i-1)*.5);o.start(t);o.stop(t+sec+.1)})},
+  boom(t,v=.9){const c=this.c,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(28,t+1.2);
+    g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);o.connect(g);this.bus(g,.15);o.start(t);o.stop(t+1.7)},
+  crash(t,v=.22,dur=3){const c=this.c,s=this.noise(t,dur),hp=c.createBiquadFilter(),g=c.createGain();hp.type='highpass';hp.frequency.value=4500;
+    g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(hp).connect(g);this.bus(g,.5)},
+  /* acorde de cuerdas que se abre (emoción) */
+  pad(t,notes,dur,v=.035){const c=this.c;notes.forEach((f,i)=>[-9,9].forEach(det=>{const o=c.createOscillator(),lp=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.value=f;o.detune.value=det;
+    lp.type='lowpass';lp.frequency.setValueAtTime(500,t);lp.frequency.exponentialRampToValueAtTime(3800,t+1.4);lp.frequency.exponentialRampToValueAtTime(1500,t+dur);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.35);g.gain.setValueAtTime(v,t+dur*.55);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(lp).connect(g);this.bus(g,.55,((i%3)-1)*.4);o.start(t);o.stop(t+dur+.1)}))},
+  /* metales de fanfarria */
+  brass(t,f,dur,v=.05){const c=this.c;[0,-7].forEach((det,k)=>{const o=c.createOscillator(),lp=c.createBiquadFilter(),g=c.createGain(),vib=c.createOscillator(),vg=c.createGain();
+    o.type='sawtooth';o.frequency.value=f;o.detune.value=det;vib.frequency.value=5.5;vg.gain.value=dur>.4?f*.006:0;vib.connect(vg).connect(o.frequency);
+    lp.type='lowpass';lp.frequency.setValueAtTime(900,t);lp.frequency.linearRampToValueAtTime(3200,t+.06);lp.frequency.exponentialRampToValueAtTime(1800,t+dur);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.035);g.gain.setValueAtTime(v*.85,t+dur*.7);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.12);
+    o.connect(lp).connect(g);this.bus(g,.35,k?-.2:.2);o.start(t);vib.start(t);o.stop(t+dur+.2);vib.stop(t+dur+.2)})},
+  bell(t,f,v=.04,pan=0){this.tone(f,t,1.6,{type:'sine',v,att:.003,wet:.6,pan});this.tone(f*2.76,t,.5,{type:'sine',v:v*.35,att:.002,wet:.6,pan});this.tone(f*5.4,t,.2,{type:'sine',v:v*.15,att:.002,wet:.6,pan})},
+  cheer(t,sec=4.5,v=1){const c=this.c;
+    const s=this.noise(t,sec),bp=c.createBiquadFilter(),g=c.createGain();bp.type='bandpass';bp.frequency.value=900;bp.Q.value=.5;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09*v,t+.35);g.gain.setValueAtTime(.09*v,t+sec*.45);g.gain.exponentialRampToValueAtTime(.0001,t+sec);s.connect(bp).connect(g);this.bus(g,.4);
+    for(let i=0;i<Math.floor(140*sec/4.5);i++){const at=t+.1+Math.random()*sec*.8,cs=this.noise(at,.05),f=c.createBiquadFilter(),cg=c.createGain();f.type='bandpass';f.frequency.value=1200+Math.random()*2000;f.Q.value=1.4;
+      const k=1-(at-t)/sec*.7;cg.gain.setValueAtTime(.11*k*v,at);cg.gain.exponentialRampToValueAtTime(.0001,at+.045);cs.connect(f).connect(cg);this.bus(cg,.25,Math.random()*1.6-.8)}
+    for(let i=0;i<7;i++){const at=t+.15+Math.random()*1.4,o=c.createOscillator(),wg=c.createGain(),f=520+Math.random()*420;o.type='sine';
+      o.frequency.setValueAtTime(f,at);o.frequency.exponentialRampToValueAtTime(f*2.1,at+.3);o.frequency.exponentialRampToValueAtTime(f*1.7,at+.6);
+      wg.gain.setValueAtTime(0,at);wg.gain.linearRampToValueAtTime(.022*v,at+.06);wg.gain.exponentialRampToValueAtTime(.0001,at+.7);o.connect(wg);this.bus(wg,.4,Math.random()*1.4-.7);o.start(at);o.stop(at+.75)}},
+  sparkleAt(t,n=10){for(let i=0;i<n;i++)this.bell(t+i*.07,[2093,2349,2637,3136,3520][i%5]*(i%2?1:.5)*2/2,.02,Math.random()*1.4-.7)},
+
+  /* --- momentos --- */
+  count(n,t=this.now()){if(!SOUND)return;           // cada número de la cuenta regresiva
+    this.heart(t,.25+(10-n)*.045);
+    if(n<=3)this.snare(t,.16+(3-n)*.04);
+    if(n===3){this.riser(t,3.9);this.roll(t,3.9)}},
+  climax(t=this.now()){if(!SOUND)return;           // ¡ES NIÑA / NIÑO!
+    this.boom(t);this.crash(t,.24,3.4);
+    this.pad(t,[130.8,196,261.6,329.6,392,523.3],5.5,.03);                         // Do mayor abierto
+    const fan=[[392,0,.13],[523.3,.14,.13],[659.3,.28,.13],[784,.42,.55],[659.3,.98,.14],[784,1.12,1.5]];
+    fan.forEach(([f,d,l])=>{this.brass(t+d,f,l,.05);this.brass(t+d,f/2,l,.035)});
+    this.boom(t+1.12,.5);this.crash(t+1.12,.14,2.6);
+    [1046.5,1318.5,1568,2093,2637,3136].forEach((f,i)=>this.bell(t+.45+i*.09,f,.035,(i%2?.5:-.5)));
+    this.cheer(t+.12,5.2,1.1);
+    this.pad(t+2.6,[174.6,261.6,349.2,440,523.3],2.4,.022);                         // Fa mayor
+    this.pad(t+3.9,[130.8,196,261.6,329.6,392,523.3,659.3],4.5,.026);              // vuelta a Do: final emotivo
+    this.sparkleAt(t+4,12)},
+  winner(t=this.now()){if(!SOUND)return;           // ganador del sorteo
+    this.boom(t,.7);this.crash(t,.2,2.6);
+    [[523.3,0,.12],[659.3,.12,.12],[784,.24,.12],[1046.5,.36,1.2]].forEach(([f,d,l])=>{this.brass(t+d,f,l,.045);this.brass(t+d,f/2,l,.03)});
+    this.pad(t+.36,[261.6,329.6,392,523.3],3,.025);this.cheer(t+.1,3.8,.9);this.sparkleAt(t+.5,10)},
+  spinTension(sec,t=this.now()){if(!SOUND)return;this.roll(t+Math.max(0,sec-3),3,.015,.12)},
+  lullaby(t=this.now()){if(!SOUND)return;          // caja de música (tarjeta / recuerdo)
+    const m=[[659.3,0],[784,.3],[1046.5,.6],[987.8,.9],[784,1.2],[880,1.5],[784,1.8],[659.3,2.4],[587.3,2.7],[659.3,3],[523.3,3.3]];
+    m.forEach(([f,d])=>this.bell(t+d,f,.045));[[261.6,0],[196,1.2],[220,2.4],[261.6,3.3]].forEach(([f,d])=>this.tone(f,t+d,1.6,{type:'sine',v:.035,att:.02,wet:.5}))},
+  fanfare(t=this.now()){if(!SOUND)return;[[523.3,0,.12],[659.3,.12,.12],[784,.24,.5]].forEach(([f,d,l])=>this.brass(t+d,f,l,.04));this.sparkleAt(t+.3,6)},
+  sparkle(t=this.now()){if(!SOUND)return;this.sparkleAt(t,8)},
+  pop(t=this.now()){if(!SOUND)return;const c=this.c,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(1100,t+.08);
+    g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g);this.bus(g,.15);o.start(t);o.stop(t+.13)},
+  join(t=this.now()){if(!SOUND)return;this.bell(t,880,.035);this.bell(t+.08,1318.5,.03)},
+  tick(t=this.now()){if(!SOUND)return;const c=this.c,s=this.noise(t,.02),hp=c.createBiquadFilter(),g=c.createGain();hp.type='highpass';hp.frequency.value=2500;g.gain.value=.2;s.connect(hp).connect(g);this.bus(g,.05);this.tone(1900,t,.03,{type:'square',v:.012,wet:0})}
+};
+
+/* =================== CONFETI CON FÍSICA =================== */
+const fx=document.getElementById('fx'),fctx=fx.getContext('2d');let parts=[],fxOn=false;
+function sizeFx(){const r=fx.getBoundingClientRect();fx.width=r.width*devicePixelRatio;fx.height=r.height*devicePixelRatio}
+addEventListener('resize',sizeFx);
+function confetti(kind,amount=220){
+  sizeFx();const W=fx.width,H=fx.height;
+  const pal=kind==='g'?['#FFC2D6','#F28DB2','#FFE1EC','#D9B45A','#F2DDA0','#fff']:kind==='b'?['#BFE3FF','#7FC0F2','#E3F3FF','#D9B45A','#F2DDA0','#fff']:['#FFC2D6','#BFE3FF','#E8D9FF','#D9B45A','#F2DDA0'];
+  for(let i=0;i<amount;i++){const L0=i%2===0,a=-Math.PI/2+(L0?.55:-.55)+(Math.random()-.5)*.5,sp=(.7+Math.random()*.6)*H*.032;
+    parts.push({x:L0?W*.02:W*.98,y:H*1.02,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,w:(6+Math.random()*8)*devicePixelRatio,h:(3+Math.random()*5)*devicePixelRatio,
+      r:Math.random()*6,vr:(Math.random()-.5)*.35,c:pal[i%pal.length],sh:Math.random()<.25?'c':'r',life:1})}
+  for(let i=0;i<amount*.6;i++)parts.push({x:Math.random()*W,y:-Math.random()*H*.5,vx:(Math.random()-.5)*2,vy:Math.random()*2,w:(5+Math.random()*7)*devicePixelRatio,h:(3+Math.random()*4)*devicePixelRatio,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:pal[i%pal.length],sh:'r',life:1});
+  if(!fxOn){fxOn=true;requestAnimationFrame(stepFx)}
+}
+function stepFx(){const W=fx.width,H=fx.height;fctx.clearRect(0,0,W,H);
+  parts.forEach(p=>{p.vy+=.18*devicePixelRatio;p.vx*=.985;p.vy*=.985;p.x+=p.vx+Math.sin(p.r*2)*.6;p.y+=p.vy;p.r+=p.vr;if(p.y>H+20)p.life=0;
+    fctx.save();fctx.translate(p.x,p.y);fctx.rotate(p.r);fctx.fillStyle=p.c;
+    if(p.sh==='c'){fctx.beginPath();fctx.arc(0,0,p.h*.8,0,7);fctx.fill()}else{fctx.scale(1,Math.cos(p.r*1.7));fctx.fillRect(-p.w/2,-p.h/2,p.w,p.h)}fctx.restore()});
+  parts=parts.filter(p=>p.life>0);if(parts.length)requestAnimationFrame(stepFx);else{fxOn=false;fctx.clearRect(0,0,W,H)}}
+function burst(el){const s=document.createElement('canvas');s.className='fx';el.style.position='relative';el.appendChild(s);
+  const r=el.getBoundingClientRect();s.width=r.width;s.height=r.height;const c=s.getContext('2d');let ps=[];
+  for(let i=0;i<70;i++)ps.push({x:r.width/2,y:r.height*.5,vx:(Math.random()-.5)*9,vy:-Math.random()*9-2,c:['#FFC2D6','#BFE3FF','#E8D9FF','#D9B45A'][i%4],r:Math.random()*6});
+  let f=0;(function an(){c.clearRect(0,0,s.width,s.height);ps.forEach(p=>{p.vy+=.25;p.x+=p.vx;p.y+=p.vy;p.r+=.2;c.save();c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.c;c.fillRect(-4,-2,8,4);c.restore()});
+    if(++f<120)requestAnimationFrame(an);else s.remove()})();}
+
+/* =================== SALA EN VIVO =================== */
+const SIM=['Mariana','Carlos','Beatriz','João','Lucía','Rafael','Camila','Diego','Fernanda','Mateo','Isabela','Thiago','Valentina','Bruno','Gabriela','Pedro H.','Sofía','Luiz','Renata','Andrés'];
+const MSGS={es:['¡Te esperamos con amor!','¡Bienvenido, bebé!','Ya te quiero mucho','¡Qué emoción!','Será igualito a papá','Corazón de la casa'],
+ pt:['Te esperamos com amor!','Bem-vindo, bebê!','Já te amo muito','Que emoção!','Vai ser a cara do papai','Coração da casa'],
+ en:['We can\'t wait to meet you!','Welcome, baby!','Already love you','So exciting!','Just like daddy','Heart of the home']};
+let S;function resetState(){S={stage:'lobby',guests:[],votes:{g:0,b:0},voters:[],result:null,me:null,myVote:null,winner:null}}
+resetState();
+const $=id=>document.getElementById(id);
+function stage(id){S.stage=id;document.querySelectorAll('.stage').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
+  $('wash').className='wash'+(S.result&&(id==='verdict')?' on '+S.result:'');}
+function gstep(id){document.querySelectorAll('.gstep').forEach(s=>s.classList.toggle('on',s.id==='g-'+id))}
+function addGuest(n,me){if(S.guests.includes(n))return false;S.guests.push(n);
+  const c=document.createElement('div');c.className='chip';c.innerHTML=`<span class="av" style="background:${avColor(n)}">${esc(n[0].toUpperCase())}</span>${esc(n)}`;
+  if(me)c.style.boxShadow='0 0 0 .3cqw var(--gold-l)';$('joined').prepend(c);$('nJoined').textContent=S.guests.length;SFX.join();return true}
+function addVote(n,p,msg){if(S.voters.find(v=>v.n===n))return;S.voters.push({n,p,msg});S.votes[p]++;renderVotes();
+  if(msg){const f=$(p==='g'?'feedG':'feedB');const m=document.createElement('div');m.className='msg';m.innerHTML=`<b>${esc(n)}:</b> ${esc(msg)}`;f.prepend(m);while(f.children.length>2)f.lastChild.remove()}
+  SFX.pop()}
+function renderVotes(){const tot=S.votes.g+S.votes.b||1,max=Math.max(S.votes.g,S.votes.b,1);
+  $('nG').textContent=S.votes.g;$('nB').textContent=S.votes.b;$('pG').textContent=Math.round(S.votes.g/tot*100)+'%';$('pB').textContent=Math.round(S.votes.b/tot*100)+'%';
+  $('fG').style.height=(S.votes.g/max*88)+'%';$('fB').style.height=(S.votes.b/max*88)+'%'}
+function refreshDynamic(){
+  if(S.result){$('vText').className='verdict '+S.result;$('vText').textContent=t(S.result==='g'?'itsGirl':'itsBoy');$('vHits').textContent=t('hits',{n:S.voters.filter(v=>v.p===S.result).length})}
+  if(S.stage==='share')renderShare();
+  if(S.result&&S.me&&S.myVote)guestResult(false);
+  if(S.stage==='vote'){document.querySelectorAll('.feed .msg').forEach(()=>{})}
+}
+
+$('bSim').onclick=()=>{let i=0;const pool=SIM.filter(n=>!S.guests.includes(n));
+  const iv=setInterval(()=>{if(i>=Math.min(8,pool.length))return clearInterval(iv);const n=pool[i++];addGuest(n);
+    if(S.stage==='vote')setTimeout(()=>simVote(n),600+Math.random()*1400)},280)};
+function simVote(n){const p=Math.random()<.55?'g':'b';const m=Math.random()<.5?MSGS[L][Math.floor(Math.random()*6)]:'';addVote(n,p,m)}
+$('bVote').onclick=()=>{if(!S.guests.length)$('bSim').click();stage('vote');renderVotes();
+  if(S.me&&!S.myVote)gstep('vote');
+  S.guests.filter(n=>n!==S.me&&!S.voters.find(v=>v.n===n)).forEach((n,i)=>setTimeout(()=>{if(S.stage==='vote')simVote(n)},900+i*650+Math.random()*500))};
+function reveal(p){if(!S.voters.length&&S.stage!=='vote')return;S.result=p;stage('count');let n=10;
+  const cd=$('cd'),ring=$('ring');
+  const go=()=>{cd.textContent=n;cd.classList.remove('beat');void cd.offsetWidth;cd.classList.add('beat');ring.style.animation='none';void ring.offsetWidth;ring.style.animation='';
+    SFX.count(n);
+    if(--n>=0)setTimeout(go,1000);else setTimeout(()=>{stage('verdict');refreshDynamic();confetti(p,260);SFX.climax();setTimeout(()=>confetti(p,160),1120);setTimeout(()=>confetti(p,120),3900);guestResult(true)},900)};
+  n=10;go();}
+$('bGirl').onclick=()=>reveal('g');$('bBoy').onclick=()=>reveal('b');
+
+/* ruleta */
+const wc=$('wheel'),wx=wc.getContext('2d');let wAng=0,wNames=[];
+function drawWheel(){const R=380,n=wNames.length||1,seg=Math.PI*2/n;wx.clearRect(0,0,760,760);wx.save();wx.translate(380,380);wx.rotate(wAng);
+  const fills=['#FFC2D6','#BFE3FF','#FFF6EC','#E8D9FF','#FFD6E5','#D7EEFF'];
+  for(let i=0;i<n;i++){wx.beginPath();wx.moveTo(0,0);wx.arc(0,0,R-8,i*seg,(i+1)*seg);wx.closePath();wx.fillStyle=fills[i%fills.length];wx.fill();
+    wx.strokeStyle='rgba(255,255,255,.9)';wx.lineWidth=4;wx.stroke();
+    wx.save();wx.rotate(i*seg+seg/2);wx.textAlign='right';wx.fillStyle='#5A4A63';wx.font=`600 ${n>14?24:n>8?30:36}px Fredoka`;wx.fillText(wNames[i]||'',R-40,10);wx.restore()}
+  wx.beginPath();wx.arc(0,0,R-6,0,7);wx.lineWidth=12;wx.strokeStyle='#D9B45A';wx.stroke();
+  for(let i=0;i<n*2;i++){const a=i*seg/2;wx.beginPath();wx.arc(Math.cos(a)*(R-6),Math.sin(a)*(R-6),5,0,7);wx.fillStyle='#FFF6D8';wx.fill()}
+  wx.restore()}
+$('bRaffle').onclick=()=>{if(!S.result)return;wNames=S.voters.filter(v=>v.p===S.result).map(v=>v.n);if(!wNames.length)return;
+  stage('raffle');$('winner').classList.remove('on');wAng=0;drawWheel();
+  const n=wNames.length,seg=Math.PI*2/n,wi=Math.floor(Math.random()*n);
+  const target=-Math.PI/2-(wi*seg+seg/2)+Math.PI*2*(7+Math.floor(Math.random()*2))+(Math.random()-.5)*seg*.6;
+  const D=7500;let t0=0,lastSeg=-1,done=false;
+  const finish=()=>{if(done)return;done=true;wAng=target;drawWheel();S.winner=wNames[wi];$('wName').textContent=S.winner;$('winner').classList.add('on');confetti(S.result,200);SFX.winner();guestResult(false)};
+  setTimeout(()=>{t0=performance.now();SFX.spinTension(D/1000);setTimeout(finish,D+400);(function an(){if(done)return;const k=Math.min(1,(performance.now()-t0)/D),e=1-Math.pow(1-k,4);wAng=target*e;drawWheel();
+    const cur=Math.floor(((-Math.PI/2-wAng)%(Math.PI*2)+Math.PI*4)%(Math.PI*2)/seg);if(cur!==lastSeg){lastSeg=cur;SFX.tick()}
+    if(k<1)requestAnimationFrame(an);else finish()})()},900)};
+/* tarjeta 9:16 */
+function renderShare(){const who=S.winner||S.me||S.voters.find(v=>v.p===S.result)?.n||'—';const won=who===S.winner;
+  const c=$('shareCard');c.className='share '+(S.result||'g');
+  c.innerHTML=`<div class="ava" style="background:${avColor(who)}">${esc(who[0].toUpperCase())}</div><div class="t1">${esc(t('shareK',{h:$('hostNames').textContent}))}</div>
+   <div class="t2">${t(S.result==='b'?'itsBoy':'itsGirl')}</div><div class="t3">${esc(who)} · ${t(won?'winnerT':'iGuessed')}</div>
+   <div class="mini">${window.QRSVG}${t('createYours')}</div>`;}
+$('bShare').onclick=()=>{if(!S.result)return;stage('share');renderShare();confetti(S.result,90);SFX.lullaby()};
+$('bReset').onclick=()=>{resetState();$('joined').innerHTML='';$('nJoined').textContent=0;$('feedG').innerHTML='';$('feedB').innerHTML='';renderVotes();
+  $('gName').value='';$('gJoin').disabled=true;$('gMsg').value='';$('gSend').disabled=true;document.querySelectorAll('.pick button').forEach(b=>b.classList.remove('sel'));gstep('name');stage('lobby')};
+
+/* celular del invitado */
+$('gName').oninput=e=>$('gJoin').disabled=!e.target.value.trim();
+$('gJoin').onclick=()=>{const n=$('gName').value.trim();if(!addGuest(n,true))return;S.me=n;
+  ['gAv1','gAv2','gAv3'].forEach(i=>{$(i).style.background=avColor(n);$(i).textContent=n[0].toUpperCase()});['gMe1','gMe2','gMe3'].forEach(i=>$(i).textContent=n);
+  gstep(S.stage==='vote'?'vote':'wait');blip(880)};
+let gPick=null;
+document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{gPick=b.dataset.p;document.querySelectorAll('.pick button').forEach(x=>x.classList.toggle('sel',x===b));$('gSend').disabled=false;
+  if(navigator.vibrate)navigator.vibrate(15);blip(gPick==='g'?740:600)});
+$('gSend').onclick=()=>{if(!gPick||S.stage!=='vote')return;S.myVote=gPick;addVote(S.me,gPick,$('gMsg').value.trim());$('gHeart').textContent=gPick==='g'?'💗':'💙';gstep('voted');SFX.sparkle();
+  if(navigator.vibrate)navigator.vibrate([20,40,20])};
+function guestResult(fresh){if(!S.me||!S.myVote||!S.result)return;const ok=S.myVote===S.result;
+  let h,s,ic;if(S.winner===S.me){h='gPrizeH';s='gPrizeS';ic='👑'}else if(ok){h='gWinH';s='gWinS';ic='🎉'}else{h='gLoseH';s='gLoseS';ic='🤍'}
+  $('gResH').textContent=t(h);$('gResS').textContent=t(s);$('gResIcon').textContent=ic;gstep('res')}
+
+$('bSound').onclick=()=>{SOUND=!SOUND;$('bSound').textContent=SOUND?'🔊':'🔇';if(SOUND)SFX.join()};
+applyLang();tick();sizeFx();
+</script>
+</body>
+</html>

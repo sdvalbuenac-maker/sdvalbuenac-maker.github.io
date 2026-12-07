@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Invitación · Kit de Eventos · Visual Rocket Flyers</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="¡Estás invitado! 💕">
+<meta property="og:description" content="Revelación · Kit de Eventos · Visual Rocket Flyers">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/kit.css">
+<style>
+body{min-height:100vh;background:var(--cream)}
+.wrap{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.minitop{display:flex;justify-content:flex-end;padding:12px 14px 0}
+.card{margin-top:14px}
+.hidden{display:none!important}
+.live{margin:18px 18px 10px;padding:18px;border-radius:24px;text-align:center;background:linear-gradient(135deg,#FFE7F0,#E7F3FF);box-shadow:0 10px 30px -14px rgba(150,110,140,.35)}
+.live .gh{font-size:22px;margin:0 0 10px}
+/* juego en vivo a pantalla completa */
+#game{position:fixed;inset:0;z-index:20;background:var(--cream)}
+#game .gstep{padding:64px 22px 28px;max-width:440px;margin:0 auto;left:0;right:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#game .gstep>*{flex-shrink:0}
+@media(max-height:640px){#game .pick button{height:88px}#game .pick{margin-top:14px}}
+.cdg{font-family:var(--round);font-weight:700;font-size:150px;line-height:1;text-align:center;margin:auto;
+  background:linear-gradient(160deg,var(--pink-d),#B48AD9,var(--blue-d));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cdg.beat{animation:beat .9s cubic-bezier(.2,.8,.2,1)}
+.vbig{font-family:var(--round);font-weight:700;font-size:52px;line-height:1;text-align:center;margin:10px 0}
+.vbig.g{color:var(--pink-dd)}.vbig.b{color:var(--blue-dd)}
+.center{margin:auto;text-align:center}
+.err{text-align:center;padding:80px 24px;font-size:16px;color:var(--ink-s)}
+#game .langs{position:absolute;top:14px;right:14px;z-index:3}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" style="position:fixed"></div>
+<div class="wrap">
+  <div class="minitop"><div class="langs"><button data-l="es">ES</button><button data-l="pt">PT</button><button data-l="en">EN</button></div></div>
+  <div class="err" id="loading" data-t="loading">Cargando…</div>
+  <div class="err hidden" id="nf" data-t="notFound"></div>
+
+  <div id="inv" class="hidden">
+    <div class="card" id="card">
+      <div class="kick" data-t="cardKick">Te invitamos a nuestra</div>
+      <h1 data-t="cardTitle">Revelación de sexo</h1>
+      <div class="who"><span data-t="cardOf">de</span> <b id="hostNames"></b></div>
+      <div class="q"><span class="g">?</span><i>✦</i><span class="b">?</span></div>
+      <svg class="bear" viewBox="0 0 120 110" aria-hidden="true">
+        <circle cx="28" cy="26" r="16" fill="#E9C9A8"/><circle cx="92" cy="26" r="16" fill="#E9C9A8"/>
+        <circle cx="28" cy="26" r="8" fill="#F6DCC4"/><circle cx="92" cy="26" r="8" fill="#F6DCC4"/>
+        <ellipse cx="60" cy="58" rx="42" ry="38" fill="#EDD1B3"/><ellipse cx="60" cy="72" rx="18" ry="13" fill="#F8E6D3"/>
+        <circle cx="46" cy="52" r="4.5" fill="#5A4A63"/><circle cx="74" cy="52" r="4.5" fill="#5A4A63"/>
+        <ellipse cx="60" cy="67" rx="6" ry="4" fill="#5A4A63"/><path d="M54 76q6 5 12 0" stroke="#5A4A63" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="38" cy="66" r="6" fill="#FFC2D6" opacity=".8"/><circle cx="82" cy="66" r="6" fill="#BFE3FF" opacity=".9"/>
+        <path d="M44 96q16 -10 32 0l-4 12h-24z" fill="#E8D9FF"/>
+      </svg>
+      <div class="when" id="when"></div>
+      <div class="where" id="where"></div>
+      <div class="count" id="count"></div>
+    </div>
+
+    <div class="live hidden" id="liveBox">
+      <div class="gh" data-t="gLiveH">¡La sala en vivo está abierta!</div>
+      <button class="big" id="bLive" data-t="gLiveBtn">Entrar a la sala</button>
+    </div>
+
+    <div class="rsvp">
+      <div id="rsvpForm">
+        <h3 data-t="rsvpH">¿Nos acompañas?</h3>
+        <input class="field" id="rsvpName" maxlength="30" data-ph="yourName" placeholder="Tu nombre">
+        <div class="opts"><button data-r="y" data-t="yes">Voy</button><button data-r="n" data-t="no">No voy</button><button data-r="m" data-t="maybe">Tal vez</button></div>
+        <button class="big" id="rsvpSend" disabled data-t="confirm">Confirmar</button>
+      </div>
+      <div class="done hidden" id="rsvpDone">
+        <div class="ok" id="rsvpOk"></div>
+        <p class="gs" style="margin-top:6px" data-t="rsvpThanks"></p>
+      </div>
+    </div>
+    <div class="foot">Visual Rocket Flyers · <a href="../" style="color:inherit">Kit de Eventos</a></div>
+  </div>
+</div>
+
+<!-- juego en vivo -->
+<div id="game" class="hidden">
+  <div class="sky" id="sky2"></div>
+  <div class="langs"><button data-l="es">ES</button><button data-l="pt">PT</button><button data-l="en">EN</button></div>
+  <div class="gstep" id="g-name">
+    <div class="gh" data-t="gJoinH">¡Bienvenido a la revelación!</div>
+    <div class="gs" data-t="gJoinS">Escribe tu nombre para entrar a la sala</div>
+    <input class="field" id="gName" maxlength="20" style="margin-top:26px" data-ph="yourName" placeholder="Tu nombre">
+    <button class="big" id="gJoin" disabled data-t="gJoin">Entrar</button>
+    <div class="tiny" data-t="gNoApp">Sin descargar nada · Sin registro</div>
+  </div>
+  <div class="gstep" id="g-full"><div class="center"><div class="heart" style="font-size:56px">🎈</div><div class="gs" style="margin-top:12px" data-t="gFull"></div></div></div>
+  <div class="gstep" id="g-wait">
+    <div class="me"><div class="av" id="gAv1"></div><b id="gMe1"></b></div>
+    <div class="voted"><div class="heart">🍼</div><div class="gh" data-t="gWaitH">¡Ya estás en la sala!</div><div class="gs" data-t="gWaitS"></div></div>
+  </div>
+  <div class="gstep" id="g-vote">
+    <div class="me"><div class="av" id="gAv2"></div><b id="gMe2"></b></div>
+    <div class="gh" data-t="gVoteH">¿Niña o niño?</div>
+    <div class="pick">
+      <button class="g" data-p="g"><div class="bubble"></div><span data-t="girl">Niña</span></button>
+      <button class="b" data-p="b"><div class="bubble"></div><span data-t="boy">Niño</span></button>
+    </div>
+    <input class="field" id="gMsg" maxlength="60" style="margin-top:16px" data-ph="gMsgPh">
+    <button class="big" id="gSend" disabled data-t="gSend">Votar</button>
+  </div>
+  <div class="gstep" id="g-voted">
+    <div class="me"><div class="av" id="gAv3"></div><b id="gMe3"></b></div>
+    <div class="voted"><div class="heart" id="gHeart">💗</div><div class="gh" data-t="gVotedH"></div><div class="gs" data-t="gVotedS"></div></div>
+  </div>
+  <div class="gstep" id="g-count"><div class="cdg" id="gCd">10</div></div>
+  <div class="gstep" id="g-res">
+    <div class="voted"><div class="vbig" id="gVerdict"></div><div class="heart" id="gResIcon">🎉</div><div class="gh" id="gResH"></div><div class="gs" id="gResS"></div></div>
+  </div>
+  <canvas class="fx" id="fx" style="position:fixed"></canvas>
+</div>
+
+<script src="../js/firebase-config.js"></script>
+<script src="../js/i18n.js"></script>
+<script src="../js/fx.js"></script>
+<script type="module">
+import {db, doc, setDoc, updateDoc, onSnapshot, collection, serverTimestamp, ensureGuest, eventId, FREE_LIMIT} from '../js/fb.js';
+
+const $ = id => document.getElementById(id);
+decorate('sky', {clouds: 3, balloons: 4, sparks: 10, scale: .8});
+decorate('sky2', {clouds: 2, balloons: 3, sparks: 8, scale: .7});
+const ID = eventId();
+let ev = null, live = null, me = null, mine = {}, guests = [], inGame = false, lastStage = '', countTimer = 0;
+const relang = i18nInit(() => { renderInv(); renderGame(true); });
+
+/* ---------- arranque ---------- */
+(async () => {
+  if (!ID) { $('loading').classList.add('hidden'); $('nf').classList.remove('hidden'); return; }
+  me = await ensureGuest();
+  onSnapshot(doc(db, 'events', ID), s => {
+    $('loading').classList.add('hidden');
+    if (!s.exists()) { $('nf').classList.remove('hidden'); return; }
+    const first = !ev; ev = s.data(); $('inv').classList.remove('hidden');
+    if (first && ev.lang && !localStorage.getItem('vrf_lang')) { L = ev.lang; relang(); }
+    renderInv();
+  }, () => { $('loading').classList.add('hidden'); $('nf').classList.remove('hidden'); });
+  onSnapshot(doc(db, 'events', ID, 'guests', me.uid), s => { mine = s.exists() ? s.data() : {}; renderRsvpState(); renderGame(); });
+  onSnapshot(collection(db, 'events', ID, 'guests'), s => { guests = s.docs.map(d => ({uid: d.id, ...d.data()})); renderGame(); });
+  onSnapshot(doc(db, 'events', ID, 'live', 'state'), s => { live = s.exists() ? s.data() : null; onLive(); });
+  if (new URLSearchParams(location.search).get('live')) openGame();
+})();
+
+/* ---------- invitación ---------- */
+function renderInv() {
+  if (!ev) return;
+  $('hostNames').textContent = ev.names || '';
+  $('where').textContent = ev.place || '';
+  const d = new Date(ev.date);
+  if (!isNaN(d)) { const s = new Intl.DateTimeFormat(t('dateFmt'), {weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'}).format(d);
+    $('when').textContent = s.charAt(0).toUpperCase() + s.slice(1); }
+  tick();
+}
+function tick() {
+  if (!ev) return; const end = new Date(ev.date); if (isNaN(end)) return;
+  let d = Math.max(0, end - Date.now()) / 1000;
+  const parts = [[Math.floor(d / 86400), 'days'], [Math.floor(d % 86400 / 3600), 'hours'], [Math.floor(d % 3600 / 60), 'mins'], [Math.floor(d % 60), 'secs']];
+  $('count').innerHTML = parts.map(([v, k]) => `<div><b>${String(v).padStart(2, '0')}</b><small>${t(k)}</small></div>`).join('');
+}
+setInterval(tick, 1000);
+
+let rChoice = null;
+const rCheck = () => $('rsvpSend').disabled = !($('rsvpName').value.trim() && rChoice);
+$('rsvpName').oninput = rCheck;
+document.querySelectorAll('.opts button').forEach(b => b.onclick = () => { rChoice = b.dataset.r;
+  document.querySelectorAll('.opts button').forEach(x => x.classList.toggle('on', x === b)); rCheck(); blip(660); });
+$('rsvpSend').onclick = async () => {
+  const n = $('rsvpName').value.trim(); $('rsvpSend').disabled = true;
+  try {
+    await setDoc(doc(db, 'events', ID, 'guests', me.uid), {name: n, rsvp: rChoice, lang: L, updatedAt: serverTimestamp(), ...(mine.name ? {} : {joinedAt: serverTimestamp()})}, {merge: true});
+    if (rChoice === 'y') { burst($('card')); SFX.fanfare(); setTimeout(() => SFX.sparkle(), 500); } else SFX.join();
+  } catch (e) { rCheck(); alert(e.message || e); }
+};
+function renderRsvpState() {
+  const done = !!mine.rsvp;
+  $('rsvpForm').classList.toggle('hidden', done); $('rsvpDone').classList.toggle('hidden', !done);
+  if (done) $('rsvpOk').textContent = t({y: 'okY', n: 'okN', m: 'okM'}[mine.rsvp], {n: mine.name});
+  if (mine.name && !$('gName').value) $('gName').value = mine.name, $('gJoin').disabled = false;
+}
+
+/* ---------- sala en vivo ---------- */
+$('bLive').onclick = openGame;
+function openGame() { inGame = true; $('game').classList.remove('hidden'); renderGame(true); }
+function gstep(id) { document.querySelectorAll('#game .gstep').forEach(s => s.classList.toggle('on', s.id === 'g-' + id)); }
+const roomCount = () => guests.filter(g => g.inRoom).length;
+
+$('gName').oninput = e => $('gJoin').disabled = !e.target.value.trim();
+$('gJoin').onclick = async () => {
+  const n = $('gName').value.trim(); if (!n) return;
+  if (!ev.paid && !mine.inRoom && roomCount() >= FREE_LIMIT) { gstep('full'); return; }
+  $('gJoin').disabled = true;
+  await setDoc(doc(db, 'events', ID, 'guests', me.uid), {name: n, inRoom: true, lang: L, updatedAt: serverTimestamp(), ...(mine.name ? {} : {joinedAt: serverTimestamp()})}, {merge: true});
+  blip(880);
+};
+let gPick = null;
+document.querySelectorAll('.pick button').forEach(b => b.onclick = () => { gPick = b.dataset.p;
+  document.querySelectorAll('.pick button').forEach(x => x.classList.toggle('sel', x === b)); $('gSend').disabled = false;
+  if (navigator.vibrate) navigator.vibrate(15); blip(gPick === 'g' ? 740 : 600); });
+$('gSend').onclick = async () => {
+  if (!gPick || !live || live.stage !== 'vote') return; $('gSend').disabled = true;
+  try {
+    await updateDoc(doc(db, 'events', ID, 'guests', me.uid), {vote: gPick, voteRound: live.round || 1, msg: $('gMsg').value.trim().slice(0, 60), updatedAt: serverTimestamp()});
+    SFX.sparkle(); if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
+  } catch (e) { $('gSend').disabled = false; }
+};
+
+function myVoteNow() { return live && mine.vote && (mine.voteRound || 1) === (live.round || 1) ? mine.vote : ''; }
+function onLive() {
+  if (!live) return;
+  const open = live.stage && live.stage !== 'lobby';
+  $('liveBox').classList.toggle('hidden', !(open || live.open));
+  if (live.stage !== lastStage) {
+    const prev = lastStage; lastStage = live.stage;
+    if (inGame && live.stage === 'count') startCount();
+    if (inGame && live.stage === 'verdict' && prev) celebrate();
+    if (inGame && live.stage === 'raffle' && live.winnerUid === me.uid) { confetti(live.result, 200); SFX.winner(); }
+  }
+  if (live.stage === 'raffle' && live.winnerUid === me.uid && inGame) { /* ya celebrado */ }
+  renderGame();
+}
+function startCount() {
+  clearInterval(countTimer);
+  const dur = live.countDur || 10, end = (live.countStart || Date.now()) + dur * 1000;
+  let n = Math.min(dur, Math.max(0, Math.ceil((end - Date.now()) / 1000))); if (n === 0 || n > dur) n = dur;
+  const go = () => { $('gCd').textContent = n; $('gCd').classList.remove('beat'); void $('gCd').offsetWidth; $('gCd').classList.add('beat');
+    if (navigator.vibrate) navigator.vibrate(n <= 3 ? 60 : 20); if (--n < 0) clearInterval(countTimer); };
+  go(); countTimer = setInterval(go, 1000);
+}
+function celebrate() { confetti(live.result, 220); SFX.climax(); if (navigator.vibrate) navigator.vibrate([80, 60, 80, 60, 200]); }
+
+function renderGame(force) {
+  if (!inGame || !ev) return;
+  ['gAv1', 'gAv2', 'gAv3'].forEach(i => { if (mine.name) { $(i).style.background = avColor(mine.name); $(i).textContent = mine.name[0].toUpperCase(); } });
+  ['gMe1', 'gMe2', 'gMe3'].forEach(i => $(i).textContent = mine.name || '');
+  if (!mine.inRoom) { if (!$('g-full').classList.contains('on')) gstep('name'); return; }
+  const st = live ? live.stage : 'lobby', v = myVoteNow();
+  if (st === 'lobby') gstep('wait');
+  else if (st === 'vote') { if (v) { $('gHeart').textContent = v === 'g' ? '💗' : '💙'; gstep('voted'); } else gstep('vote'); }
+  else if (st === 'count') { if (!$('g-count').classList.contains('on')) { gstep('count'); startCount(); } }
+  else {                                                     // verdict / raffle / share
+    const r = live.result; $('gVerdict').className = 'vbig ' + r; $('gVerdict').textContent = t(r === 'g' ? 'itsGirl' : 'itsBoy');
+    let h, s, ic;
+    if (live.winnerUid === me.uid) { h = 'gPrizeH'; s = 'gPrizeS'; ic = '👑'; }
+    else if (v && v === r) { h = 'gWinH'; s = 'gWinS'; ic = '🎉'; }
+    else if (v) { h = 'gLoseH'; s = 'gLoseS'; ic = '🤍'; }
+    else { h = ''; s = ''; ic = r === 'g' ? '💗' : '💙'; }
+    $('gResH').textContent = h ? t(h) : ''; $('gResS').textContent = s ? t(s) : ''; $('gResIcon').textContent = ic; gstep('res');
+  }
+}
+</script>
+</body>
+</html>

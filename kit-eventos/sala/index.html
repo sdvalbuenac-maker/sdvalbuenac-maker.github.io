@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sala en vivo · Kit de Eventos · Visual Rocket Flyers</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/kit.css">
+<style>
+body{background:#2b2230;min-height:100vh;display:flex;flex-direction:column}
+.tvwrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;max-width:none}
+.tv{width:min(100%,calc((100vh - 110px)*16/9));box-shadow:none}
+body.fs .ctrl{display:none}
+body.fs .tvwrap{padding:0}
+body.fs .tv{width:min(100vw,100vh*16/9);border-radius:0}
+.ctrl{width:min(100%,1180px)}
+.ctrl .info{font-size:13px;color:var(--ink-s);margin-left:auto}
+.freemark{position:absolute;left:1.6cqw;bottom:1.2cqw;z-index:9;font-size:1cqw;font-weight:600;color:#fff;background:rgba(90,74,99,.55);padding:.4cqw 1cqw;border-radius:99px}
+.qr p{font-size:1.15cqw}
+.simple-win{font-family:var(--round);font-weight:700;font-size:7cqw;color:var(--ink);text-align:center}
+.msgbox{max-width:520px;margin:12vh auto;background:#fff;border-radius:24px;padding:28px;text-align:center}
+.msgbox h2{font-family:var(--round);font-size:24px;margin-bottom:10px}
+.hidden{display:none!important}
+.mutedhint{position:absolute;top:1.2cqw;right:1.6cqw;z-index:9;font-size:1.1cqw;background:#fff;padding:.5cqw 1cqw;border-radius:99px;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="msgbox hidden" id="gate">
+  <h2 id="gateH"></h2><p class="gs" id="gateS"></p>
+  <button class="big" id="gateBtn" style="margin-top:16px" data-t="pGoogle">Entrar con Google</button>
+</div>
+
+<div class="tvwrap hidden" id="room">
+  <div class="tv cq" id="tv">
+    <div class="sky" id="sky4"></div>
+    <div class="wash" id="wash"></div>
+
+    <div class="stage on" id="s-lobby">
+      <div class="lobby">
+        <div class="qr"><div id="qrBox"></div><p id="qrCode"></p></div>
+        <div>
+          <div class="tv-title" style="text-align:left" data-t="lobbyH">¿Niña o niño?</div>
+          <div class="tv-sub" style="text-align:left" data-t="lobbyS"></div>
+          <div style="margin-top:1.6cqw"><span class="bignum" id="nJoined">0</span> <span class="tv-sub" data-t="inRoom">invitados en la sala</span></div>
+          <div class="joined" id="joined"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage" id="s-vote">
+      <div class="tv-title" data-t="voteH">¿Qué será?</div>
+      <div class="tv-sub" data-t="voteS">Los votos llegan en vivo</div>
+      <div class="vote">
+        <div class="side g"><div class="fill" id="fG"></div><div class="feed" id="feedG"></div><div class="pct" id="pG">0%</div><div class="num" id="nG">0</div><div class="lbl" data-t="girl">Niña</div></div>
+        <div class="side b"><div class="fill" id="fB"></div><div class="feed" id="feedB"></div><div class="pct" id="pB">0%</div><div class="num" id="nB">0</div><div class="lbl" data-t="boy">Niño</div></div>
+      </div>
+    </div>
+
+    <div class="stage" id="s-count"><div class="ring" id="ring"></div><div class="cd" id="cd">10</div></div>
+
+    <div class="stage" id="s-verdict"><div class="verdict" id="vText"></div><div class="hits" id="vHits"></div></div>
+
+    <div class="stage" id="s-raffle">
+      <div class="raffle" id="raffleWheel">
+        <div class="wheelbox"><div class="pointer"></div><canvas id="wheel" width="760" height="760"></canvas><div class="hub"></div></div>
+        <div>
+          <div class="tv-title" style="text-align:left" data-t="raffleH">Sorteo</div>
+          <div class="tv-sub" style="text-align:left" data-t="raffleS"></div>
+          <div class="winner" id="winner" style="margin-top:3cqw"><div class="crown">👑</div><div class="wn" id="wName"></div><div class="tv-sub" style="text-align:left" data-t="wins"></div></div>
+        </div>
+      </div>
+      <div class="hidden" id="raffleSimple" style="text-align:center">
+        <div class="tv-title" data-t="raffleH">Sorteo</div>
+        <div class="winner" id="winner2" style="margin-top:3cqw"><div class="crown">👑</div><div class="simple-win" id="wName2"></div><div class="tv-sub" data-t="wins"></div></div>
+      </div>
+    </div>
+
+    <div class="stage" id="s-share">
+      <div class="sharerow">
+        <div class="share" id="shareCard"></div>
+        <div class="sharetxt"><div class="tv-title" style="text-align:left;font-size:3.4cqw" data-t="shareH"></div><div class="tv-sub" style="text-align:left" data-t="shareS"></div></div>
+      </div>
+    </div>
+
+    <canvas class="fx" id="fx"></canvas>
+    <div class="freemark hidden" id="freemark" data-t="freeMark"></div>
+    <div class="vrf">Visual Rocket Flyers</div>
+  </div>
+
+  <div class="ctrl" id="ctrl">
+    <b data-t="ctrlH">Control del anfitrión</b>
+    <button id="bVote" class="go" data-t="bVote">Abrir votación</button>
+    <button id="bReveal">🎉</button>
+    <button id="bRaffle" data-t="bRaffle">Sorteo</button>
+    <button id="bShare" data-t="bShare">Tarjeta</button>
+    <button id="bReset" data-t="bReset">Reiniciar</button>
+    <button id="bFs">⛶</button>
+    <button id="bSound">🔊</button>
+    <div class="langs"><button data-l="es">ES</button><button data-l="pt">PT</button><button data-l="en">EN</button></div>
+  </div>
+</div>
+
+<script src="../js/firebase-config.js"></script>
+<script src="../js/i18n.js"></script>
+<script src="../js/qr.js"></script>
+<script src="../js/fx.js"></script>
+<script type="module">
+import {db, doc, getDoc, updateDoc, onSnapshot, collection, onUser, googleLogin, eventId, inviteUrl, FREE_LIMIT} from '../js/fb.js';
+
+const $ = id => document.getElementById(id);
+const ID = eventId();
+decorate('sky4', {clouds: 4, balloons: 6, sparks: 18});
+let ev = null, live = null, secret = null, guests = [], seenMsg = new Set(), shownStage = '', countTimer = 0, me = null;
+const relang = i18nInit(() => { renderAll(); $('bReveal').textContent = '🎉 ' + (L === 'en' ? 'Reveal' : L === 'pt' ? 'Revelar' : 'Revelar'); });
+
+/* ---------- acceso: solo el dueño ---------- */
+function gate(h, s, btn) { $('room').classList.add('hidden'); $('gate').classList.remove('hidden'); $('gateH').textContent = h; $('gateS').textContent = s; $('gateBtn').classList.toggle('hidden', !btn); }
+$('gateBtn').onclick = () => googleLogin().catch(e => $('gateS').textContent = e.message || e);
+onUser(async u => {
+  if (!ID) return gate(t('notFound'), '', false);
+  if (!u || u.isAnonymous) return gate(t('pLoginH'), t('onlyOwner'), true);
+  me = u;
+  let s; try { s = await getDoc(doc(db, 'events', ID)); } catch (e) { return gate(t('notFound'), '', false); }
+  if (!s.exists()) return gate(t('notFound'), '', false);
+  if (s.data().ownerUid !== u.uid) return gate(t('onlyOwner'), u.email || '', true);
+  try { secret = (await getDoc(doc(db, 'events', ID, 'private', 'secret'))).data()?.result || null; } catch (e) {}
+  $('gate').classList.add('hidden'); $('room').classList.remove('hidden');
+  const url = inviteUrl(ID) + '&live=1';
+  $('qrBox').innerHTML = vrfQR.svg(url, {color: '#5A4A63', margin: 0}); $('qrCode').textContent = t('scanJoin') + ' · ' + ID;
+  window.QRSVG = vrfQR.svg(url, {color: '#5A4A63', margin: 1});
+  onSnapshot(doc(db, 'events', ID), x => { ev = x.data(); $('freemark').classList.toggle('hidden', !!ev.paid); renderAll(); });
+  onSnapshot(collection(db, 'events', ID, 'guests'), x => { guests = x.docs.map(d => ({uid: d.id, ...d.data()})); renderAll(); });
+  onSnapshot(doc(db, 'events', ID, 'live', 'state'), x => { live = x.data() || {stage: 'lobby', round: 1}; renderAll(); });
+});
+
+/* ---------- datos derivados ---------- */
+const paid = () => !!(ev && ev.paid);
+function room() {                                    // invitados en la sala (máx. 15 en la versión gratis)
+  const r = guests.filter(g => g.inRoom).sort((a, b) => (a.joinedAt?.seconds || 0) - (b.joinedAt?.seconds || 0));
+  return paid() ? r : r.slice(0, FREE_LIMIT);
+}
+const voters = () => room().filter(g => g.vote && (g.voteRound || 1) === (live?.round || 1));
+const setLive = d => updateDoc(doc(db, 'events', ID, 'live', 'state'), d);
+
+/* ---------- pintar ---------- */
+let chipsShown = new Set();
+function renderAll() {
+  if (!live || !ev) return;
+  const r = room();
+  $('nJoined').textContent = r.length;
+  r.forEach(g => { if (chipsShown.has(g.uid)) return; chipsShown.add(g.uid);
+    const c = document.createElement('div'); c.className = 'chip'; c.innerHTML = `<span class="av" style="background:${avColor(g.name)}">${esc(g.name[0].toUpperCase())}</span>${esc(g.name)}`;
+    $('joined').prepend(c); if (shownStage) SFX.join(); });
+  const vs = voters(), cnt = {g: 0, b: 0}; vs.forEach(v => cnt[v.vote]++);
+  const tot = cnt.g + cnt.b || 1, max = Math.max(cnt.g, cnt.b, 1);
+  $('nG').textContent = cnt.g; $('nB').textContent = cnt.b; $('pG').textContent = Math.round(cnt.g / tot * 100) + '%'; $('pB').textContent = Math.round(cnt.b / tot * 100) + '%';
+  $('fG').style.height = (cnt.g / max * 88) + '%'; $('fB').style.height = (cnt.b / max * 88) + '%';
+  vs.forEach(v => { const k = v.uid + ':' + (live.round || 1); if (seenMsg.has(k)) return; seenMsg.add(k);
+    if (shownStage === 'vote') SFX.pop();
+    if (v.msg) { const f = $(v.vote === 'g' ? 'feedG' : 'feedB'), m = document.createElement('div'); m.className = 'msg'; m.innerHTML = `<b>${esc(v.name)}:</b> ${esc(v.msg)}`; f.prepend(m); while (f.children.length > 2) f.lastChild.remove(); } });
+  if (live.result) { $('vText').className = 'verdict ' + live.result; $('vText').textContent = t(live.result === 'g' ? 'itsGirl' : 'itsBoy');
+    $('vHits').textContent = t('hits', {n: vs.filter(v => v.vote === live.result).length}); }
+  $('bReveal').disabled = !secret || live.stage !== 'vote';
+  $('bRaffle').disabled = !live.result || !vs.some(v => v.vote === live.result);
+  $('bShare').disabled = !live.result;
+  if (live.stage !== shownStage) enterStage(live.stage, shownStage);
+  if (live.stage === 'share') renderShare();
+}
+function stage(id) { document.querySelectorAll('.stage').forEach(s => s.classList.toggle('on', s.id === 's-' + id));
+  $('wash').className = 'wash' + (live.result && id === 'verdict' ? ' on ' + live.result : ''); }
+
+function enterStage(st, prev) {
+  shownStage = st; stage(st === 'count' ? 'count' : st);
+  if (st === 'lobby' && prev) { $('feedG').innerHTML = ''; $('feedB').innerHTML = ''; seenMsg = new Set(); }
+  if (st === 'count') runCount();
+  if (st === 'verdict' && prev) { const p = live.result;
+    if (paid()) { confetti(p, 260); SFX.climax(); setTimeout(() => confetti(p, 160), 1120); setTimeout(() => confetti(p, 120), 3900); }
+    else { confetti(p, 150); SFX.fanfare(); } }
+  if (st === 'raffle' && prev) runRaffle();
+  if (st === 'share' && prev) { confetti(live.result, 90); SFX.lullaby(); }
+}
+
+/* ---------- controles ---------- */
+SFX.init && document.addEventListener('click', () => { try { SFX.init(); } catch (e) {} }, {once: true});
+$('bVote').onclick = () => setLive({stage: 'vote'});
+$('bReveal').onclick = () => { if (!secret) return; setLive({stage: 'count', result: secret, countStart: Date.now(), countDur: paid() ? 10 : 3, winner: null, winnerUid: null}); };
+$('bRaffle').onclick = () => {
+  const pool = voters().filter(v => v.vote === live.result); if (!pool.length) return;
+  const w = pool[Math.floor(Math.random() * pool.length)];
+  setLive({stage: 'raffle', winner: w.name, winnerUid: w.uid, raffleSeed: Math.random(), raffleAt: Date.now()});
+};
+$('bShare').onclick = () => setLive({stage: 'share'});
+$('bReset').onclick = () => { chipsShown = new Set(); $('joined').innerHTML = '';
+  setLive({stage: 'lobby', round: (live.round || 1) + 1, result: null, winner: null, winnerUid: null, countStart: 0}); };
+$('bSound').onclick = () => { SOUND = !SOUND; $('bSound').textContent = SOUND ? '🔊' : '🔇'; if (SOUND) SFX.join(); };
+$('bFs').onclick = () => { document.body.classList.add('fs'); document.documentElement.requestFullscreen?.(); setTimeout(sizeFx, 300); };
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) document.body.classList.remove('fs'); setTimeout(sizeFx, 300); });
+$('tv').ondblclick = () => document.body.classList.contains('fs') ? document.exitFullscreen?.() : $('bFs').click();
+
+/* ---------- cuenta regresiva (la TV decide cuándo termina) ---------- */
+function runCount() {
+  clearTimeout(countTimer);
+  const dur = live.countDur || 10, end = (live.countStart || Date.now()) + dur * 1000;
+  let n = Math.ceil((end - Date.now()) / 1000); if (n > dur || n < 0) n = dur;
+  const cd = $('cd'), ring = $('ring');
+  const go = () => {
+    if (live.stage !== 'count') return;
+    if (n < 0) { setLive({stage: 'verdict'}); return; }
+    cd.textContent = n; cd.classList.remove('beat'); void cd.offsetWidth; cd.classList.add('beat'); ring.style.animation = 'none'; void ring.offsetWidth; ring.style.animation = '';
+    if (paid()) SFX.count(n); else if (SOUND) SFX.heart(SFX.now(), .5);
+    n--; countTimer = setTimeout(go, n < 0 ? 900 : 1000);
+  };
+  go();
+}
+
+/* ---------- sorteo ---------- */
+const wc = $('wheel'), wx = wc.getContext('2d'); let wAng = 0, wNames = [];
+function drawWheel() { const R = 380, n = wNames.length || 1, seg = Math.PI * 2 / n; wx.clearRect(0, 0, 760, 760); wx.save(); wx.translate(380, 380); wx.rotate(wAng);
+  const fills = ['#FFC2D6', '#BFE3FF', '#FFF6EC', '#E8D9FF', '#FFD6E5', '#D7EEFF'];
+  for (let i = 0; i < n; i++) { wx.beginPath(); wx.moveTo(0, 0); wx.arc(0, 0, R - 8, i * seg, (i + 1) * seg); wx.closePath(); wx.fillStyle = fills[i % fills.length]; wx.fill();
+    wx.strokeStyle = 'rgba(255,255,255,.9)'; wx.lineWidth = 4; wx.stroke();
+    wx.save(); wx.rotate(i * seg + seg / 2); wx.textAlign = 'right'; wx.fillStyle = '#5A4A63'; wx.font = `600 ${n > 14 ? 24 : n > 8 ? 30 : 36}px Fredoka`; wx.fillText((wNames[i] || '').slice(0, 14), R - 40, 10); wx.restore(); }
+  wx.beginPath(); wx.arc(0, 0, R - 6, 0, 7); wx.lineWidth = 12; wx.strokeStyle = '#D9B45A'; wx.stroke();
+  for (let i = 0; i < n * 2; i++) { const a = i * seg / 2; wx.beginPath(); wx.arc(Math.cos(a) * (R - 6), Math.sin(a) * (R - 6), 5, 0, 7); wx.fillStyle = '#FFF6D8'; wx.fill(); }
+  wx.restore(); }
+function runRaffle() {
+  const pool = voters().filter(v => v.vote === live.result), wi = Math.max(0, pool.findIndex(v => v.uid === live.winnerUid));
+  const done = () => { confetti(live.result, 200); SFX.winner(); };
+  $('raffleWheel').classList.toggle('hidden', !paid()); $('raffleSimple').classList.toggle('hidden', paid());
+  if (!paid()) { $('winner2').classList.remove('on'); $('wName2').textContent = live.winner; SFX.spinTension(2);
+    setTimeout(() => { $('winner2').classList.add('on'); done(); }, 2200); return; }
+  wNames = pool.map(v => v.name); $('winner').classList.remove('on'); wAng = 0; drawWheel();
+  const n = wNames.length, seg = Math.PI * 2 / n;
+  const target = -Math.PI / 2 - (wi * seg + seg / 2) + Math.PI * 2 * 7 + ((live.raffleSeed || .5) - .5) * seg * .6;
+  const D = 7500; let t0 = 0, lastSeg = -1, fin = false;
+  const finish = () => { if (fin) return; fin = true; wAng = target; drawWheel(); $('wName').textContent = live.winner; $('winner').classList.add('on'); done(); };
+  setTimeout(() => { t0 = performance.now(); SFX.spinTension(D / 1000); setTimeout(finish, D + 400);
+    (function an() { if (fin) return; const k = Math.min(1, (performance.now() - t0) / D), e = 1 - Math.pow(1 - k, 4); wAng = target * e; drawWheel();
+      const cur = Math.floor(((-Math.PI / 2 - wAng) % (Math.PI * 2) + Math.PI * 4) % (Math.PI * 2) / seg); if (cur !== lastSeg) { lastSeg = cur; SFX.tick(); }
+      if (k < 1) requestAnimationFrame(an); else finish(); })(); }, 900);
+}
+
+/* ---------- tarjeta 9:16 ---------- */
+function renderShare() {
+  const who = live.winner || voters().find(v => v.vote === live.result)?.name || ev.names || '—'; const won = who === live.winner;
+  const c = $('shareCard'); c.className = 'share ' + (live.result || 'g');
+  c.innerHTML = `<div class="ava" style="background:${avColor(who)}">${esc(who[0].toUpperCase())}</div><div class="t1">${esc(t('shareK', {h: ev.names}))}</div>
+   <div class="t2">${t(live.result === 'b' ? 'itsBoy' : 'itsGirl')}</div><div class="t3">${esc(who)} · ${t(won ? 'winnerT' : 'iGuessed')}</div>
+   <div class="mini">${window.QRSVG}${t('createYours')}</div>`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panel del anfitrión · Kit de Eventos · Visual Rocket Flyers</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/kit.css">
+<style>
+body{min-height:100vh}
+.top a.brand{text-decoration:none}
+.top .right{display:flex;gap:10px;align-items:center;margin-left:auto}
+.top .who{font-size:13px;color:var(--ink-s);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ghost{padding:8px 14px;border-radius:999px;font-weight:600;font-size:13px;background:#fff;box-shadow:0 1px 0 #eadbd0 inset}
+main{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:28px 18px 60px}
+.box{background:rgba(255,255,255,.92);border-radius:26px;padding:24px;box-shadow:0 20px 50px -24px rgba(120,80,120,.4);margin-bottom:18px}
+.box h2{font-family:var(--round);font-weight:600;font-size:24px;margin-bottom:6px}
+.box p.s{font-size:14px;color:var(--ink-s);margin-bottom:14px}
+.gbtn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:16px;background:#fff;font-weight:600;font-size:16px;box-shadow:0 0 0 2px #EADFE6 inset,0 8px 20px -12px rgba(120,80,120,.4)}
+.gbtn svg{width:20px;height:20px}
+.ev{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:#FCF8F5;margin-top:10px;cursor:pointer;transition:.2s}
+.ev:hover{background:#F8EEF3}
+.ev b{font-family:var(--round);font-size:18px;font-weight:600}
+.ev small{display:block;color:var(--ink-s);font-size:13px}
+.badge{margin-left:auto;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700}
+.badge.free{background:#F3EEF7;color:var(--ink-s)}.badge.paid{background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#5b4413}
+label.l{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.secret{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.secret button{height:76px;border-radius:20px;font-family:var(--round);font-weight:600;font-size:22px;color:#fff;transition:.2s;opacity:.55}
+.secret .g{background:linear-gradient(145deg,var(--pink),var(--pink-d))}.secret .b{background:linear-gradient(145deg,var(--blue),var(--blue-d))}
+.secret button.sel{opacity:1;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--gold-l)}
+.btns{display:flex;gap:10px;margin-top:18px}.btns .big{margin-top:0}
+.btn2{padding:15px 18px;border-radius:18px;font-weight:600;background:#F6EEF7}
+.linkrow{display:flex;gap:8px;align-items:center;margin-top:8px}
+.linkrow input{flex:1;min-width:0;padding:12px 14px;border-radius:14px;border:2px solid #F1E4EA;background:#FFFCFA;font-size:14px;color:var(--ink)}
+.linkrow button,.linkrow a{padding:12px 14px;border-radius:14px;font-weight:600;font-size:14px;background:#F6EEF7;text-decoration:none;color:var(--ink);white-space:nowrap}
+.linkrow .wa{background:#DDF6E6;color:#1f7a45}
+.dqr{float:right;width:120px;margin:0 0 10px 14px;padding:8px;background:#fff;border-radius:14px;box-shadow:0 6px 18px -10px rgba(120,80,120,.5)}
+.dqr svg{display:block;width:100%}
+.pay{background:linear-gradient(160deg,#FFF8EC,#FFF1F6);border:2px solid var(--gold-l)}
+.pay ul{margin:6px 0 4px 18px;font-size:14px;line-height:1.7}
+.paid-ok{font-family:var(--round);font-size:18px;font-weight:600;color:#3D8A5C}
+.msg{margin-top:10px;font-size:14px;color:var(--ink-s)}
+.hidden{display:none!important}
+.sec-pill{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+@media(max-width:560px){.row2{grid-template-columns:1fr}.dqr{float:none;margin:0 auto 10px}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" style="position:fixed"></div>
+<div class="top">
+  <a class="brand" href="../"><b data-t="kit">Kit de Eventos</b> · Visual Rocket Flyers</a>
+  <div class="right">
+    <span class="who" id="who"></span>
+    <button class="ghost hidden" id="logout" data-t="pLogout">Salir</button>
+    <div class="langs"><button data-l="es">ES</button><button data-l="pt">PT</button><button data-l="en">EN</button></div>
+  </div>
+</div>
+
+<main>
+  <div class="box" id="vLoading"><p class="s" data-t="loading">Cargando…</p></div>
+
+  <!-- entrar -->
+  <div class="box hidden" id="vLogin" style="text-align:center">
+    <h2 data-t="pLoginH">Entra para crear tu evento</h2>
+    <p class="s" data-t="pLoginS"></p>
+    <button class="gbtn" id="gLogin"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-t="pGoogle">Entrar con Google</span></button>
+    <p class="msg" id="loginErr"></p>
+  </div>
+
+  <!-- mis eventos -->
+  <div class="box hidden" id="vList">
+    <div style="display:flex;align-items:center;gap:10px"><h2 data-t="pMine">Mis eventos</h2><button class="big" id="bNew" style="width:auto;margin:0 0 0 auto;padding:12px 18px;font-size:16px" data-t="pNew">+ Nuevo evento</button></div>
+    <div id="evList"></div>
+  </div>
+
+  <!-- crear -->
+  <div class="box hidden" id="vForm">
+    <h2 data-t="fH">Nueva revelación</h2>
+    <label class="l" data-t="fNames"></label><input class="field" id="fNames" maxlength="40">
+    <div class="row2">
+      <div><label class="l" data-t="fDate"></label><input class="field" id="fDate" type="date"></div>
+      <div><label class="l" data-t="fTime"></label><input class="field" id="fTime" type="time" value="16:00"></div>
+    </div>
+    <label class="l" data-t="fPlace"></label><input class="field" id="fPlace" maxlength="60">
+    <label class="l" data-t="fSecret"></label>
+    <div class="secret"><button class="g" data-r="g" data-t="girl">Niña</button><button class="b" data-r="b" data-t="boy">Niño</button></div>
+    <p class="msg" data-t="fSecretS"></p>
+    <div class="btns"><button class="btn2" id="fCancel" data-t="fCancel">Cancelar</button><button class="big" id="fCreate" disabled data-t="fCreate">Crear evento</button></div>
+    <p class="msg" id="fErr"></p>
+  </div>
+
+  <!-- detalle -->
+  <div class="hidden" id="vDetail">
+    <button class="ghost" id="bBack" style="margin-bottom:12px" data-t="pBack">← Mis eventos</button>
+    <div class="box">
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <div><h2 id="dTitle"></h2><p class="s" id="dWhen" style="margin:0"></p><span class="sec-pill" id="dSecret"></span></div>
+        <span class="badge" id="dBadge"></span>
+      </div>
+    </div>
+    <div class="box pay hidden" id="dPay">
+      <h2 data-t="pPayH">Desbloquea el evento completo</h2>
+      <ul><li data-t="lPaid1"></li><li data-t="lPaid2"></li><li data-t="lPaid3"></li><li data-t="lPaid4"></li><li data-t="lPaid5"></li></ul>
+      <button class="big" id="bPay" data-t="pPayBtn">Pagar R$ 49,90</button>
+      <p class="msg" id="payMsg"></p>
+    </div>
+    <div class="box hidden" id="dPaidOk"><p class="paid-ok" data-t="pPaidOk"></p></div>
+    <div class="box">
+      <div class="dqr" id="dQr"></div>
+      <h2 style="font-size:19px" data-t="pInvite">Invitación para compartir</h2>
+      <div class="linkrow"><input id="dInv" readonly><button id="cInv" data-t="pCopy">Copiar</button></div>
+      <div class="linkrow"><a class="wa" id="dWa" target="_blank" rel="noopener" data-t="pWhats">Enviar por WhatsApp</a></div>
+      <h2 style="font-size:19px;margin-top:18px;clear:both" data-t="pRoom">Sala en vivo</h2>
+      <div class="linkrow"><input id="dRoom" readonly><button id="cRoom" data-t="pCopy">Copiar</button><a id="oRoom" target="_blank" data-t="pOpenRoom">Abrir la sala</a></div>
+    </div>
+    <div class="box">
+      <h2 style="font-size:19px" data-t="pRsvps">Confirmaciones</h2>
+      <div class="stats" style="margin-top:10px">
+        <div class="st-y"><b id="cY">0</b><small data-t="yes">Voy</small></div>
+        <div class="st-n"><b id="cN">0</b><small data-t="no">No voy</small></div>
+        <div class="st-m"><b id="cM">0</b><small data-t="maybe">Tal vez</small></div>
+      </div>
+      <div class="list" id="rlist"></div>
+    </div>
+  </div>
+</main>
+
+<script src="../js/firebase-config.js"></script>
+<script src="../js/i18n.js"></script>
+<script src="../js/qr.js"></script>
+<script src="../js/fx.js"></script>
+<script type="module">
+import {auth, db, doc, getDoc, setDoc, onSnapshot, collection, query, where, getDocs, serverTimestamp, writeBatch, signOut,
+  googleLogin, onUser, newEventId, inviteUrl, roomUrl, PAY_API} from '../js/fb.js';
+
+const $ = id => document.getElementById(id);
+decorate('sky', {clouds: 4, balloons: 5, sparks: 10});
+const views = ['vLoading', 'vLogin', 'vList', 'vForm', 'vDetail'];
+const show = v => views.forEach(x => $(x).classList.toggle('hidden', x !== v));
+let me = null, cur = null, unsub = [];
+const stopAll = () => { unsub.forEach(f => f()); unsub = []; };
+const fmtWhen = d => { if (!d) return ''; const dt = new Date(d); if (isNaN(dt)) return d;
+  const s = new Intl.DateTimeFormat(t('dateFmt'), {weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'}).format(dt);
+  return s.charAt(0).toUpperCase() + s.slice(1); };
+
+const relang = i18nInit(() => { if (cur) renderDetail(); if (!$('vList').classList.contains('hidden')) loadList(); });
+
+/* ---------- sesión ---------- */
+onUser(async u => {
+  if (u && u.isAnonymous) { await signOut(auth); return; }      // el panel es solo para cuentas Google
+  me = u;
+  $('who').textContent = u ? (u.email || u.displayName || '') : '';
+  $('logout').classList.toggle('hidden', !u);
+  if (!u) { stopAll(); show('vLogin'); return; }
+  const q = new URLSearchParams(location.search);
+  if (q.get('e')) openEvent(q.get('e')); else loadList();
+});
+$('gLogin').onclick = async () => { $('loginErr').textContent = '';
+  try { await googleLogin(); } catch (e) { $('loginErr').textContent = e.code === 'auth/popup-blocked' ? 'Popup bloqueado: permite ventanas emergentes.' : (e.message || e); } };
+$('logout').onclick = () => { stopAll(); cur = null; signOut(auth); };
+
+/* ---------- lista ---------- */
+async function loadList() {
+  stopAll(); cur = null; history.replaceState(null, '', location.pathname); show('vList');
+  const snap = await getDocs(query(collection(db, 'events'), where('ownerUid', '==', me.uid)));
+  const evs = snap.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+  $('evList').innerHTML = evs.length ? evs.map(e => `<div class="ev" data-id="${e.id}"><div><b>${esc(e.names || '—')}</b><small>${esc(fmtWhen(e.date))} · ${e.id}</small></div>
+    <span class="badge ${e.paid ? 'paid' : 'free'}">${t(e.paid ? 'pPaidB' : 'pFreeB')}</span></div>`).join('') : `<p class="msg">${t('pNone')}</p>`;
+  document.querySelectorAll('.ev').forEach(el => el.onclick = () => openEvent(el.dataset.id));
+}
+$('bNew').onclick = () => { secret = null; ['fNames', 'fPlace'].forEach(i => $(i).value = '');
+  const d = new Date(Date.now() + 14 * 864e5); $('fDate').value = d.toISOString().slice(0, 10);
+  document.querySelectorAll('.secret button').forEach(b => b.classList.remove('sel')); check(); show('vForm'); };
+$('fCancel').onclick = loadList;
+$('bBack').onclick = loadList;
+
+/* ---------- crear ---------- */
+let secret = null;
+const check = () => $('fCreate').disabled = !($('fNames').value.trim() && $('fDate').value && secret);
+['fNames', 'fDate'].forEach(i => $(i).oninput = check);
+document.querySelectorAll('.secret button').forEach(b => b.onclick = () => { secret = b.dataset.r;
+  document.querySelectorAll('.secret button').forEach(x => x.classList.toggle('sel', x === b)); check(); blip(700); });
+$('fCreate').onclick = async () => {
+  $('fCreate').disabled = true; $('fErr').textContent = '';
+  try {
+    const id = newEventId();
+    await setDoc(doc(db, 'events', id), {ownerUid: me.uid, type: 'reveal', names: $('fNames').value.trim(),
+      date: `${$('fDate').value}T${$('fTime').value || '16:00'}`, place: $('fPlace').value.trim(), lang: L, paid: false, createdAt: serverTimestamp()});
+    const b = writeBatch(db);
+    b.set(doc(db, 'events', id, 'private', 'secret'), {result: secret});
+    b.set(doc(db, 'events', id, 'live', 'state'), {stage: 'lobby', round: 1, result: null, winner: null, countStart: 0});
+    await b.commit();
+    SFX.fanfare(); openEvent(id);
+  } catch (e) { $('fErr').textContent = e.message || e; check(); }
+};
+
+/* ---------- detalle ---------- */
+let ev = null, sec = null, guests = [];
+async function openEvent(id) {
+  stopAll(); cur = id; history.replaceState(null, '', `?e=${id}`); show('vDetail');
+  const ps = new URLSearchParams(location.search); const back = new URLSearchParams(window.__ret || '');
+  unsub.push(onSnapshot(doc(db, 'events', id), s => {
+    if (!s.exists()) { loadList(); return; }
+    const was = ev && ev.paid; ev = s.data(); renderDetail();
+    if (!was && ev.paid && window.__waitingPay) { window.__waitingPay = false; SFX.climax(); burst($('dPaidOk')); }
+  }));
+  try { sec = (await getDoc(doc(db, 'events', id, 'private', 'secret'))).data(); } catch (e) { sec = null; }
+  unsub.push(onSnapshot(collection(db, 'events', id, 'guests'), s => { guests = s.docs.map(d => d.data()); renderRsvp(); }));
+  const inv = inviteUrl(id); $('dInv').value = inv; $('dRoom').value = roomUrl(id); $('oRoom').href = roomUrl(id);
+  $('dQr').innerHTML = vrfQR.svg(inv, {color: '#5A4A63', margin: 1});
+  renderDetail();
+}
+function renderDetail() {
+  if (!ev) return;
+  $('dTitle').textContent = ev.names; $('dWhen').textContent = [fmtWhen(ev.date), ev.place].filter(Boolean).join(' · ');
+  $('dBadge').className = 'badge ' + (ev.paid ? 'paid' : 'free'); $('dBadge').textContent = t(ev.paid ? 'pPaidB' : 'pFreeB');
+  if (sec) { $('dSecret').textContent = t('pSecretIs', {r: t(sec.result === 'g' ? 'girl' : 'boy')});
+    $('dSecret').style.background = sec.result === 'g' ? 'var(--pink)' : 'var(--blue)'; }
+  $('dPay').classList.toggle('hidden', !!ev.paid); $('dPaidOk').classList.toggle('hidden', !ev.paid);
+  $('dWa').href = 'https://wa.me/?text=' + encodeURIComponent(t('waText', {u: inviteUrl(cur)}));
+  if (window.__waitingPay && !ev.paid) $('payMsg').textContent = t('pPayWait');
+}
+function renderRsvp() {
+  const c = {y: 0, n: 0, m: 0}; guests.forEach(g => { if (c[g.rsvp] !== undefined) c[g.rsvp]++; });
+  $('cY').textContent = c.y; $('cN').textContent = c.n; $('cM').textContent = c.m;
+  const lab = {y: ['yes', '#3D8A5C'], n: ['no', '#B4566E'], m: ['maybe', '#A7832D']};
+  $('rlist').innerHTML = guests.filter(g => g.rsvp).map(g => `<div><span class="av" style="background:${avColor(g.name)}">${esc(g.name[0].toUpperCase())}</span>${esc(g.name)}<em style="color:${lab[g.rsvp][1]}">${t(lab[g.rsvp][0])}</em></div>`).join('');
+}
+const copy = (inp, btn) => { navigator.clipboard.writeText($(inp).value).then(() => { $(btn).textContent = t('pCopied'); setTimeout(() => $(btn).textContent = t('pCopy'), 1600); }); };
+$('cInv').onclick = () => copy('dInv', 'cInv'); $('cRoom').onclick = () => copy('dRoom', 'cRoom');
+
+/* ---------- pago ---------- */
+if (new URLSearchParams(location.search).get('pago')) window.__waitingPay = true;
+$('bPay').onclick = async () => {
+  $('bPay').disabled = true; $('payMsg').textContent = t('pPaying');
+  try {
+    const r = await fetch(PAY_API + '/checkout', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({eventId: cur, lang: L})});
+    const d = await r.json();
+    if (d.paid) { $('payMsg').textContent = ''; return; }
+    if (!d.url) throw new Error(d.error || 'sin enlace');
+    location.href = d.url;
+  } catch (e) { $('payMsg').textContent = t('pPayErr'); $('bPay').disabled = false; }
+};
+</script>
+</body>
+</html>
