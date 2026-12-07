@@ -100,6 +100,10 @@ Object.assign(T.en,{
 
 Object.assign(T.es,{guide:'¿Cómo se usa?',guideL:'Ver la guía paso a paso'});Object.assign(T.pt,{guide:'Como usar?',guideL:'Ver o guia passo a passo'});Object.assign(T.en,{guide:'How to use',guideL:'See the step-by-step guide'});
 
+Object.assign(T.es,{planH:'Elige tu versión',planFree:'Gratis',planFreeS:'Hasta 15 invitados · para probar',planPro:'Evento completo',planProS:'Ilimitado · cuenta de 10 s · ruleta · sin marca',fCreatePay:'Crear y pagar R$ 49,90',lTryFree:'Probar gratis',lGetPro:'Obtener el evento completo'});
+Object.assign(T.pt,{planH:'Escolha sua versão',planFree:'Grátis',planFreeS:'Até 15 convidados · para testar',planPro:'Evento completo',planProS:'Ilimitado · contagem de 10 s · roleta · sem marca',fCreatePay:'Criar e pagar R$ 49,90',lTryFree:'Testar grátis',lGetPro:'Obter o evento completo'});
+Object.assign(T.en,{planH:'Choose your version',planFree:'Free',planFreeS:'Up to 15 guests · to try it',planPro:'Full event',planProS:'Unlimited · 10 s countdown · wheel · no mark',fCreatePay:'Create and pay R$ 49.90',lTryFree:'Try it free',lGetPro:'Get the full event'});
+
 let L=localStorage.getItem('vrf_lang')||'es'; if(!T[L])L='es';
 const t=(k,v={})=>(T[L][k]??T.es[k]??k).replace(/\{(\w)\}/g,(_,x)=>v[x]??'');
 /* aplica textos a [data-t] / [data-ph] y conecta el selector .langs; onChange se llama al cambiar */

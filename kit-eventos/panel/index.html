@@ -33,6 +33,7 @@ label.l{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
 .secret .g{background:linear-gradient(145deg,var(--pink),var(--pink-d))}.secret .b{background:linear-gradient(145deg,var(--blue),var(--blue-d))}
 .secret button.sel{opacity:1;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--gold-l)}
 .btns{display:flex;gap:10px;margin-top:18px}.btns .big{margin-top:0}
+.plans2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}.plans2 button{text-align:left;padding:14px 16px;border-radius:18px;background:#FCF8F5;box-shadow:0 0 0 2px #F1E4EA inset;transition:.2s}.plans2 button b{display:block;font-family:var(--round);font-size:18px;font-weight:600}.plans2 button small{display:block;font-size:12.5px;color:var(--ink-s);margin-top:2px}.plans2 button em{float:right;font-style:normal;font-weight:700;font-size:14px}.plans2 .pro{background:linear-gradient(160deg,#FFF6E3,#FDEFF5)}.plans2 button.sel{box-shadow:0 0 0 3px var(--gold);transform:translateY(-1px)}@media(max-width:520px){.plans2{grid-template-columns:1fr}}
 .btn2{padding:15px 18px;border-radius:18px;font-weight:600;background:#F6EEF7}
 .linkrow{display:flex;gap:8px;align-items:center;margin-top:8px}
 .linkrow input{flex:1;min-width:0;padding:12px 14px;border-radius:14px;border:2px solid #F1E4EA;background:#FFFCFA;font-size:14px;color:var(--ink)}
@@ -91,6 +92,8 @@ label.l{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
     <label class="l" data-t="fSecret"></label>
     <div class="secret"><button class="g" data-r="g" data-t="girl">Niña</button><button class="b" data-r="b" data-t="boy">Niño</button></div>
     <p class="msg" data-t="fSecretS"></p>
+    <label class="l" data-t="planH">Elige tu versión</label>
+    <div class="plans2"><button data-p="free"><em>R$ 0</em><b data-t="planFree">Gratis</b><small data-t="planFreeS"></small></button><button class="pro" data-p="pro"><em>R$ 49,90</em><b data-t="planPro">Evento completo</b><small data-t="planProS"></small></button></div>
     <div class="btns"><button class="btn2" id="fCancel" data-t="fCancel">Cancelar</button><button class="big" id="fCreate" disabled data-t="fCreate">Crear evento</button></div>
     <p class="msg" id="fErr"></p>
   </div>
@@ -149,7 +152,7 @@ const fmtWhen = d => { if (!d) return ''; const dt = new Date(d); if (isNaN(dt))
   const s = new Intl.DateTimeFormat(t('dateFmt'), {weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'}).format(dt);
   return s.charAt(0).toUpperCase() + s.slice(1); };
 
-const relang = i18nInit(() => { if (cur) renderDetail(); if (!$('vList').classList.contains('hidden')) loadList(); });
+const relang = i18nInit(() => { if (!$('vForm').classList.contains('hidden')) setPlan(plan); if (cur) renderDetail(); if (!$('vList').classList.contains('hidden')) loadList(); });
 
 /* ---------- sesión ---------- */
 onUser(async u => {
@@ -159,7 +162,7 @@ onUser(async u => {
   $('logout').classList.toggle('hidden', !u);
   if (!u) { stopAll(); show('vLogin'); return; }
   const q = new URLSearchParams(location.search);
-  if (q.get('e')) openEvent(q.get('e')); else loadList();
+  if (q.get('e')) openEvent(q.get('e')); else if (q.get('plan')) { await loadList(); $('bNew').click(); } else loadList();
 });
 $('gLogin').onclick = async () => { $('loginErr').textContent = '';
   try { await googleLogin(); } catch (e) { $('loginErr').textContent = e.code === 'auth/popup-blocked' ? 'Popup bloqueado: permite ventanas emergentes.' : (e.message || e); } };
@@ -176,12 +179,15 @@ async function loadList() {
 }
 $('bNew').onclick = () => { secret = null; ['fNames', 'fPlace'].forEach(i => $(i).value = '');
   const d = new Date(Date.now() + 14 * 864e5); $('fDate').value = d.toISOString().slice(0, 10);
-  document.querySelectorAll('.secret button').forEach(b => b.classList.remove('sel')); check(); show('vForm'); };
+  document.querySelectorAll('.secret button').forEach(b => b.classList.remove('sel')); setPlan(plan); check(); show('vForm'); };
 $('fCancel').onclick = loadList;
 $('bBack').onclick = loadList;
 
 /* ---------- crear ---------- */
 let secret = null;
+let plan = (new URLSearchParams(location.search).get('plan') === 'pro') ? 'pro' : 'free';
+function setPlan(p) { plan = p; document.querySelectorAll('.plans2 button').forEach(x => x.classList.toggle('sel', x.dataset.p === p)); $('fCreate').textContent = t(p === 'pro' ? 'fCreatePay' : 'fCreate'); }
+document.querySelectorAll('.plans2 button').forEach(b => b.onclick = () => { setPlan(b.dataset.p); blip(b.dataset.p === 'pro' ? 880 : 660); });
 const check = () => $('fCreate').disabled = !($('fNames').value.trim() && $('fDate').value && secret);
 ['fNames', 'fDate'].forEach(i => $(i).oninput = check);
 document.querySelectorAll('.secret button').forEach(b => b.onclick = () => { secret = b.dataset.r;
@@ -196,7 +202,8 @@ $('fCreate').onclick = async () => {
     b.set(doc(db, 'events', id, 'private', 'secret'), {result: secret});
     b.set(doc(db, 'events', id, 'live', 'state'), {stage: 'lobby', round: 1, result: null, winner: null, countStart: 0});
     await b.commit();
-    SFX.fanfare(); openEvent(id);
+    SFX.fanfare(); await openEvent(id);
+    if (plan === 'pro') $('bPay').click();
   } catch (e) { $('fErr').textContent = e.message || e; check(); }
 };
 
