@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Guía paso a paso · Kit de Eventos · Visual Rocket Flyers</title>
+<meta name="description" content="Cómo usar el Kit de Eventos: crea tu revelación de sexo, comparte la invitación por WhatsApp y juega en vivo en la TV. Guía paso a paso con lista para el día de la fiesta.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/kit.css">
+<style>
+body{min-height:100vh}
+.top a.brand{text-decoration:none}
+.top .right{display:flex;gap:10px;align-items:center;margin-left:auto}
+.top .right a.lnk{font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;background:#fff;box-shadow:0 1px 0 #eadbd0 inset}
+main{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:26px 18px 80px}
+.ghead{text-align:center;padding:26px 0 8px}
+.ghead .k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#c9789c;background:#fff;padding:6px 14px;border-radius:999px;box-shadow:0 6px 18px -10px rgba(150,90,130,.5)}
+.ghead h1{font-family:var(--round);font-weight:700;font-size:clamp(30px,5.4vw,48px);line-height:1.08;margin:14px auto 10px;max-width:700px}
+.ghead p{color:var(--ink-s);font-size:17px;max-width:600px;margin:0 auto;line-height:1.55}
+.jump{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:22px 0 6px}
+.jump a{font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.9);padding:9px 15px;border-radius:999px;box-shadow:0 8px 20px -14px rgba(120,80,120,.6)}
+.phase{margin-top:40px}
+.phase h2{font-family:var(--round);font-weight:600;font-size:28px;display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.phase h2 span{font-size:30px}
+.phase>p{color:var(--ink-s);margin-bottom:16px}
+.steps{position:relative;display:grid;gap:14px}
+.steps:before{content:'';position:absolute;left:31px;top:20px;bottom:20px;width:3px;border-radius:3px;background:linear-gradient(var(--pink),var(--blue));opacity:.35}
+.st{position:relative;display:grid;grid-template-columns:64px 1fr;gap:16px;background:rgba(255,255,255,.93);border-radius:24px;padding:20px 22px 20px 16px;box-shadow:0 18px 44px -26px rgba(120,80,120,.45)}
+.st .n{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:28px;background:linear-gradient(145deg,#FFE3EE,#E2F0FF);position:relative;z-index:1;box-shadow:0 0 0 4px #fff}
+.st .n b{position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#fff;background:linear-gradient(135deg,var(--pink-d),var(--blue-d));font-family:var(--round)}
+.st h3{font-family:var(--round);font-weight:600;font-size:20px;margin:4px 0 6px}
+.st p{line-height:1.6;font-size:15.5px}
+.st p+p{margin-top:8px}
+.st .tip{margin-top:10px;font-size:14px;line-height:1.5;background:#FFF7E3;border-radius:14px;padding:10px 12px;color:#6b5320}
+.st .tip:before{content:'💡 '}
+.st .warn{margin-top:10px;font-size:14px;line-height:1.5;background:#FDECEF;border-radius:14px;padding:10px 12px;color:#8a3550}
+.st .warn:before{content:'⚠️ '}
+.st kbd{font-family:inherit;font-weight:700;font-size:13px;background:#F6EEF7;border-radius:8px;padding:2px 8px;white-space:nowrap}
+.st a{color:var(--pink-dd,#c2557f);font-weight:600}
+.check{background:linear-gradient(160deg,#FFF6E3,#FDEFF5);border-radius:26px;padding:24px;box-shadow:0 0 0 3px var(--gold-l) inset}
+.check h2{font-family:var(--round);font-weight:600;font-size:26px;margin-bottom:12px}
+.check ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.45;cursor:pointer;user-select:none}
+.check li i{flex:none;width:24px;height:24px;border-radius:8px;background:#fff;box-shadow:0 0 0 2px #E8D3B0 inset;display:grid;place-items:center;font-style:normal;font-weight:700;color:#3aa66b;transition:.2s}
+.check li.ok i{background:#DCF6E6;box-shadow:0 0 0 2px #9ED9B5 inset}
+.check li.ok span{text-decoration:line-through;opacity:.6}
+.faq details{background:rgba(255,255,255,.93);border-radius:18px;padding:16px 20px;margin-top:10px;box-shadow:0 12px 30px -24px rgba(120,80,120,.5)}
+.faq summary{font-weight:600;cursor:pointer;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary:after{content:'+';font-size:22px;line-height:1;color:var(--pink-d)}
+.faq details[open] summary:after{content:'–'}
+.faq details p{margin-top:10px;line-height:1.6;color:var(--ink-s)}
+.endcta{text-align:center;margin-top:44px}
+.endcta a{display:inline-block;padding:16px 28px;border-radius:18px;font-weight:700;font-size:17px;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--pink-d),#c77dff 50%,var(--blue-d));box-shadow:0 14px 30px -14px rgba(150,80,160,.7)}
+.endcta p{margin-top:12px;color:var(--ink-s);font-size:14px}
+@media(max-width:560px){.st{grid-template-columns:1fr;padding:18px}.steps:before{display:none}.st .n{width:52px;height:52px;font-size:24px;border-radius:16px}}
+@media print{.sky,.top,.jump,.endcta{display:none}.st,.check,.faq details{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.faq details{display:block}}
+</style>
+<!--VRF-STATS--><script data-goatcounter="https://vrfgames.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!--/VRF-STATS-->
+</head>
+<body>
+<div class="sky" id="sky" style="position:fixed"></div>
+<div class="top">
+  <a class="brand" href="../"><b data-t="kit">Kit de Eventos</b> · Visual Rocket Flyers</a>
+  <div class="right"><a class="lnk" href="../panel/" id="toPanel">Panel</a><div class="langs"><button data-l="es">ES</button><button data-l="pt">PT</button><button data-l="en">EN</button></div></div>
+</div>
+<main id="guide"></main>
+
+<script src="../js/i18n.js"></script>
+<script src="../js/fx.js"></script>
+<script>
+/* Contenido de la guía por idioma. Texto propio (HTML de confianza, escrito aquí). */
+const G = {
+es: {
+  title: 'Guía paso a paso · Kit de Eventos',
+  k: 'Guía paso a paso', h: 'Cómo usar el Kit de Eventos',
+  sub: 'Todo lo que necesitas para que tu revelación salga perfecta. Léela una vez antes de la fiesta: toma 5 minutos.',
+  jump: ['Antes de la fiesta', 'El día de la fiesta', 'Lista del día', 'Preguntas'],
+  panel: 'Ir al panel',
+  before: ['🗓️', 'Antes de la fiesta', 'Lo preparas con calma desde tu celular o computadora.'],
+  stepsA: [
+    ['✨', 'Crea tu evento', '<p>Entra al <a href="../panel/">panel</a> con tu cuenta de Google y toca <kbd>+ Nuevo evento</kbd>. Escribe los nombres de los papás, la fecha, la hora y el lugar.</p><p>Al final eliges <b>en secreto</b> si es niña o niño. Nadie más lo puede ver: ni los invitados, ni nosotros.</p>',
+      'tip', '¿Tú tampoco quieres saberlo? Pídele a una persona de confianza (el médico, la madrina) que cree el evento con <b>su</b> cuenta de Google. Ella será quien abra la sala el día de la fiesta.'],
+    ['💌', 'Comparte la invitación', '<p>En la página de tu evento toca <kbd>Enviar por WhatsApp</kbd> para mandarla a tus contactos o grupos, o <kbd>Copiar</kbd> para pegar el enlace donde quieras. También puedes mostrar el QR.</p><p>Tus invitados ven una invitación animada con la cuenta regresiva y confirman con un toque. No descargan nada ni crean cuenta.</p>'],
+    ['📋', 'Sigue las confirmaciones', '<p>En tu panel ves en vivo quién va, quién no y quién tal vez, con su nombre. Te ayuda a calcular comida, sillas y recuerditos.</p>'],
+    ['💎', 'Desbloquea el evento completo (opcional)', '<p>La versión gratis permite hasta <b>15 invitados</b> en la sala, una cuenta regresiva de 3 segundos y un sorteo sencillo. El <b>evento completo</b> (R$ 49,90, pago único) trae invitados ilimitados, la cuenta regresiva de 10 segundos con música y confeti, la ruleta animada del sorteo y quita la marca de “versión gratis” de la TV.</p><p>Toca <kbd>Pagar R$ 49,90</kbd> y paga con Pix, tarjeta o boleto. Al terminar vuelves solo a tu panel y aparece <b>Evento completo</b>.</p>',
+      'tip', 'Paga unos días antes de la fiesta: Pix y tarjeta se confirman al momento, pero el boleto puede tardar hasta 3 días hábiles.'],
+  ],
+  day: ['🎉', 'El día de la fiesta', 'La sala se ve en la TV y cada invitado juega desde su celular.'],
+  stepsB: [
+    ['📺', 'Prepara la pantalla', '<p>Necesitas:</p><p>• Una <b>TV o proyector</b>.<br>• Una <b>laptop o computadora</b> conectada a la TV con cable HDMI, o duplicando la pantalla (Chromecast, AirPlay). También sirve el navegador de una Smart TV.<br>• <b>Internet</b> en la laptop y para los invitados.<br>• Un <b>parlante</b>, porque el sonido es la mitad de la emoción.</p>',
+      'tip', 'Lo más seguro es laptop + cable HDMI + parlante. Haz una prueba completa media hora antes de que lleguen los invitados.'],
+    ['🚪', 'Abre la sala', '<p>En tu panel, en <b>Sala en vivo</b>, toca <kbd>Abrir</kbd> y entra con la <b>misma cuenta de Google</b> con la que creaste el evento. Solo tú puedes abrirla.</p><p>Toca <kbd>⛶</kbd> para ponerla en pantalla completa y comprueba que el botón de sonido esté en <kbd>🔊</kbd>.</p>',
+      'warn', 'No abras el panel en la TV delante de los invitados: el panel muestra el secreto. En la TV va solo la <b>sala</b>.'],
+    ['📱', 'Que todos entren', '<p>La TV muestra un código QR. Los invitados lo escanean con la cámara del celular, escriben su nombre y <b>aparecen en la pantalla</b> al instante.</p><p>Si alguien no puede escanear, que abra el enlace de la invitación que recibió por WhatsApp y toque <kbd>Entrar a la sala</kbd>.</p>',
+      'tip', 'Pon la clave del Wi-Fi a la vista (en un cartelito al lado de la TV). Así nadie se queda sin entrar por falta de datos.'],
+    ['🗳️', 'Abre la votación', '<p>Cuando estén todos, toca <kbd>Abrir votación</kbd>. En cada celular aparecen los botones <b>Niña</b> y <b>Niño</b> y un espacio para dejarle un mensajito al bebé, que sale en la TV.</p><p>Las barras suben en vivo. Mientras la votación está abierta, cada uno puede cambiar su voto.</p>'],
+    ['🎊', '¡La gran revelación!', '<p>Cuando hayan votado todos, toca <kbd>🎉 Revelar</kbd>. Empieza la cuenta regresiva y al final aparece la respuesta con confeti, <b>en la TV y en todos los celulares al mismo tiempo</b>. A partir de ese momento ya nadie puede cambiar su voto.</p>',
+      'tip', 'Bajen las luces, reúnan a todos frente a la TV y pídanle a alguien que grabe el momento: es el video que todos van a querer.'],
+    ['👑', 'Sorteo, tarjeta y nueva ronda', '<p><kbd>Sorteo</kbd> elige al azar a un ganador entre los que <b>acertaron</b> (con ruleta en el evento completo). Ten listo el premio.</p><p><kbd>Tarjeta</kbd> muestra una tarjeta vertical lista para Stories y WhatsApp. <kbd>Reiniciar</kbd> empieza otra ronda desde la sala de espera, por si quieren repetir.</p>'],
+  ],
+  checkH: '✅ Lista para el día de la fiesta',
+  check: ['TV o proyector conectado a la laptop', 'Sesión de Google abierta en la laptop (la misma del evento)', 'Internet probado en la laptop', 'Clave del Wi-Fi a la vista para los invitados', 'Parlante conectado y sonido en 🔊', 'Sala abierta en pantalla completa (no el panel)', 'Premio del sorteo listo', 'Alguien listo para grabar la revelación'],
+  faqH: '❓ Preguntas frecuentes',
+  faq: [
+    ['¿Los invitados tienen que descargar una app o registrarse?', 'No. Todo funciona en el navegador del celular. Solo escriben su nombre.'],
+    ['¿Funciona en iPhone y en Android?', 'Sí, en cualquier celular con cámara y navegador. Para escanear el QR basta con la cámara.'],
+    ['¿Quién puede ver el secreto?', 'Solo la persona que creó el evento, desde su panel con su cuenta de Google. Los invitados no tienen forma de verlo antes de que toques Revelar.'],
+    ['¿Y si se cae el internet en medio de la fiesta?', 'No se pierde nada: el evento, los invitados y los votos quedan guardados. Cuando vuelva la conexión, recarga la sala y sigue donde ibas.'],
+    ['¿Puedo abrir la sala desde el celular?', 'Sí, pero se disfruta mucho más en pantalla grande. Si solo tienes celular o tablet, duplica su pantalla en la TV.'],
+    ['¿Cuántos invitados pueden jugar?', 'Hasta 15 en la versión gratis. Con el evento completo no hay límite.'],
+    ['¿El pago es una suscripción?', 'No. Son R$ 49,90 una sola vez por evento, con Pix, tarjeta o boleto. No hay cobros mensuales.'],
+    ['Necesito ayuda', 'Escríbenos desde la página de <a href="/contacto/">contacto</a> y te respondemos lo antes posible.'],
+  ],
+  cta: 'Crear mi evento', ctaS: 'Gratis para probar · Evento completo R$ 49,90',
+},
+pt: {
+  title: 'Guia passo a passo · Kit de Eventos',
+  k: 'Guia passo a passo', h: 'Como usar o Kit de Eventos',
+  sub: 'Tudo o que você precisa para o seu chá revelação sair perfeito. Leia uma vez antes da festa: leva 5 minutos.',
+  jump: ['Antes da festa', 'No dia da festa', 'Checklist', 'Perguntas'],
+  panel: 'Ir ao painel',
+  before: ['🗓️', 'Antes da festa', 'Você prepara com calma pelo celular ou computador.'],
+  stepsA: [
+    ['✨', 'Crie seu evento', '<p>Entre no <a href="../panel/">painel</a> com sua conta Google e toque em <kbd>+ Novo evento</kbd>. Escreva os nomes dos pais, a data, a hora e o local.</p><p>No fim você escolhe <b>em segredo</b> se é menina ou menino. Ninguém mais consegue ver: nem os convidados, nem nós.</p>',
+      'tip', 'Você também não quer saber? Peça para uma pessoa de confiança (o médico, a madrinha) criar o evento com a conta Google <b>dela</b>. Ela é quem vai abrir a sala no dia da festa.'],
+    ['💌', 'Compartilhe o convite', '<p>Na página do seu evento toque em <kbd>Enviar pelo WhatsApp</kbd> para mandar aos seus contatos ou grupos, ou em <kbd>Copiar</kbd> para colar o link onde quiser. Você também pode mostrar o QR.</p><p>Os convidados veem um convite animado com contagem regressiva e confirmam com um toque. Não baixam nada nem criam conta.</p>'],
+    ['📋', 'Acompanhe as confirmações', '<p>No seu painel você vê ao vivo quem vai, quem não vai e quem talvez vá, com o nome. Ajuda a calcular comida, cadeiras e lembrancinhas.</p>'],
+    ['💎', 'Desbloqueie o evento completo (opcional)', '<p>A versão grátis permite até <b>15 convidados</b> na sala, contagem regressiva de 3 segundos e um sorteio simples. O <b>evento completo</b> (R$ 49,90, pagamento único) tem convidados ilimitados, contagem regressiva de 10 segundos com música e confete, roleta animada no sorteio e tira a marca de “versão grátis” da TV.</p><p>Toque em <kbd>Pagar R$ 49,90</kbd> e pague com Pix, cartão ou boleto. No fim você volta sozinho ao painel e aparece <b>Evento completo</b>.</p>',
+      'tip', 'Pague alguns dias antes da festa: Pix e cartão confirmam na hora, mas o boleto pode levar até 3 dias úteis.'],
+  ],
+  day: ['🎉', 'No dia da festa', 'A sala aparece na TV e cada convidado joga pelo celular.'],
+  stepsB: [
+    ['📺', 'Prepare a tela', '<p>Você precisa de:</p><p>• Uma <b>TV ou projetor</b>.<br>• Um <b>notebook ou computador</b> ligado à TV por cabo HDMI, ou espelhando a tela (Chromecast, AirPlay). O navegador de uma Smart TV também serve.<br>• <b>Internet</b> no notebook e para os convidados.<br>• Uma <b>caixa de som</b>: o som é metade da emoção.</p>',
+      'tip', 'O mais seguro é notebook + cabo HDMI + caixa de som. Faça um teste completo meia hora antes de os convidados chegarem.'],
+    ['🚪', 'Abra a sala', '<p>No painel, em <b>Sala ao vivo</b>, toque em <kbd>Abrir</kbd> e entre com a <b>mesma conta Google</b> que criou o evento. Só você pode abrir.</p><p>Toque em <kbd>⛶</kbd> para tela cheia e confira se o botão de som está em <kbd>🔊</kbd>.</p>',
+      'warn', 'Não abra o painel na TV na frente dos convidados: o painel mostra o segredo. Na TV vai só a <b>sala</b>.'],
+    ['📱', 'Todos entram', '<p>A TV mostra um QR code. Os convidados escaneiam com a câmera do celular, escrevem o nome e <b>aparecem na tela</b> na hora.</p><p>Se alguém não conseguir escanear, é só abrir o link do convite que recebeu pelo WhatsApp e tocar em <kbd>Entrar na sala</kbd>.</p>',
+      'tip', 'Deixe a senha do Wi-Fi à vista (numa plaquinha ao lado da TV). Assim ninguém fica de fora por falta de dados.'],
+    ['🗳️', 'Abra a votação', '<p>Quando todos estiverem, toque em <kbd>Abrir votação</kbd>. Em cada celular aparecem os botões <b>Menina</b> e <b>Menino</b> e um espaço para deixar um recadinho ao bebê, que sai na TV.</p><p>As barras sobem ao vivo. Enquanto a votação estiver aberta, cada um pode mudar o voto.</p>'],
+    ['🎊', 'A grande revelação!', '<p>Quando todos votarem, toque em <kbd>🎉 Revelar</kbd>. Começa a contagem regressiva e no fim aparece a resposta com confete, <b>na TV e em todos os celulares ao mesmo tempo</b>. A partir daí ninguém pode mudar o voto.</p>',
+      'tip', 'Apaguem as luzes, reúnam todos em frente à TV e peçam para alguém filmar: é o vídeo que todo mundo vai querer.'],
+    ['👑', 'Sorteio, cartão e nova rodada', '<p><kbd>Sorteio</kbd> escolhe ao acaso um ganhador entre quem <b>acertou</b> (com roleta no evento completo). Deixe o prêmio pronto.</p><p><kbd>Cartão</kbd> mostra um cartão vertical pronto para os Stories e o WhatsApp. <kbd>Reiniciar</kbd> começa outra rodada a partir da sala de espera, se quiserem repetir.</p>'],
+  ],
+  checkH: '✅ Checklist do dia da festa',
+  check: ['TV ou projetor ligado ao notebook', 'Conta Google aberta no notebook (a mesma do evento)', 'Internet testada no notebook', 'Senha do Wi-Fi à vista para os convidados', 'Caixa de som ligada e som em 🔊', 'Sala aberta em tela cheia (não o painel)', 'Prêmio do sorteio pronto', 'Alguém pronto para filmar a revelação'],
+  faqH: '❓ Perguntas frequentes',
+  faq: [
+    ['Os convidados precisam baixar app ou se cadastrar?', 'Não. Tudo funciona no navegador do celular. Eles só escrevem o nome.'],
+    ['Funciona no iPhone e no Android?', 'Sim, em qualquer celular com câmera e navegador. Para escanear o QR basta a câmera.'],
+    ['Quem pode ver o segredo?', 'Só quem criou o evento, pelo painel com a conta Google. Os convidados não têm como ver antes de você tocar em Revelar.'],
+    ['E se a internet cair no meio da festa?', 'Nada se perde: o evento, os convidados e os votos ficam salvos. Quando a conexão voltar, recarregue a sala e continue de onde parou.'],
+    ['Posso abrir a sala pelo celular?', 'Pode, mas é muito melhor no telão. Se você só tiver celular ou tablet, espelhe a tela na TV.'],
+    ['Quantos convidados podem jogar?', 'Até 15 na versão grátis. Com o evento completo não há limite.'],
+    ['O pagamento é uma assinatura?', 'Não. São R$ 49,90 uma única vez por evento, com Pix, cartão ou boleto. Não há cobrança mensal.'],
+    ['Preciso de ajuda', 'Fale com a gente pela página de <a href="/pt/contacto/">contato</a> e respondemos o quanto antes.'],
+  ],
+  cta: 'Criar meu evento', ctaS: 'Grátis para testar · Evento completo R$ 49,90',
+},
+en: {
+  title: 'Step-by-step guide · Event Kit',
+  k: 'Step-by-step guide', h: 'How to use the Event Kit',
+  sub: 'Everything you need for a perfect gender reveal. Read it once before the party: it takes 5 minutes.',
+  jump: ['Before the party', 'On the day', 'Checklist', 'FAQ'],
+  panel: 'Go to dashboard',
+  before: ['🗓️', 'Before the party', 'Set it up calmly from your phone or computer.'],
+  stepsA: [
+    ['✨', 'Create your event', '<p>Open the <a href="../panel/">dashboard</a> with your Google account and tap <kbd>+ New event</kbd>. Type the parents’ names, the date, the time and the place.</p><p>Finally, choose <b>in secret</b> whether it’s a girl or a boy. Nobody else can see it: not your guests, not us.</p>',
+      'tip', 'Don’t want to know either? Ask someone you trust (the doctor, the godmother) to create the event with <b>their</b> Google account. They will open the room on the day of the party.'],
+    ['💌', 'Share the invitation', '<p>On your event page tap <kbd>Send on WhatsApp</kbd> to send it to your contacts or groups, or <kbd>Copy</kbd> to paste the link anywhere. You can also show the QR code.</p><p>Guests see an animated invitation with a countdown and RSVP with one tap. Nothing to download, no account needed.</p>'],
+    ['📋', 'Follow the RSVPs', '<p>Your dashboard shows live who’s coming, who isn’t and who might, by name. Handy for planning food, chairs and favors.</p>'],
+    ['💎', 'Unlock the full event (optional)', '<p>The free version allows up to <b>15 guests</b> in the room, a 3-second countdown and a simple prize draw. The <b>full event</b> (R$ 49.90, one-time payment) adds unlimited guests, the 10-second countdown with music and confetti, the animated prize wheel, and removes the “free version” mark from the TV.</p><p>Tap <kbd>Pay R$ 49.90</kbd> and pay with Pix, card or boleto. When you finish you return to your dashboard and it shows <b>Full event</b>.</p>',
+      'tip', 'Pay a few days before the party: Pix and cards confirm instantly, but a boleto can take up to 3 business days.'],
+  ],
+  day: ['🎉', 'On the day of the party', 'The room runs on the TV and every guest plays from their phone.'],
+  stepsB: [
+    ['📺', 'Set up the screen', '<p>You need:</p><p>• A <b>TV or projector</b>.<br>• A <b>laptop or computer</b> connected to the TV with an HDMI cable, or by screen mirroring (Chromecast, AirPlay). A Smart TV browser works too.<br>• <b>Internet</b> for the laptop and for the guests.<br>• A <b>speaker</b>: sound is half the excitement.</p>',
+      'tip', 'The safest setup is laptop + HDMI cable + speaker. Do a full test half an hour before guests arrive.'],
+    ['🚪', 'Open the room', '<p>In your dashboard, under <b>Live room</b>, tap <kbd>Open</kbd> and sign in with the <b>same Google account</b> you used to create the event. Only you can open it.</p><p>Tap <kbd>⛶</kbd> for full screen and make sure the sound button shows <kbd>🔊</kbd>.</p>',
+      'warn', 'Don’t open the dashboard on the TV in front of your guests: it shows the secret. Only the <b>room</b> goes on the TV.'],
+    ['📱', 'Everyone joins', '<p>The TV shows a QR code. Guests scan it with their phone camera, type their name and <b>appear on screen</b> instantly.</p><p>If someone can’t scan, they can open the invitation link they got on WhatsApp and tap <kbd>Enter the room</kbd>.</p>',
+      'tip', 'Put the Wi-Fi password where everyone can see it (a little sign next to the TV), so nobody is left out for lack of data.'],
+    ['🗳️', 'Open the vote', '<p>When everyone is in, tap <kbd>Open voting</kbd>. Each phone shows <b>Girl</b> and <b>Boy</b> buttons and a space to leave a little message for the baby, which appears on the TV.</p><p>The bars rise live. While voting is open, anyone can change their vote.</p>'],
+    ['🎊', 'The big reveal!', '<p>When everyone has voted, tap <kbd>🎉 Reveal</kbd>. The countdown starts and the answer appears with confetti, <b>on the TV and on every phone at the same time</b>. From then on, no one can change their vote.</p>',
+      'tip', 'Dim the lights, gather everyone in front of the TV and ask someone to film it: it’s the video everyone will want.'],
+    ['👑', 'Prize draw, card and new round', '<p><kbd>Prize draw</kbd> picks a random winner among those who <b>guessed right</b> (with a wheel in the full event). Have the prize ready.</p><p><kbd>Card</kbd> shows a vertical card ready for Stories and WhatsApp. <kbd>Restart</kbd> starts a new round from the waiting room, if you want to play again.</p>'],
+  ],
+  checkH: '✅ Party-day checklist',
+  check: ['TV or projector connected to the laptop', 'Google account signed in on the laptop (same as the event)', 'Internet tested on the laptop', 'Wi-Fi password visible for guests', 'Speaker connected and sound on 🔊', 'Room open in full screen (not the dashboard)', 'Prize for the draw ready', 'Someone ready to film the reveal'],
+  faqH: '❓ Frequently asked questions',
+  faq: [
+    ['Do guests need to download an app or sign up?', 'No. Everything runs in the phone’s browser. They just type their name.'],
+    ['Does it work on iPhone and Android?', 'Yes, on any phone with a camera and a browser. The camera is enough to scan the QR code.'],
+    ['Who can see the secret?', 'Only the person who created the event, from their dashboard with their Google account. Guests have no way to see it before you tap Reveal.'],
+    ['What if the internet drops mid-party?', 'Nothing is lost: the event, guests and votes are saved. When the connection is back, reload the room and carry on.'],
+    ['Can I open the room from my phone?', 'Yes, but it’s much better on a big screen. If you only have a phone or tablet, mirror it to the TV.'],
+    ['How many guests can play?', 'Up to 15 in the free version. No limit with the full event.'],
+    ['Is the payment a subscription?', 'No. It’s R$ 49.90 once per event, with Pix, card or boleto. No monthly charges.'],
+    ['I need help', 'Write to us from the <a href="/en/contacto/">contact</a> page and we’ll answer as soon as we can.'],
+  ],
+  cta: 'Create my event', ctaS: 'Free to try · Full event R$ 49.90',
+}};
+
+decorate('sky', {clouds: 5, balloons: 7, sparks: 14});
+const done = new Set(JSON.parse(localStorage.getItem('vrf_kit_check') || '[]'));
+function step([ico, h, body, kind, note], i) {
+  return `<div class="st"><div class="n">${ico}<b>${i}</b></div><div><h3>${h}</h3>${body}${kind ? `<div class="${kind}">${note}</div>` : ''}</div></div>`;
+}
+function render() {
+  const g = G[L] || G.es; document.title = g.title;
+  document.getElementById('toPanel').textContent = g.panel;
+  const a = g.stepsA.length;
+  document.getElementById('guide').innerHTML = `
+  <header class="ghead"><span class="k">${g.k}</span><h1>${g.h}</h1><p>${g.sub}</p>
+    <nav class="jump"><a href="#antes">${g.jump[0]}</a><a href="#dia">${g.jump[1]}</a><a href="#lista">${g.jump[2]}</a><a href="#faq">${g.jump[3]}</a></nav></header>
+  <section class="phase" id="antes"><h2><span>${g.before[0]}</span>${g.before[1]}</h2><p>${g.before[2]}</p>
+    <div class="steps">${g.stepsA.map((s, i) => step(s, i + 1)).join('')}</div></section>
+  <section class="phase" id="dia"><h2><span>${g.day[0]}</span>${g.day[1]}</h2><p>${g.day[2]}</p>
+    <div class="steps">${g.stepsB.map((s, i) => step(s, a + i + 1)).join('')}</div></section>
+  <section class="phase check" id="lista"><h2>${g.checkH}</h2><ul>${g.check.map((c, i) => `<li data-i="${i}" class="${done.has(i) ? 'ok' : ''}"><i>${done.has(i) ? '✓' : ''}</i><span>${c}</span></li>`).join('')}</ul></section>
+  <section class="phase faq" id="faq"><h2>${g.faqH}</h2>${g.faq.map(([q, r]) => `<details><summary>${q}</summary><p>${r}</p></details>`).join('')}</section>
+  <div class="endcta"><a href="../panel/">${g.cta}</a><p>${g.ctaS}</p></div>`;
+  document.querySelectorAll('.check li').forEach(li => li.onclick = () => {
+    const i = +li.dataset.i; done.has(i) ? done.delete(i) : done.add(i);
+    localStorage.setItem('vrf_kit_check', JSON.stringify([...done]));
+    li.classList.toggle('ok', done.has(i)); li.querySelector('i').textContent = done.has(i) ? '✓' : '';
+  });
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+}
+i18nInit(render);
+</script>
+</body>
+</html>

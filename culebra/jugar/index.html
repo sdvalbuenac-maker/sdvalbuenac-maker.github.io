@@ -55,8 +55,12 @@ html,body{height:100%;margin:0;background:var(--ink);color:#fff;font-family:var(
 .dpad.on{display:block}
 .dpad button{position:absolute;width:52px;height:52px;border-radius:16px;border:2px solid rgba(255,255,255,.2);background:rgba(10,8,20,.5);color:#fff;font-size:20px;touch-action:none}
 .dpad .u{left:49px;top:0}.dpad .d{left:49px;bottom:0}.dpad .l{left:0;top:49px}.dpad .r{right:0;top:49px}
+.big.rv{background:linear-gradient(180deg,#ffd75e,#f0a91c);color:#3b2400;box-shadow:0 6px 0 #a8670c,0 14px 30px rgba(255,190,40,.35);font-size:20px}
+.big.rv:active{box-shadow:0 2px 0 #a8670c}
+.big[hidden]{display:none}
 .tog{margin-top:6px;font-size:13px;color:#bcb2e8;display:flex;gap:6px;align-items:center;justify-content:center}
 </style>
+<!--VRF-STATS--><script data-goatcounter="https://vrfgames.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!--/VRF-STATS-->
 </head>
 <body>
 <canvas id="game" aria-label="Tablero del juego Culebra Llanera"></canvas>
@@ -107,6 +111,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:#fff;font-family:var(
     <div class="score" id="fs">0</div>
     <p><span id="tBest2">Récord</span>: <span class="best" id="fb">0</span> <span id="fNew" class="new" hidden>¡NUEVO RÉCORD!</span></p>
     <p id="fz"></p>
+    <button class="big rv" id="bRevive" hidden>📺 <span id="tRevive">Seguir (ver anuncio)</span></button><br>
     <button class="big" id="bAgain">↻ <span id="tAgain">Otra vez</span></button><br>
     <a class="link" href="/" id="tMore">Más juegos de Visual Rocket Flyer</a>
   </div>
@@ -115,12 +120,37 @@ html,body{height:100%;margin:0;background:var(--ink);color:#fff;font-family:var(
 <script>
 (function(){
 'use strict';
+// ---------------------------------------------------------------- plataforma
+// En visualrocketflyers.com no hace nada. En portales (window.VRF_PLATFORM='crazygames', lo pone
+// _tools/portal_pack.py) usa el SDK del portal: eventos de juego, anuncios, guardado y silencio.
+var PF=window.VRF_PLATFORM||'web',CG=null;
+var P={
+  ok:false,
+  init:function(){if(PF!=='crazygames'||!window.CrazyGames)return Promise.resolve();
+    return window.CrazyGames.SDK.init().then(function(){var s=window.CrazyGames.SDK;if(s.environment==='disabled')return;CG=s;P.ok=true;
+      try{s.game.addSettingsChangeListener(function(){applyMute();});}catch(e){}}).catch(function(){});},
+  start:function(){if(CG)try{CG.game.gameplayStart();}catch(e){}},
+  stop:function(){if(CG)try{CG.game.gameplayStop();}catch(e){}},
+  happy:function(){if(CG)try{CG.game.happytime();}catch(e){}},
+  forceMute:function(){if(!CG)return false;try{return !!CG.game.settings.muteAudio;}catch(e){return false;}},
+  locale:function(){if(!CG)return null;try{return CG.user.systemInfo.locale||null;}catch(e){return null;}},
+  ad:function(type){return new Promise(function(res){if(!CG){res(false);return;}var done=false;function fin(v){if(done)return;done=true;adOn(false);res(v);}
+    // adsDisabled = el portal no permite anuncios (p. ej. «Basic launch» de CrazyGames): se trata como visto
+    try{CG.ad.requestAd(type,{adStarted:function(){adOn(true);},adFinished:function(){fin(true);},adError:function(er){fin(!!(er&&er.code==='adsDisabled'));}});}catch(e){fin(false);}});},
+  get:function(k){if(CG)try{return CG.data.getItem(k);}catch(e){}try{return localStorage.getItem(k);}catch(e){return null;}},
+  set:function(k,v){if(CG)try{CG.data.setItem(k,v);return;}catch(e){}try{localStorage.setItem(k,v);}catch(e){}}
+};
+var adPlaying=false,AC=null,muted=false;
+function adOn(v){adPlaying=v;if(AC){try{v?AC.suspend():AC.resume();}catch(e){}}}
+function applyMute(){var el=document.getElementById('bMute');if(el)el.textContent=(muted||P.forceMute())?'🔇':'🔊';}
+P.init().then(boot);
+function boot(){
 // ---------------------------------------------------------------- idioma
-var L=(function(){try{var s=localStorage.getItem('vrf_lang');if(s)return s;}catch(e){}var n=(navigator.language||'es').slice(0,2);return n==='pt'?'pt':n==='es'?'es':'en';})();
+var L=(function(){var n;if(PF==='web'){try{var s=localStorage.getItem('vrf_lang');if(s)return s;}catch(e){}}n=(P.locale()||navigator.language||'en').slice(0,2).toLowerCase();return n==='pt'?'pt':n==='es'?'es':'en';})();
 var T={
- pt:{tIntro:'Coma mangas, cresça sem morder o rabo e percorra a Venezuela: do Llano a Canaima.',tMango:'Manga: +1 e você cresce',tArepa:'Arepa dourada: +5, corra que esfria!',tChicha:'Chicha: tudo fica mais lento',tAji:'Pimenta: pontos em dobro',tCtrl:'Deslize o dedo ou use as setas / WASD. Espaço para pausar.',tPlay:'Jogar!',tPad:'Mostrar botões na tela',tAbout:'Como jogar (em espanhol)',tPaused:'Pausa',tPauseMsg:'Tome um cafezinho e volte.',tResume:'Continuar',tHome:'Voltar para Visual Rocket Flyer',tOver:'Você se mordeu!',tBest2:'Recorde',tAgain:'De novo',tMore:'Mais jogos da Visual Rocket Flyer',lBest:'Recorde',newRec:'NOVO RECORDE!',reached:'Você chegou até',slow:'LENTO',dbl:'x2',arrive:'Bem-vindo a',wall:'Bateu na cerca!',self:'Você se mordeu!',rock:'Bateu numa pedra!'},
- en:{tIntro:'Eat mangos, grow without biting your tail and travel across Venezuela: from the Llano to Canaima.',tMango:'Mango: +1 and you grow',tArepa:'Golden arepa: +5, hurry before it cools!',tChicha:'Chicha: everything slows down',tAji:'Hot pepper: double points',tCtrl:'Swipe or use the arrows / WASD. Space to pause.',tPlay:'Play!',tPad:'Show on-screen buttons',tAbout:'How to play (in Spanish)',tPaused:'Paused',tPauseMsg:'Grab a coffee and come back.',tResume:'Resume',tHome:'Back to Visual Rocket Flyer',tOver:'You bit yourself!',tBest2:'Best',tAgain:'Play again',tMore:'More games by Visual Rocket Flyer',lBest:'Best',newRec:'NEW RECORD!',reached:'You reached',slow:'SLOW',dbl:'x2',arrive:'Welcome to',wall:'You hit the fence!',self:'You bit yourself!',rock:'You hit a rock!'},
- es:{newRec:'¡NUEVO RÉCORD!',reached:'Llegaste hasta',slow:'LENTO',dbl:'x2',arrive:'Bienvenido a',wall:'¡Chocaste con la cerca!',self:'¡Te mordiste!',rock:'¡Chocaste con una piedra!'}
+ pt:{tIntro:'Coma mangas, cresça sem morder o rabo e percorra a Venezuela: do Llano a Canaima.',tMango:'Manga: +1 e você cresce',tArepa:'Arepa dourada: +5, corra que esfria!',tChicha:'Chicha: tudo fica mais lento',tAji:'Pimenta: pontos em dobro',tCtrl:'Deslize o dedo ou use as setas / WASD. Espaço para pausar.',tPlay:'Jogar!',tPad:'Mostrar botões na tela',tAbout:'Como jogar (em espanhol)',tPaused:'Pausa',tPauseMsg:'Tome um cafezinho e volte.',tResume:'Continuar',tHome:'Voltar para Visual Rocket Flyer',tOver:'Você se mordeu!',tBest2:'Recorde',tAgain:'De novo',tMore:'Mais jogos da Visual Rocket Flyer',lBest:'Recorde',newRec:'NOVO RECORDE!',reached:'Você chegou até',slow:'LENTO',dbl:'x2',arrive:'Bem-vindo a',wall:'Bateu na cerca!',self:'Você se mordeu!',rock:'Bateu numa pedra!',tRevive:'Continuar (ver anúncio)',noAd:'Sem anúncio agora'},
+ en:{tIntro:'Eat mangos, grow without biting your tail and travel across Venezuela: from the Llano to Canaima.',tMango:'Mango: +1 and you grow',tArepa:'Golden arepa: +5, hurry before it cools!',tChicha:'Chicha: everything slows down',tAji:'Hot pepper: double points',tCtrl:'Swipe or use the arrows / WASD. Space to pause.',tPlay:'Play!',tPad:'Show on-screen buttons',tAbout:'How to play (in Spanish)',tPaused:'Paused',tPauseMsg:'Grab a coffee and come back.',tResume:'Resume',tHome:'Back to Visual Rocket Flyer',tOver:'You bit yourself!',tBest2:'Best',tAgain:'Play again',tMore:'More games by Visual Rocket Flyer',lBest:'Best',newRec:'NEW RECORD!',reached:'You reached',slow:'SLOW',dbl:'x2',arrive:'Welcome to',wall:'You hit the fence!',self:'You bit yourself!',rock:'You hit a rock!',tRevive:'Continue (watch ad)',noAd:'No ad right now'},
+ es:{noAd:'Sin anuncio ahora',newRec:'¡NUEVO RÉCORD!',reached:'Llegaste hasta',slow:'LENTO',dbl:'x2',arrive:'Bienvenido a',wall:'¡Chocaste con la cerca!',self:'¡Te mordiste!',rock:'¡Chocaste con una piedra!'}
 };
 var S=T[L]||T.es;
 function tx(k,d){return (S[k]!==undefined?S[k]:(T.es[k]!==undefined?T.es[k]:d));}
@@ -128,11 +158,13 @@ if(L!=='es')Object.keys(S).forEach(function(k){var el=document.getElementById(k)
 document.documentElement.lang=L==='pt'?'pt-BR':L;
 
 // ---------------------------------------------------------------- almacenamiento
-function load(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
-function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-var best=load('culebra_best',0), muted=load('culebra_mute',false), padOn=load('culebra_pad',('ontouchstart' in window)&&false);
+function load(k,d){try{var v=P.get(k);return v===null||v===undefined?d:JSON.parse(v);}catch(e){return d;}}
+function save(k,v){P.set(k,JSON.stringify(v));}
+var best=load('culebra_best',0), padOn=load('culebra_pad',('ontouchstart' in window)&&false);muted=load('culebra_mute',false);
 var $=function(id){return document.getElementById(id);};
-$('bs').textContent=best;$('bMute').textContent=muted?'🔇':'🔊';$('cPad').checked=padOn;$('dpad').classList.toggle('on',padOn);
+$('bs').textContent=best;applyMute();$('cPad').checked=padOn;$('dpad').classList.toggle('on',padOn);
+// En portales: nada de enlaces a nuestro sitio (prohíben la promoción cruzada).
+if(PF!=='web')['tAbout','tHome','tMore'].forEach(function(id){var el=$(id);if(el){var br=el.previousElementSibling;if(br&&br.tagName==='BR')br.remove();el.remove();}});
 
 // ---------------------------------------------------------------- escenarios
 var ZONES=[
@@ -141,19 +173,21 @@ var ZONES=[
  {n:'Los Andes',sky:['#cfe7ff','#8fb3df','#4a5f8f'],g1:'#8fbf7a',g2:'#82b26d',edge:'#4f7a43',body:['#ffb13d','#d0610f'],belly:'#fff4cf',deco:'andes'},
  {n:'Canaima',sky:['#2a1f5c','#14123a','#070716'],g1:'#2f6a4a',g2:'#2a6043',edge:'#173a29',body:['#4de1ff','#1767c7'],belly:'#d6fbff',deco:'selva'}
 ];
-var PER_ZONE=12; // frutas para cambiar de escenario
+var PER_ZONE=window.__culebraPerZone||(window.__culebraDemo?10:12); // frutas para cambiar de escenario (en la demo de video, más rápido)
 
 // ---------------------------------------------------------------- canvas y medidas
 var cv=$('game'),cx=cv.getContext('2d'),DPR=1,W=0,H=0,cell=24,cols=20,rows=20,ox=0,oy=0,bg=null;
 function resize(){
-  DPR=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;
+  // mínimo 320x320: el iframe de un portal puede cargar oculto (tamaño 0) y los gradientes fallarían
+  DPR=Math.min(window.devicePixelRatio||1,2);W=Math.max(320,window.innerWidth);H=Math.max(320,window.innerHeight);
   cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cx.setTransform(DPR,0,0,DPR,0,0);
-  var top=74,bottom=(padOn?176:18),side=14;
-  var aw=W-side*2,ah=H-top-bottom;
-  var target=Math.max(18,Math.min(34,Math.min(aw,ah)/15));
-  cols=Math.max(12,Math.min(30,Math.floor(aw/target)));rows=Math.max(12,Math.min(30,Math.floor(ah/target)));
+  var top=74,bottom=(padOn?176:18),side=14,LY=window.__culebraLayout; // __culebraLayout: solo para portadas (_tools/portal_media.py)
+  var lft=LY?LY.l:side,rgt=LY?LY.r:side;if(LY){top=LY.t;bottom=LY.b;}
+  var aw=W-lft-rgt,ah=H-top-bottom;
+  var target=Math.max(18,Math.min(34,Math.min(aw,ah)/(LY?LY.n:15)));
+  cols=Math.max(12,Math.min(30,Math.floor(aw/target)));rows=Math.max(LY?8:12,Math.min(30,Math.floor(ah/target)));
   cell=Math.floor(Math.min(aw/cols,ah/rows));
-  ox=Math.round((W-cols*cell)/2);oy=Math.round(top+(ah-rows*cell)/2);
+  ox=Math.round(lft+(aw-cols*cell)/2);oy=Math.round(top+(ah-rows*cell)/2);
   buildBg();
 }
 
@@ -193,9 +227,8 @@ function cloud(g,x,y,r){g.beginPath();g.arc(x,y,r,0,7);g.arc(x+r*.9,y+r*.2,r*.75
 function palm(g,x,y,s,c){g.strokeStyle=c;g.fillStyle=c;g.lineWidth=s*.12;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+s*.15,y-s,x,y-s*2);g.stroke();for(var a=0;a<7;a++){var an=-Math.PI/2+(a-3)*.5;g.beginPath();g.moveTo(x,y-s*2);g.quadraticCurveTo(x+Math.cos(an)*s*.7,y-s*2+Math.sin(an)*s*.5-s*.3,x+Math.cos(an)*s*1.2,y-s*2+Math.sin(an)*s*.9);g.lineWidth=s*.09;g.stroke();}}
 
 // ---------------------------------------------------------------- audio sintetizado
-var AC=null;
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
-function tone(f,d,type,vol,slide,delay){if(muted)return;var a=ac();if(!a)return;var t=a.currentTime+(delay||0),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(vol||.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02);}
+function tone(f,d,type,vol,slide,delay){if(muted||adPlaying||P.forceMute())return;var a=ac();if(!a)return;var t=a.currentTime+(delay||0),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(vol||.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02);}
 var NOTES=[523,587,659,698,784,880,988,1047];
 function sEat(n){tone(NOTES[n%8],.12,'triangle',.18);tone(NOTES[n%8]*1.5,.1,'sine',.08,0,.05);}
 function sBonus(){[0,2,4,7].forEach(function(k,i){tone(NOTES[k%8]*(k>6?2:1),.15,'square',.07,0,i*.07);});}
@@ -229,19 +262,34 @@ var md=null;cv.addEventListener('pointerdown',function(e){if(e.pointerType==='mo
 window.addEventListener('pointerup',function(e){if(md&&e.pointerType==='mouse'){var dx=e.clientX-md.x,dy=e.clientY-md.y;if(Math.max(Math.abs(dx),Math.abs(dy))>20){if(Math.abs(dx)>Math.abs(dy))push(dx>0?1:-1,0);else push(0,dy>0?1:-1);}}md=null;});
 Array.prototype.forEach.call(document.querySelectorAll('.dpad button'),function(b){b.addEventListener('pointerdown',function(e){e.preventDefault();ac();var d=b.getAttribute('data-d').split(',');push(+d[0],+d[1]);});});
 $('cPad').addEventListener('change',function(){padOn=this.checked;save('culebra_pad',padOn);$('dpad').classList.toggle('on',padOn);resize();});
-$('bMute').addEventListener('click',function(){muted=!muted;save('culebra_mute',muted);this.textContent=muted?'🔇':'🔊';});
+$('bMute').addEventListener('click',function(){muted=!muted;save('culebra_mute',muted);applyMute();});
 $('bPause').addEventListener('click',function(){if(state==='play')pause();else if(state==='pause')resume();});
-$('bPlay').addEventListener('click',start);$('bAgain').addEventListener('click',start);$('bResume').addEventListener('click',resume);
+$('bPlay').addEventListener('click',start);$('bResume').addEventListener('click',resume);
+// Otra vez: en portales, anuncio entre partidas (el portal limita la frecuencia) y luego juega.
+var busy=false;
+$('bAgain').addEventListener('click',function(){if(busy)return;if(!P.ok){start();return;}busy=true;P.ad('midgame').then(function(){busy=false;start();});});
+// Seguir: anuncio con premio, una vez por partida; se retoma en pausa para que el jugador se prepare.
+$('bRevive').addEventListener('click',function(){if(busy||revived)return;busy=true;P.ad('rewarded').then(function(ok){busy=false;if(ok)revive();else{$('bRevive').hidden=true;toast('📺',tx('noAd'));}});});
 document.addEventListener('visibilitychange',function(){if(document.hidden&&state==='play')pause();});
 
-function start(){ac();reset();state='play';['ovStart','ovOver','ovPause'].forEach(function(i){$(i).hidden=true;});last=performance.now();}
-function pause(){state='pause';$('ovPause').hidden=false;}
-function resume(){state='play';$('ovPause').hidden=true;last=performance.now();}
+var revived=false;
+function start(){ac();reset();revived=false;state='play';['ovStart','ovOver','ovPause'].forEach(function(i){$(i).hidden=true;});last=performance.now();P.start();}
+function pause(){state='pause';$('ovPause').hidden=false;P.stop();}
+function resume(){state='play';$('ovPause').hidden=true;last=performance.now();P.start();}
+function revive(){
+  revived=true;$('ovOver').hidden=true;var h=snake[0],opts=[{x:1,y:0},{x:-1,y:0},{x:0,y:1},{x:0,y:-1}],bestD=null,bestF=-1;
+  // sacar piedras alrededor de la cabeza y elegir la dirección con más espacio libre
+  rocks=rocks.filter(function(r){return Math.abs(r.x-h.x)+Math.abs(r.y-h.y)>2;});
+  opts.forEach(function(d){var f=0,x=h.x,y=h.y;for(var i=0;i<30;i++){x+=d.x;y+=d.y;if(x<0||y<0||x>=cols||y>=rows||snake.some(function(s,j){return j<snake.length-1&&s.x===x&&s.y===y;}))break;f++;}if(f>bestF){bestF=f;bestD=d;}});
+  if(bestF<2){var sx=Math.floor(cols/2)-2,sy=Math.floor(rows/2),n=snake.length;snake=[];for(var i=0;i<n;i++)snake.push({x:Math.max(0,sx-i),y:sy});rocks=[];bestD={x:1,y:0};}
+  dir=bestD;queue=[];prev=snake.map(function(s){return {x:s.x,y:s.y};});acc=0;shake=0;state='pause';$('ovPause').hidden=false;
+}
 function toast(t,s){var el=$('toast');el.innerHTML=t+(s?'<small>'+s+'</small>':'');el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on');},1400);}
 
 // ---------------------------------------------------------------- lógica
 function step(now){
   prev=snake.map(function(s){return {x:s.x,y:s.y};});
+  if(window.__culebraAI){var ad=window.__culebraAI(window.culebraTest.state(),rocks,snake);if(ad&&!(ad.x===-dir.x&&ad.y===-dir.y))queue=[ad];} // solo para grabar videos (_tools/portal_media.py)
   if(queue.length)dir=queue.shift();
   var h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
   if(h.x<0||h.y<0||h.x>=cols||h.y>=rows)return die('wall');
@@ -267,8 +315,9 @@ function step(now){
   updHud();
 }
 function nextZone(){zone++;placeRocks();buildBg();$('zone').textContent=ZONES[zone].n;toast(ZONES[zone].n,tx('arrive','')+' '+ZONES[zone].n);sZone();for(var i=0;i<40;i++)parts.push({x:W/2,y:H/2,vx:rnd(-6,6),vy:rnd(-8,2),life:1,c:['#ffcc00','#0b3d91','#cf142b'][i%3],s:rnd(3,7)});}
-function die(why){state='over';shake=18;sDie();var h=snake[0];burst(h,ZONES[zone].body[0],40);
-  var nb=score>best;if(nb){best=score;save('culebra_best',best);}
+function die(why){state='over';shake=18;sDie();P.stop();var h=snake[0];burst(h,ZONES[zone].body[0],40);
+  var nb=score>best;if(nb){best=score;save('culebra_best',best);if(score>=10)P.happy();}
+  $('bRevive').hidden=!(P.ok&&!revived&&score>0);
   setTimeout(function(){$('fs').textContent=score;$('fb').textContent=best;$('fNew').hidden=!nb;$('fNew').textContent=tx('newRec');$('tOver').textContent=tx(why);$('fz').textContent=tx('reached','')+' '+ZONES[zone].n+' 🗺️';$('ovOver').hidden=false;},700);
 }
 function burst(p,c,n){var x=ox+(p.x+.5)*cell,y=oy+(p.y+.5)*cell;for(var i=0;i<n;i++){var a=Math.random()*7,v=rnd(1,5);parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,life:1,c:c,s:rnd(2,5)});}}
@@ -352,7 +401,9 @@ function frame(now){
 }
 window.addEventListener('resize',function(){var was=state;resize();if(snake&&(snake.some(function(s){return s.x>=cols||s.y>=rows;}))){reset();if(was==='play'){state='over';$('ovStart').hidden=false;}}});
 resize();reset();requestAnimationFrame(frame);
-window.culebraTest={state:function(){return {state:state,score:score,len:snake.length,zone:zone,cols:cols,rows:rows,food:food,head:snake[0],dir:dir};},step:function(){step(performance.now());},start:start,setFood:function(x,y){food={x:x,y:y};},eat:function(n){for(var i=0;i<n;i++){var h=snake[0];food={x:h.x+dir.x,y:h.y+dir.y};if(food.x<0||food.x>=cols){dir={x:0,y:1};queue=[];food={x:h.x,y:h.y+1};}step(performance.now());}}};
+window.culebraTest={state:function(){return {state:state,score:score,len:snake.length,zone:zone,cols:cols,rows:rows,food:food,head:snake[0],dir:dir};},step:function(){step(performance.now());},start:start,setFood:function(x,y){food={x:x,y:y};},eat:function(n){for(var i=0;i<n;i++){var h=snake[0];food={x:h.x+dir.x,y:h.y+dir.y};if(food.x<0||food.x>=cols){dir={x:0,y:1};queue=[];food={x:h.x,y:h.y+1};}step(performance.now());}},
+  platform:function(){return {pf:PF,sdk:P.ok,lang:L};},revive:function(){revive();}};
+} // boot
 })();
 </script>
 </body>

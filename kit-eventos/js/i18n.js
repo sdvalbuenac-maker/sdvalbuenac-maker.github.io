@@ -1,4 +1,4 @@
-﻿const T={
+const T={
  es:{kit:'Kit de Eventos',demo:'Revelación · demo',tabInv:'Invitación',tabSala:'Sala en vivo',cardKick:'Te invitamos a nuestra',cardTitle:'Revelación de sexo',cardOf:'de',
   where:'Salón Jardín de Luz · São Paulo',days:'días',hours:'horas',mins:'min',secs:'seg',rsvpH:'¿Nos acompañas?',yourName:'Tu nombre',yes:'Voy',no:'No voy',maybe:'Tal vez',confirm:'Confirmar',
   rsvpThanks:'Los anfitriones ya lo ven. Te esperamos.',okY:'¡Gracias, {n}! Te esperamos 💕',okN:'Gracias por avisar, {n}.',okM:'¡Ojalá puedas venir, {n}!',
@@ -97,6 +97,8 @@ Object.assign(T.en,{
   freeMark:'Free version · visualrocketflyers.com/kit-eventos',onlyOwner:'Only the event host can open this room.',scanJoin:'Scan to join',
   bNext:'Next',noVotes:'No votes yet.',
 });
+
+Object.assign(T.es,{guide:'¿Cómo se usa?',guideL:'Ver la guía paso a paso'});Object.assign(T.pt,{guide:'Como usar?',guideL:'Ver o guia passo a passo'});Object.assign(T.en,{guide:'How to use',guideL:'See the step-by-step guide'});
 
 let L=localStorage.getItem('vrf_lang')||'es'; if(!T[L])L='es';
 const t=(k,v={})=>(T[L][k]??T.es[k]??k).replace(/\{(\w)\}/g,(_,x)=>v[x]??'');
