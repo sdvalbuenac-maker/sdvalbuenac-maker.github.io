@@ -131,6 +131,11 @@ Object.assign(T.es,{pPaid1:'Invitados ilimitados',pPaid2:'Todas las preguntas qu
 Object.assign(T.pt,{pPaid1:'Convidados ilimitados',pPaid2:'Todas as perguntas que você quiser',pPaid3:'Jogo de toques e mural de mensagens na TV',pPaid4:'Sorteio animado e pódio com música, sem marca'});
 Object.assign(T.en,{pPaid1:'Unlimited guests',pPaid2:'As many questions as you want',pPaid3:'Tap game and message wall on the TV',pPaid4:'Animated prize draw and podium with music, no mark'});
 
+/* cartel con QR para imprimir */
+Object.assign(T.es,{pQrDl:'⬇️ Descargar QR para imprimir',pQrDlS:'Un cartel listo para imprimir y pegar en la entrada: los invitados lo escanean y entran directo a la sala de juegos.',posterScan:'¡Escanea y juega con nosotros!',posterSub:'Apunta la cámara de tu celular · sin descargar nada',posterCode:'Código del evento: {c}'});
+Object.assign(T.pt,{pQrDl:'⬇️ Baixar QR para imprimir',pQrDlS:'Um cartaz pronto para imprimir e colar na entrada: os convidados escaneiam e entram direto na sala de jogos.',posterScan:'Escaneie e jogue com a gente!',posterSub:'Aponte a câmera do celular · sem baixar nada',posterCode:'Código do evento: {c}'});
+Object.assign(T.en,{pQrDl:'⬇️ Download QR to print',pQrDlS:'A poster ready to print and stick at the entrance: guests scan it and go straight into the game room.',posterScan:'Scan and play with us!',posterSub:'Point your phone camera · nothing to download',posterCode:'Event code: {c}'});
+
 /* 8-dic: cumple infantil, concierto, bingo, mesas, vista del organizador, login en el celular */
 Object.assign(T.es,{tyInfantil:'Infantil',tyConcierto:'Concierto',kBingo:'Bingo',fMesas:'Mesas (opcional, separadas por coma)',fMesasPh:'Mesa 1, Mesa 2, Mesa 3',gMesa:'Elige tu mesa',xMesasH:'Mesas',
  gamesHT:'{e}: juegos y preguntas',qBingoD:'Cada invitado recibe un cartón de 9 palabras al azar. En la TV tocas «Sacar palabra» y gana quien complete una línea y cante ¡Bingo! primero.',qWords:'Palabras del bingo (una por línea o separadas por coma, mínimo 9)',

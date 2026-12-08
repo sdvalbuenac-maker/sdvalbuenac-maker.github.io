@@ -166,6 +166,8 @@ label.l{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
       <h2 style="font-size:19px" data-t="pInvite">Invitación para compartir</h2>
       <div class="linkrow"><input id="dInv" readonly><button id="cInv" data-t="pCopy">Copiar</button></div>
       <div class="linkrow"><a class="wa" id="dWa" target="_blank" rel="noopener" data-t="pWhats">Enviar por WhatsApp</a><a id="dView" target="_blank" rel="noopener" data-t="pViewInv">Ver la invitación</a></div>
+      <div class="linkrow"><button id="dQrDl" data-t="pQrDl">⬇️ Descargar QR para imprimir</button></div>
+      <p class="msg" data-t="pQrDlS" style="margin-top:4px"></p>
       <h2 style="font-size:19px;margin-top:18px;clear:both" data-t="pRoom">Sala en vivo</h2>
       <div class="linkrow"><input id="dRoom" readonly><button id="cRoom" data-t="pCopy">Copiar</button><a id="oRoom" target="_blank" data-t="pOpenRoom">Abrir la sala</a></div>
     </div>
@@ -414,6 +416,35 @@ function renderRsvp() {
     : `<p class="msg">${esc(t('pNoGuests'))}</p>`;
 }
 const copy = (inp, btn) => { navigator.clipboard.writeText($(inp).value).then(() => { $(btn).textContent = t('pCopied'); setTimeout(() => $(btn).textContent = t('pCopy'), 1600); }); };
+/* cartel A4 con el QR para imprimir y pegar en la entrada de la fiesta */
+$('dQrDl').onclick = async () => {
+  if (!ev) return; const btn = $('dQrDl'); btn.disabled = true;
+  try {
+    const url = inviteUrl(cur, ev.type) + '&live=1', party = isParty(ev.type);
+    const svg = vrfQR.svg(url, {color: '#1b1838', bg: '#ffffff', margin: 2}).replace('<svg ', '<svg width="1000" height="1000" ');
+    const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await img.decode();
+    await document.fonts.ready;
+    const W = 1240, H = 1754, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#FFF1F6'); g.addColorStop(.5, '#FFF8EC'); g.addColorStop(1, '#EEF6FF');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.strokeStyle = '#D9B45A'; x.lineWidth = 10; x.strokeRect(40, 40, W - 80, H - 80); x.lineWidth = 3; x.strokeRect(62, 62, W - 124, H - 124);
+    x.textAlign = 'center'; x.fillStyle = '#5A4A63';
+    const fit = (txt, size, maxW, weight = 600) => { let s = size; do { x.font = `${weight} ${s}px Fredoka, Inter, sans-serif`; s -= 4; } while (x.measureText(txt).width > maxW && s > 30); };
+    const icon = party ? EV[ev.type].icon : '🍼', kind = party ? evText(ev.type, 'name') : t('tyReveal');
+    x.font = '110px sans-serif'; x.fillText(icon, W / 2, 210);
+    fit(kind.toUpperCase(), 46, W - 240, 700); x.fillStyle = '#B07A12'; x.fillText(kind.toUpperCase(), W / 2, 290);
+    fit(ev.names || '', 92, W - 220, 700); x.fillStyle = '#5A4A63'; x.fillText(ev.names || '', W / 2, 400);
+    const Q = 820, qx = (W - Q) / 2, qy = 470;
+    x.fillStyle = '#fff'; x.shadowColor = 'rgba(120,80,120,.25)'; x.shadowBlur = 40; x.fillRect(qx - 30, qy - 30, Q + 60, Q + 60); x.shadowBlur = 0;
+    x.imageSmoothingEnabled = false; x.drawImage(img, qx, qy, Q, Q);
+    fit(t('posterScan'), 64, W - 200, 700); x.fillStyle = '#5A4A63'; x.fillText(t('posterScan'), W / 2, qy + Q + 140);
+    fit(t('posterSub'), 38, W - 220, 500); x.fillStyle = '#8C7C94'; x.fillText(t('posterSub'), W / 2, qy + Q + 205);
+    x.font = '500 28px Inter, sans-serif'; x.fillText(t('posterCode', {c: cur}) + ' · visualrocketflyers.com/kit-eventos', W / 2, H - 100);
+    const a = document.createElement('a'); a.download = `QR-${(ev.names || cur).replace(/[^\w\-]+/g, '-')}-${cur}.png`;
+    a.href = c.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); SFX.sparkle();
+  } catch (e) { alert(e.message || e); }
+  btn.disabled = false;
+};
 $('cInv').onclick = () => copy('dInv', 'cInv'); $('cRoom').onclick = () => copy('dRoom', 'cRoom');
 
 /* ---------- pago ---------- */
