@@ -99,7 +99,7 @@ p { margin: 0 0 1em; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
 .hero-logo { width: 74px; margin-bottom: 18px; filter: drop-shadow(0 0 18px rgba(30, 123, 255, .8)); animation: hover 5s ease-in-out infinite; }
 @keyframes hover { 50% { transform: translateY(-8px) rotate(-2deg); } }
-.typed { color: var(--cyan); white-space: nowrap; }
+.typed { color: var(--cyan); white-space: nowrap; display: inline-block; text-align: left; }
 .typed::after { content: '▍'; animation: blink 1s steps(2) infinite; color: var(--blue2); margin-left: 2px; }
 @keyframes blink { 50% { opacity: 0; } }
 .stage { position: relative; aspect-ratio: 1; max-width: 520px; width: 100%; margin-inline: auto; }
@@ -398,7 +398,7 @@ footer .copy { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--
 .ev-btn-main.wide, .ev-btn-ghost.wide { width: 100%; min-width: 0; }
 .ev-fine { font-size: .82rem; color: #a7acd2; margin-top: 14px; }
 .ev-rev-art { position: absolute; left: 10px; bottom: 14px; width: 300px; height: auto; border-radius: 0 0 0 26px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent), linear-gradient(180deg, transparent, #000 25%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent), linear-gradient(180deg, transparent, #000 25%); mask-composite: intersect; pointer-events: none; }
-.ev-seal { position: absolute; right: 0; bottom: 70px; display: flex; align-items: center; gap: 12px; padding: 12px 22px 12px 14px; border-radius: 14px; color: #3a2606; background: linear-gradient(135deg, #fff1c4, #f3c766 45%, #c8902e); box-shadow: 0 0 34px -4px rgba(243, 199, 102, .7), inset 0 1px 0 rgba(255, 255, 255, .7); rotate: -4deg; animation: evBob 5s ease-in-out infinite; text-align: left; }
+.ev-seal { position: absolute; right: 0; bottom: 70px; display: flex; align-items: center; gap: 12px; padding: 12px 22px 12px 14px; border-radius: 14px; color: #3a2606; background: linear-gradient(135deg, #fff1c4, #f3c766 45%, #c8902e); box-shadow: 0 0 34px -4px rgba(243, 199, 102, .7), inset 0 1px 0 rgba(255, 255, 255, .7); rotate: -4deg; text-align: left; }
 .ev-seal span { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 1.2rem; border: 2px solid rgba(58, 38, 6, .4); }
 .ev-seal b { display: block; font-size: 1.35rem; }
 .ev-seal small { font-size: .8rem; }
@@ -507,13 +507,13 @@ footer .copy { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--
   box-shadow: 0 0 0 1px rgba(243, 199, 102, .55), 0 0 60px -8px rgba(243, 199, 102, .45), 0 30px 80px -30px rgba(0, 0, 0, .9); transition: transform .3s, box-shadow .3s; }
 .ev-promo-card::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 2px; background: linear-gradient(120deg, #fff1c4, transparent 30%, transparent 70%, #fff1c4); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
 .ev-promo-card::after { content: ''; position: absolute; inset: 0; z-index: -1; will-change: opacity; background-image: radial-gradient(1.3px 1.3px at 10% 20%, #fff, transparent), radial-gradient(1px 1px at 30% 80%, #fff, transparent), radial-gradient(1.4px 1.4px at 60% 30%, #ffe9b0, transparent), radial-gradient(1px 1px at 85% 70%, #fff, transparent); background-size: 300px 300px; opacity: .6; animation: evTw 3s ease-in-out infinite alternate; }
-.ev-promo-card:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px #f3c766, 0 0 80px -4px rgba(243, 199, 102, .6), 0 36px 90px -30px rgba(0, 0, 0, .9); }
+.ev-promo-card:hover { box-shadow: 0 0 0 1px #f3c766, 0 0 80px -4px rgba(243, 199, 102, .6), 0 36px 90px -30px rgba(0, 0, 0, .9); }
 .ev-promo-copy h2 { font-size: clamp(2.2rem, 4.8vw, 3.8rem); line-height: 1.04; margin: 18px 0 12px; color: #fff; }
 .ev-promo-copy p { color: #d0d4f0; font-size: 1.08rem; line-height: 1.55; margin: 0 0 24px; max-width: 560px; }
 .ev-promo-act { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .ev-promo-act small { color: #e9d9a6; font-size: .9rem; }
 .ev-promo-art { position: relative; height: 290px; }
-.ev-promo-art img { position: absolute; width: 46%; aspect-ratio: 1.05; object-fit: cover; border-radius: 18px; box-shadow: 0 0 0 1px rgba(243, 199, 102, .6), 0 0 30px -6px rgba(243, 199, 102, .55), 0 20px 40px -14px rgba(0, 0, 0, .8); animation: evBob 6s ease-in-out infinite; will-change: translate; }
+.ev-promo-art img { position: absolute; width: 46%; aspect-ratio: 1.05; object-fit: cover; border-radius: 18px; box-shadow: 0 0 0 1px rgba(243, 199, 102, .6), 0 0 30px -6px rgba(243, 199, 102, .55), 0 20px 40px -14px rgba(0, 0, 0, .8); }
 .ev-promo-art .p0 { left: 26%; top: 18%; width: 50%; z-index: 3; }
 .ev-promo-art .p1 { left: 0; top: 0; rotate: -9deg; animation-delay: -1.5s; }
 .ev-promo-art .p2 { right: 0; top: 2%; rotate: 8deg; animation-delay: -3s; }

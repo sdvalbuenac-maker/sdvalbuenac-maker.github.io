@@ -30,6 +30,10 @@ body{min-height:100vh;background:var(--cream)}
 .vbig.g{color:var(--pink-dd)}.vbig.b{color:var(--blue-dd)}
 .center{margin:auto;text-align:center}
 .err{text-align:center;padding:80px 24px;font-size:16px;color:var(--ink-s)}
+.ownerbar{position:relative;z-index:5;margin:12px 14px 0;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.92);color:var(--ink);font-size:14px;text-align:center;box-shadow:0 10px 30px -16px rgba(120,80,120,.5)}
+.ownerbar b{display:block;font-size:15px;margin-bottom:4px}.ownerbar small{display:block;color:var(--ink-s);margin-bottom:8px}
+.ownerbar a{display:inline-block;margin:3px;padding:9px 14px;border-radius:12px;font-weight:700;text-decoration:none;background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#5b4413}
+.ownerbar a.alt{background:#F6EEF7;color:var(--ink)}
 #game .langs{position:absolute;top:14px;right:14px;z-index:3}
 </style>
 <!--VRF-STATS--><script data-goatcounter="https://vrfgames.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!--/VRF-STATS-->
@@ -38,6 +42,7 @@ body{min-height:100vh;background:var(--cream)}
 <div class="sky" id="sky" style="position:fixed"></div>
 <div class="wrap">
   <div class="minitop"><div class="langs"><button data-l="es">ES</button><button data-l="pt">PT</button><button data-l="en">EN</button></div></div>
+  <div class="ownerbar hidden" id="ownerBar"><b data-t="ownerBar"></b><small data-t="ownerNote"></small><a id="oPanel" data-t="ownerPanel"></a><a id="oRoom" class="alt" target="_blank" rel="noopener" data-t="ownerRoom"></a></div>
   <div class="err" id="loading" data-t="loading">Cargando…</div>
   <div class="err hidden" id="nf" data-t="notFound"></div>
 
@@ -123,7 +128,7 @@ body{min-height:100vh;background:var(--cream)}
 <script src="../js/i18n.js"></script>
 <script src="../js/fx.js"></script>
 <script type="module">
-import {db, doc, setDoc, updateDoc, onSnapshot, collection, serverTimestamp, ensureGuest, eventId, FREE_LIMIT} from '../js/fb.js';
+import {db, doc, setDoc, updateDoc, onSnapshot, collection, serverTimestamp, ensureGuest, eventId, roomUrl, FREE_LIMIT} from '../js/fb.js';
 
 const $ = id => document.getElementById(id);
 decorate('sky', {clouds: 3, balloons: 4, sparks: 10, scale: .8});
@@ -143,6 +148,7 @@ const relang = i18nInit(() => { renderInv(); renderGame(true); });
     const first = !ev; ev = s.data(); $('inv').classList.remove('hidden');
     if (first && ev.lang && !localStorage.getItem('vrf_lang')) { L = ev.lang; relang(); }
     renderInv();
+    if (!me.isAnonymous && me.uid === ev.ownerUid) { $('ownerBar').classList.remove('hidden'); $('oPanel').href = '../panel/?e=' + ID; $('oRoom').href = roomUrl(ID, 'reveal'); }
   }, () => { $('loading').classList.add('hidden'); $('nf').classList.remove('hidden'); });
   onSnapshot(doc(db, 'events', ID, 'guests', me.uid), s => { mine = s.exists() ? s.data() : {}; renderRsvpState(); renderGame(); });
   onSnapshot(collection(db, 'events', ID, 'guests'), s => { guests = s.docs.map(d => ({uid: d.id, ...d.data()})); renderGame(); });

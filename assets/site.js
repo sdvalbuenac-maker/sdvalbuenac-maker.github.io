@@ -163,10 +163,26 @@
     if (glow) addEventListener('mousemove', function (e) { glow.style.display = 'block'; glow.style.opacity = 1; glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; });
   }
 
+  /* ---------- Videos: se descargan solo cuando están por verse ---------- */
+  var vids = document.querySelectorAll('video[data-src]');
+  if (vids.length) {
+    var vio = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var v = e.target;
+        if (e.isIntersecting) { if (!v.src) { v.src = v.dataset.src; v.preload = 'auto'; } var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else if (v.src) v.pause(); });
+    }, { rootMargin: '200px' }) : null;
+    vids.forEach(function (v) { vio ? vio.observe(v) : (v.src = v.dataset.src, v.autoplay = true); });
+  }
+
   /* ---------- Texto que se escribe solo ---------- */
   var ty = document.querySelector('.typed');
   if (ty) {
     var words = JSON.parse(ty.dataset.words || '[]'), wi = 0, ci = 0, del = false;
+    /* reserva el ancho de la palabra más larga: el título no salta al escribir/borrar */
+    var fit = function () { var keep = ty.textContent, mx = 0; ty.style.minWidth = '';
+      words.forEach(function (w) { ty.textContent = w; mx = Math.max(mx, ty.getBoundingClientRect().width); });
+      ty.textContent = keep; ty.style.minWidth = Math.ceil(mx) + 'px'; };
+    fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     (function tick() {
       var w = words[wi] || ''; ci += del ? -1 : 1; ty.textContent = w.slice(0, ci);
       var d = del ? 45 : 90;

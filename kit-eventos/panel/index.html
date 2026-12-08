@@ -48,11 +48,19 @@ label.l{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
 .hidden{display:none!important}
 .sec-pill{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
 @media(max-width:560px){.row2{grid-template-columns:1fr}.dqr{float:none;margin:0 auto 10px}}
-.types{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:4px}
+.types{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:4px}
 .types button{padding:12px 4px 10px;border-radius:18px;background:#FCF8F5;box-shadow:0 0 0 2px #F1E4EA inset;font-weight:600;font-size:12.5px;transition:.2s}
 .types button span{display:block;font-size:28px;margin-bottom:4px}
 .types button.sel{background:linear-gradient(160deg,#FFF6E3,#FDEFF5);box-shadow:0 0 0 3px var(--gold);transform:translateY(-2px)}
-@media(max-width:560px){.types{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.types{grid-template-columns:repeat(4,1fr)}}
+.qe .kb.bingo{color:#D2691E}
+.stgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.stgrid div{background:#FCF8F5;border-radius:14px;padding:10px 12px}.stgrid small{display:block;font-size:12px;color:var(--ink-s)}.stgrid b{font-size:14.5px}
+@media(max-width:560px){.stgrid{grid-template-columns:1fr}}
+.gl2{margin-top:12px}.gl2 .gr{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid #F1E4EA;font-size:14.5px}.gl2 .gr em{margin-left:auto;font-style:normal;font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px;background:#F6EEF7}.gl2 .gr small{color:var(--ink-s);font-size:12px}
+.gl2 .gr .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none}
+.stats .st-x b{color:#8C7C94}
+.inapp{margin:14px auto 0;max-width:420px;padding:12px 14px;border-radius:14px;background:#FFF5DF;color:#8A6A1C;font-size:14px;text-align:left}.inapp button{margin-top:8px;padding:8px 14px;border-radius:12px;background:#fff;font-weight:600}
+.revg{margin:6px 0 0 18px;font-size:14.5px;line-height:1.8}
 .qe{border-radius:18px;background:#FCF8F5;padding:14px;margin-top:10px;box-shadow:0 0 0 1px #F1E4EA inset}
 .qe.lock{opacity:.6}
 .qe .qh{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
@@ -96,6 +104,8 @@ label.l{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
     <p class="s" data-t="pLoginS"></p>
     <button class="gbtn" id="gLogin"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-t="pGoogle">Entrar con Google</span></button>
     <p class="msg" id="loginErr"></p>
+    <button class="ghost hidden" id="loginRetry" data-t="loginRetry" style="margin-top:8px">Intentar de nuevo</button>
+    <div class="inapp hidden" id="inApp"><span data-t="inApp"></span><br><button id="inAppCopy" data-t="inAppCopy">Copiar enlace</button></div>
   </div>
 
   <!-- mis eventos -->
@@ -113,7 +123,9 @@ label.l{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
       <button data-ty="baby"><span>🧸</span><i data-t="tyBaby"></i></button>
       <button data-ty="boda"><span>💍</span><i data-t="tyBoda"></i></button>
       <button data-ty="cumple"><span>🎂</span><i data-t="tyCumple"></i></button>
+      <button data-ty="infantil"><span>🎈</span><i data-t="tyInfantil"></i></button>
       <button data-ty="empresa"><span>🏆</span><i data-t="tyEmpresa"></i></button>
+      <button data-ty="concierto"><span>🎤</span><i data-t="tyConcierto"></i></button>
     </div>
     <label class="l" id="lNames" data-t="fNames"></label><input class="field" id="fNames" maxlength="40">
     <div class="row2">
@@ -126,7 +138,7 @@ label.l{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
       <div class="secret"><button class="g" data-r="g" data-t="girl">Niña</button><button class="b" data-r="b" data-t="boy">Niño</button></div>
       <p class="msg" data-t="fSecretS"></p>
     </div>
-    <div id="teamsBox" class="hidden"><label class="l" data-t="fTeams"></label><input class="field" id="fTeams" maxlength="120" data-ph="fTeamsPh"></div>
+    <div id="teamsBox" class="hidden"><label class="l" id="lTeams"></label><input class="field" id="fTeams" maxlength="120"></div>
     <label class="l" data-t="planH">Elige tu versión</label>
     <div class="plans2"><button data-p="free"><em>R$ 0</em><b data-t="planFree">Gratis</b><small data-t="planFreeS"></small></button><button class="pro" data-p="pro"><em>R$ 49,90</em><b data-t="planPro">Evento completo</b><small data-t="planProS"></small></button></div>
     <div class="btns"><button class="btn2" id="fCancel" data-t="fCancel">Cancelar</button><button class="big" id="fCreate" disabled data-t="fCreate">Crear evento</button></div>
@@ -153,28 +165,38 @@ label.l{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
       <div class="dqr" id="dQr"></div>
       <h2 style="font-size:19px" data-t="pInvite">Invitación para compartir</h2>
       <div class="linkrow"><input id="dInv" readonly><button id="cInv" data-t="pCopy">Copiar</button></div>
-      <div class="linkrow"><a class="wa" id="dWa" target="_blank" rel="noopener" data-t="pWhats">Enviar por WhatsApp</a></div>
+      <div class="linkrow"><a class="wa" id="dWa" target="_blank" rel="noopener" data-t="pWhats">Enviar por WhatsApp</a><a id="dView" target="_blank" rel="noopener" data-t="pViewInv">Ver la invitación</a></div>
       <h2 style="font-size:19px;margin-top:18px;clear:both" data-t="pRoom">Sala en vivo</h2>
       <div class="linkrow"><input id="dRoom" readonly><button id="cRoom" data-t="pCopy">Copiar</button><a id="oRoom" target="_blank" data-t="pOpenRoom">Abrir la sala</a></div>
     </div>
+    <div class="box">
+      <h2 style="font-size:19px" data-t="pState">Estado</h2>
+      <div class="stgrid"><div><small data-t="stDate"></small><b id="sDate"></b></div><div><small data-t="stPlan"></small><b id="sPlan"></b></div><div><small data-t="stRoom"></small><b id="sRoom"></b></div></div>
+    </div>
+    <div class="box hidden" id="dRevGames">
+      <h2 style="font-size:19px" data-t="revGamesH"></h2>
+      <ul class="revg"><li data-t="revGames1"></li><li data-t="revGames2"></li><li data-t="revGames3"></li></ul>
+    </div>
     <div class="box hidden" id="dGames">
-      <h2 style="font-size:19px" data-t="gamesH">Juegos del evento</h2>
+      <h2 style="font-size:19px" id="gamesHead">Juegos del evento</h2>
       <p class="s" data-t="gamesS"></p>
       <p class="s"><a href="../guia/juegos/" target="_blank" data-t="gGuide" style="color:inherit;font-weight:700"></a></p>
       <div id="qList"></div>
-      <div class="addq"><span data-t="qAdd"></span><button data-k="trivia" data-t="kTrivia"></button><button data-k="poll" data-t="kPoll"></button><button data-k="guess" data-t="kGuess"></button><button data-k="tap" data-t="kTap"></button><button data-k="wall" data-t="kWall"></button></div>
+      <div class="addq"><span data-t="qAdd"></span><button data-k="trivia" data-t="kTrivia"></button><button data-k="poll" data-t="kPoll"></button><button data-k="guess" data-t="kGuess"></button><button data-k="bingo" data-t="kBingo"></button><button data-k="tap" data-t="kTap"></button><button data-k="wall" data-t="kWall"></button></div>
       <div class="freenote hidden" id="freeNote"></div>
       <button class="big" id="qSave" data-t="qSave">Guardar juegos</button>
       <p class="msg" id="qMsg"></p>
     </div>
     <div class="box">
-      <h2 style="font-size:19px" data-t="pRsvps">Confirmaciones</h2>
+      <h2 style="font-size:19px" data-t="pGuestsH">Lista de invitados</h2>
+      <p class="s" data-t="pGuestsS" style="margin:0"></p>
       <div class="stats" style="margin-top:10px">
         <div class="st-y"><b id="cY">0</b><small data-t="yes">Voy</small></div>
         <div class="st-n"><b id="cN">0</b><small data-t="no">No voy</small></div>
         <div class="st-m"><b id="cM">0</b><small data-t="maybe">Tal vez</small></div>
+        <div class="st-x"><b id="cX">0</b><small data-t="pNoResp">Sin responder</small></div>
       </div>
-      <div class="list" id="rlist"></div>
+      <div class="gl2" id="rlist"></div>
     </div>
   </div>
 </main>
@@ -186,7 +208,7 @@ label.l{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
 <script src="../js/fx.js"></script>
 <script type="module">
 import {auth, db, doc, getDoc, setDoc, onSnapshot, collection, query, where, getDocs, serverTimestamp, writeBatch, signOut,
-  googleLogin, onUser, newEventId, inviteUrl, roomUrl, PAY_API} from '../js/fb.js';
+  googleLogin, loginReturn, loginError, inAppBrowser, onUser, newEventId, inviteUrl, roomUrl, PAY_API} from '../js/fb.js';
 
 const $ = id => document.getElementById(id);
 decorate('sky', {clouds: 4, balloons: 5, sparks: 10});
@@ -210,8 +232,15 @@ onUser(async u => {
   const q = new URLSearchParams(location.search);
   if (q.get('e')) openEvent(q.get('e')); else if (q.get('plan') || q.get('type')) { await loadList(); $('bNew').click(); } else loadList();
 });
-$('gLogin').onclick = async () => { $('loginErr').textContent = '';
-  try { await googleLogin(); } catch (e) { $('loginErr').textContent = e.code === 'auth/popup-blocked' ? 'Popup bloqueado: permite ventanas emergentes.' : (e.message || e); } };
+/* inicio de sesión: en el celular va y vuelve en la misma pestaña; si algo falla, mensaje claro y reintento */
+if (sessionStorage.getItem('vrf_login')) $('vLoading').querySelector('p').textContent = t('loginWait');
+const showLoginErr = e => { if (auth.currentUser && !auth.currentUser.isAnonymous) return;   // la sesión sí se abrió: seguir donde estaba
+  const m = loginError(e); $('loginErr').textContent = m || ''; $('loginRetry').classList.toggle('hidden', !m); if (m) show('vLogin'); };
+loginReturn().then(e => { if (e) showLoginErr(e); });
+if (inAppBrowser()) $('inApp').classList.remove('hidden');
+$('inAppCopy').onclick = () => navigator.clipboard.writeText(location.href).then(() => $('inAppCopy').textContent = t('inAppCopied')).catch(() => prompt('', location.href));
+$('gLogin').onclick = $('loginRetry').onclick = async () => { $('loginErr').textContent = ''; $('loginRetry').classList.add('hidden');
+  try { await googleLogin(); } catch (e) { showLoginErr(e); } };
 $('logout').onclick = () => { stopAll(); cur = null; signOut(auth); };
 
 /* ---------- lista ---------- */
@@ -240,7 +269,8 @@ let evType = TYPES.includes(new URLSearchParams(location.search).get('type')) ? 
 function setType(ty) {
   evType = ty; const party = isParty(ty);
   document.querySelectorAll('#types button').forEach(b => b.classList.toggle('sel', b.dataset.ty === ty));
-  $('secBox').classList.toggle('hidden', party); $('teamsBox').classList.toggle('hidden', ty !== 'empresa');
+  $('secBox').classList.toggle('hidden', party); $('teamsBox').classList.toggle('hidden', !GROUP_TYPES.includes(ty));
+  $('lTeams').textContent = t(ty === 'boda' ? 'fMesas' : 'fTeams'); $('fTeams').placeholder = t(ty === 'boda' ? 'fMesasPh' : 'fTeamsPh');
   $('lNames').textContent = party ? evText(ty, 'honor') : t('fNames'); $('fNames').placeholder = party ? evText(ty, 'honorPh') : '';
   $('fHead').textContent = party ? t('fHParty') + ' · ' + evText(ty, 'name') : t('fH'); check();
 }
@@ -254,7 +284,7 @@ $('fCreate').onclick = async () => {
   try {
     const id = newEventId();
     const party = isParty(evType);
-    const teams = evType === 'empresa' ? $('fTeams').value.split(',').map(x => x.trim().slice(0, 30)).filter(Boolean).slice(0, 8) : [];
+    const teams = GROUP_TYPES.includes(evType) ? $('fTeams').value.split(',').map(x => x.trim().slice(0, 30)).filter(Boolean).slice(0, 8) : [];
     await setDoc(doc(db, 'events', id), {ownerUid: me.uid, type: evType, names: $('fNames').value.trim(),
       date: `${$('fDate').value}T${$('fTime').value || '16:00'}`, place: $('fPlace').value.trim(), lang: L, paid: false, createdAt: serverTimestamp(), ...(teams.length ? {teams} : {})});
     const b = writeBatch(db);
@@ -273,10 +303,22 @@ $('fCreate').onclick = async () => {
 };
 
 /* ---------- detalle ---------- */
-let ev = null, sec = null, guests = [];
+let ev = null, sec = null, guests = [], liveSt = null;
+function renderState() {
+  if (!ev) return;
+  $('sDate').textContent = fmtWhen(ev.date) || '—';
+  $('sPlan').textContent = t(ev.paid ? 'pPaidB' : 'pFreeB');
+  const st = liveSt && liveSt.stage;
+  $('sRoom').textContent = !st ? t('stNotYet') : st === 'lobby' ? t('stLobby') : (st === 'podium' || st === 'done') ? t('stDone') : t('stPlaying');
+}
 async function openEvent(id) {
   stopAll(); cur = id; ev = null; sec = null; games = null; dirty = false; shownUrls = ''; history.replaceState(null, '', `?e=${id}`); show('vDetail');
   const ps = new URLSearchParams(location.search); const back = new URLSearchParams(window.__ret || '');
+  /* solo el dueño ve el panel de su evento */
+  try { const s0 = await getDoc(doc(db, 'events', id));
+    if (!s0.exists() || s0.data().ownerUid !== me.uid) { await loadList(); $('evList').insertAdjacentHTML('afterbegin', `<p class="freenote">${esc(t(s0.exists() ? 'pNotYours' : 'notFound'))}</p>`); return; }
+  } catch (e) { await loadList(); return; }
+  unsub.push(onSnapshot(doc(db, 'events', id, 'live', 'state'), s => { liveSt = s.data() || null; renderState(); }));
   unsub.push(onSnapshot(doc(db, 'events', id), s => {
     if (!s.exists()) { loadList(); return; }
     const was = ev && ev.paid; ev = s.data(); renderDetail();
@@ -284,7 +326,7 @@ async function openEvent(id) {
   }));
   try { sec = (await getDoc(doc(db, 'events', id, 'private', 'secret'))).data(); } catch (e) { sec = null; }
   unsub.push(onSnapshot(doc(db, 'events', id, 'private', 'games'), s => { if (s.exists() && !dirty) { games = s.data().qs || []; renderGames(); } }));
-  unsub.push(onSnapshot(collection(db, 'events', id, 'guests'), s => { guests = s.docs.map(d => d.data()); renderRsvp(); }));
+  unsub.push(onSnapshot(collection(db, 'events', id, 'guests'), s => { guests = s.docs.map(d => ({uid: d.id, ...d.data()})).filter(g => g.name); renderRsvp(); }));
 
   renderDetail();
 }
@@ -299,16 +341,20 @@ function renderDetail() {
   $('payList').innerHTML = (party ? ['pPaid1', 'pPaid2', 'pPaid3', 'pPaid4', 'lPaid5'] : ['lPaid1', 'lPaid2', 'lPaid3', 'lPaid4', 'lPaid5']).map(k => `<li>${esc(t(k))}</li>`).join('');
   $('dPay').classList.toggle('hidden', !!ev.paid); $('dPaidOk').classList.toggle('hidden', !ev.paid);
   const inv = inviteUrl(cur, ev.type), rm = roomUrl(cur, ev.type);
-  if (shownUrls !== inv) { shownUrls = inv; $('dInv').value = inv; $('dRoom').value = rm; $('oRoom').href = rm; $('dQr').innerHTML = vrfQR.svg(inv, {color: '#5A4A63', margin: 1}); }
-  $('dWa').href = 'https://wa.me/?text=' + encodeURIComponent(t('waText', {u: inv}));
-  $('dGames').classList.toggle('hidden', !party);
+  if (shownUrls !== inv) { shownUrls = inv; $('dInv').value = inv; $('dRoom').value = rm; $('oRoom').href = rm; $('dView').href = inv; $('dQr').innerHTML = vrfQR.svg(inv, {color: '#5A4A63', margin: 1}); }
+  $('dWa').href = 'https://wa.me/?text=' + encodeURIComponent(waMessage(ev, inv, fmtWhen(ev.date)));
+  $('dGames').classList.toggle('hidden', !party); $('dRevGames').classList.toggle('hidden', party);
+  $('gamesHead').textContent = party ? t('gamesHT', {e: EV[ev.type].icon + ' ' + evText(ev.type, 'name')}) : '';
+  document.querySelectorAll('.addq button').forEach(b => b.classList.toggle('hidden', party && !(KINDS_BY_TYPE[ev.type] || []).includes(b.dataset.k)));
+  renderState();
   if (window.__waitingPay && !ev.paid) $('payMsg').textContent = t('pPayWait');
   renderGames();
 }
 
 /* ---------- editor de juegos ---------- */
 let games = null, dirty = false;
-const KB = {trivia: 'kTrivia', poll: 'kPoll', guess: 'kGuess', tap: 'kTap', wall: 'kWall'};
+const KB = {trivia: 'kTrivia', poll: 'kPoll', guess: 'kGuess', bingo: 'kBingo', tap: 'kTap', wall: 'kWall'};
+const words = s => String(s || '').split(/[\n,;]+/).map(x => x.trim().slice(0, 40)).filter(Boolean).slice(0, 30);
 function renderGames() {
   if (!ev || !isParty(ev.type) || !games) return;
   const paid = !!ev.paid; let n = 0;
@@ -319,6 +365,8 @@ function renderGames() {
     if (q.k === 'trivia' || q.k === 'poll') {
       body = `<textarea data-f="q" placeholder="${esc(t('qText'))}">${esc(q.q)}</textarea>` + (q.o || []).map((o, j) => `<div class="op"><input data-o="${j}" value="${esc(o)}" placeholder="${esc(t('qOpt', {n: j + 1}))}">${q.k === 'trivia' ? `<label><input type="radio" name="r${i}" data-r="${j}" ${q.a === j ? 'checked' : ''} style="width:auto"> ${esc(t('qRight'))}</label>` : ''}${q.o.length > 2 ? `<button class="x" data-x="${j}">✕</button>` : ''}</div>`).join('')
         + (q.o.length < 4 ? `<button class="addop" data-a="addop">+ ${esc(t('qOpt', {n: q.o.length + 1}))}</button>` : '');
+    } else if (q.k === 'bingo') {
+      body = `<textarea data-f="q" placeholder="${esc(t('qText'))}">${esc(q.q)}</textarea><p class="d" style="margin:8px 0 4px">${esc(t('qWords'))}</p><textarea data-w="1" style="min-height:90px">${esc((q.o || []).join(', '))}</textarea><p class="d" style="margin-top:6px">${esc(t('qBingoD'))}</p>`;
     } else if (q.k === 'guess') {
       body = `<textarea data-f="q" placeholder="${esc(t('qText'))}">${esc(q.q)}</textarea><div class="row2" style="margin-top:6px"><input data-f="a" type="number" step="any" value="${q.a ?? ''}" placeholder="${esc(t('qAns'))}"><input data-f="unit" value="${esc(q.unit || '')}" placeholder="${esc(t('qUnit'))}"></div><p class="d" style="margin-top:6px">${esc(t('qGuessD'))}</p>`;
     } else body = `<p class="d">${esc(q.k === 'tap' ? evText(ev.type, 'tap') + ' — ' + t('qTapD') : evText(ev.type, 'wall') + ' — ' + t('qWallD'))}</p>`;
@@ -329,6 +377,7 @@ function renderGames() {
     const i = +el.dataset.i, q = games[i], touch = () => { dirty = true; delete q.e; $('qMsg').textContent = ''; };
     el.querySelectorAll('[data-f]').forEach(inp => inp.oninput = () => { touch(); const f = inp.dataset.f; q[f] = f === 'a' ? (inp.value === '' ? null : +inp.value) : inp.value; });
     el.querySelectorAll('[data-o]').forEach(inp => inp.oninput = () => { touch(); q.o[+inp.dataset.o] = inp.value; });
+    el.querySelectorAll('[data-w]').forEach(inp => inp.oninput = () => { touch(); q.o = words(inp.value); });
     el.querySelectorAll('[data-r]').forEach(inp => inp.onchange = () => { touch(); q.a = +inp.dataset.r; });
     el.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { touch(); const j = +b.dataset.x; q.o.splice(j, 1); if (q.a === j) q.a = 0; else if (q.a > j) q.a--; renderGames(); });
     el.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { dirty = true; const a = b.dataset.a;
@@ -340,9 +389,12 @@ function renderGames() {
   });
 }
 document.querySelectorAll('.addq button').forEach(b => b.onclick = () => { if (!games) return; dirty = true; const k = b.dataset.k;
-  games.push(k === 'trivia' ? {k, q: '', o: ['', '', '', ''], a: 0} : k === 'poll' ? {k, q: '', o: ['', ''], a: null} : k === 'guess' ? {k, q: '', o: null, a: null, unit: ''} : {k, q: '', o: null, a: null});
+  const tb = (template(ev.type, L) || []).find(x => x.k === 'bingo');
+  games.push(k === 'trivia' ? {k, q: '', o: ['', '', '', ''], a: 0} : k === 'poll' ? {k, q: '', o: ['', ''], a: null} : k === 'guess' ? {k, q: '', o: null, a: null, unit: ''}
+    : k === 'bingo' ? {k, q: tb ? tb.q : '', o: tb ? tb.o : [], a: null} : {k, q: '', o: null, a: null});
   renderGames(); const last = $('qList').lastElementChild; last && last.scrollIntoView({behavior: 'smooth', block: 'center'}); blip(700); });
 $('qSave').onclick = async () => {
+  if (games.some(q => q.k === 'bingo' && (q.o || []).filter(x => String(x).trim()).length < 9)) { $('qMsg').textContent = t('qWords'); return; }
   const clean = games.filter(q => q.k === 'tap' || q.k === 'wall' || (q.q || '').trim()).map(q => {
     const o = {k: q.k, q: (q.q || '').trim().slice(0, 160), o: q.o ? q.o.map(x => String(x).trim().slice(0, 60)).filter(Boolean) : null, a: q.a ?? null};
     if (q.unit) o.unit = String(q.unit).slice(0, 12); if (q.e) o.e = 1;
@@ -354,10 +406,12 @@ $('qSave').onclick = async () => {
   $('qSave').disabled = false;
 };
 function renderRsvp() {
-  const c = {y: 0, n: 0, m: 0}; guests.forEach(g => { if (c[g.rsvp] !== undefined) c[g.rsvp]++; });
-  $('cY').textContent = c.y; $('cN').textContent = c.n; $('cM').textContent = c.m;
-  const lab = {y: ['yes', '#3D8A5C'], n: ['no', '#B4566E'], m: ['maybe', '#A7832D']};
-  $('rlist').innerHTML = guests.filter(g => g.rsvp).map(g => `<div><span class="av" style="background:${avColor(g.name)}">${esc(g.name[0].toUpperCase())}</span>${esc(g.name)}<em style="color:${lab[g.rsvp][1]}">${t(lab[g.rsvp][0])}</em></div>`).join('');
+  const c = {y: 0, n: 0, m: 0, x: 0}; guests.forEach(g => { c[c[g.rsvp] !== undefined && g.rsvp ? g.rsvp : 'x']++; });
+  $('cY').textContent = c.y; $('cN').textContent = c.n; $('cM').textContent = c.m; $('cX').textContent = c.x;
+  const lab = {y: ['yes', '#3D8A5C'], n: ['no', '#B4566E'], m: ['maybe', '#A7832D'], x: ['pNoResp', '#8C7C94']}, ord = {y: 0, m: 1, x: 2, n: 3};
+  const list = guests.map(g => ({...g, r: lab[g.rsvp] && g.rsvp ? g.rsvp : 'x'})).sort((a, b) => ord[a.r] - ord[b.r] || a.name.localeCompare(b.name));
+  $('rlist').innerHTML = list.length ? list.map(g => `<div class="gr"><span class="av" style="background:${avColor(g.name)}">${esc(g.name[0].toUpperCase())}</span><span>${esc(g.name)}${g.team ? ` <small>· ${esc(g.team)}</small>` : ''}${g.inRoom ? ` <small>· ${esc(t('pInRoom'))}</small>` : ''}</span><em style="color:${lab[g.r][1]}">${esc(t(lab[g.r][0]))}</em></div>`).join('')
+    : `<p class="msg">${esc(t('pNoGuests'))}</p>`;
 }
 const copy = (inp, btn) => { navigator.clipboard.writeText($(inp).value).then(() => { $(btn).textContent = t('pCopied'); setTimeout(() => $(btn).textContent = t('pCopy'), 1600); }); };
 $('cInv').onclick = () => copy('dInv', 'cInv'); $('cRoom').onclick = () => copy('dRoom', 'cRoom');

@@ -20,6 +20,10 @@ body{min-height:100vh}
 .live .gh{font-size:22px;margin:0 0 10px}
 .center{margin:auto;text-align:center}
 .err{text-align:center;padding:80px 24px;font-size:16px;color:var(--ink-s)}
+.ownerbar{position:relative;z-index:5;margin:12px 14px 0;padding:12px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:14px;text-align:center}
+.ownerbar b{display:block;font-size:15px;margin-bottom:4px}.ownerbar small{display:block;color:var(--ink-s);margin-bottom:8px}
+.ownerbar a{display:inline-block;margin:3px;padding:9px 14px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--ac1);color:var(--btnink)}
+.ownerbar a.alt{background:transparent;color:var(--ink);box-shadow:0 0 0 1px var(--line) inset}
 </style>
 <!--VRF-STATS--><script data-goatcounter="https://vrfgames.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!--/VRF-STATS-->
 </head>
@@ -27,6 +31,7 @@ body{min-height:100vh}
 <div class="psky" id="psky" style="position:fixed"></div>
 <div class="wrap">
   <div class="minitop"><div class="langs"><button data-l="es">ES</button><button data-l="pt">PT</button><button data-l="en">EN</button></div></div>
+  <div class="ownerbar hidden" id="ownerBar"><b data-t="ownerBar"></b><small data-t="ownerNote"></small><a id="oPanel" data-t="ownerPanel"></a><a id="oRoom" class="alt" target="_blank" rel="noopener" data-t="ownerRoom"></a></div>
   <div class="err" id="loading" data-t="loading">Cargando…</div>
   <div class="err hidden" id="nf" data-t="notFound"></div>
 
@@ -79,6 +84,7 @@ body{min-height:100vh}
     <div class="tbar"><i id="qBar"></i></div>
     <div class="gq" id="qText"></div>
     <div class="ans" id="qAns"></div>
+    <div id="qBingo" class="hidden"><div class="bgo-card" id="bCard"></div><button class="big" id="bBingo" disabled data-t="gBingo"></button><div class="gs" data-t="gBingoS" style="margin-top:8px"></div></div>
     <div id="qGuess" class="hidden"><input class="field" id="gGuess" type="number" inputmode="decimal" step="any" data-ph="gGuessPh" style="font-size:24px;text-align:center"><button class="big" id="gGuessBtn" data-t="gSendA"></button></div>
   </div>
   <div class="gstep" id="g-sent"><div class="center"><div class="bigicon">✨</div><div class="gh" id="sentH"></div><div class="gs" data-t="gWaitRes"></div></div></div>
@@ -105,7 +111,7 @@ body{min-height:100vh}
 <script src="../js/games.js"></script>
 <script src="../js/fx.js"></script>
 <script type="module">
-import {db, doc, setDoc, updateDoc, onSnapshot, collection, query, where, serverTimestamp, getCountFromServer, ensureGuest, eventId, inviteUrl, FREE_LIMIT} from '../js/fb.js';
+import {db, doc, setDoc, updateDoc, onSnapshot, collection, query, where, serverTimestamp, getCountFromServer, ensureGuest, eventId, inviteUrl, roomUrl, FREE_LIMIT} from '../js/fb.js';
 
 const $ = id => document.getElementById(id);
 const ID = eventId();
@@ -126,6 +132,8 @@ const ms = ts => ts && ts.toMillis ? ts.toMillis() : (typeof ts === 'number' ? t
     $('inv').classList.remove('hidden');
     if (first && ev.lang && !localStorage.getItem('vrf_lang')) { L = ev.lang; relang(); }
     document.body.className = 'party th-' + EV[ev.type].theme; sky(); renderInv(); renderGame(true);
+    /* el organizador que abre su propia invitación: camino visible de vuelta a su panel */
+    if (!me.isAnonymous && me.uid === ev.ownerUid) { $('ownerBar').classList.remove('hidden'); $('oPanel').href = '../panel/?e=' + ID; $('oRoom').href = roomUrl(ID, ev.type); }
   }, () => { $('loading').classList.add('hidden'); $('nf').classList.remove('hidden'); });
   onSnapshot(doc(db, 'events', ID, 'guests', me.uid), s => { mine = s.exists() ? s.data() : {}; renderRsvp(); renderGame(); });
   onSnapshot(doc(db, 'events', ID, 'live', 'state'), s => { live = s.exists() ? s.data({serverTimestamps: 'estimate'}) : null; onLive(); });
@@ -138,7 +146,7 @@ function sky() {
   if (skyDone === ev.type) return; skyDone = ev.type;
   ['psky', 'psky2'].forEach(id => { const s = $(id); s.innerHTML = '';
     for (let i = 0; i < 26; i++) { const d = document.createElement('i'); d.className = 'st'; d.style.left = Math.random() * 100 + '%'; d.style.top = Math.random() * 100 + '%'; d.style.animationDelay = -Math.random() * 3 + 's'; s.appendChild(d); }
-    const fl = {baby: ['🎈', '🍼', '🧸'], boda: ['🤍', '✨', '🕊️'], cumple: ['🎈', '🎉', '⭐'], empresa: ['✨', '⭐', '🏆']}[ev.type];
+    const fl = (EV[ev.type] || EV.cumple).fl;
     for (let i = 0; i < 4; i++) { const d = document.createElement('div'); d.className = 'fl'; d.textContent = fl[i % 3]; d.style.left = (8 + i * 24) + '%'; d.style.animationDuration = (16 + i * 4) + 's'; d.style.animationDelay = -i * 5 + 's'; s.appendChild(d); } });
 }
 
@@ -153,7 +161,7 @@ function renderInv() {
   $('where').textContent = ev.place || '';
   const d = new Date(ev.date);
   if (!isNaN(d)) { const s = new Intl.DateTimeFormat(t('dateFmt'), {weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'}).format(d); $('when').textContent = s.charAt(0).toUpperCase() + s.slice(1); }
-  const tm = ev.teams || []; $('teamBox').classList.toggle('hidden', !tm.length);
+  const tm = ev.teams || []; $('teamBox').classList.toggle('hidden', !tm.length); $('teamBox').querySelector('.gs').textContent = t(ty === 'boda' ? 'gMesa' : 'gTeam');
   $('teams').innerHTML = tm.map(x => `<button data-t2="${esc(x)}" class="${x === team ? 'sel' : ''}">${esc(x)}</button>`).join('');
   document.querySelectorAll('#teams button').forEach(b => b.onclick = () => { team = b.dataset.t2; document.querySelectorAll('#teams button').forEach(x => x.classList.toggle('sel', x === b)); joinCheck(); blip(700); });
   tick();
@@ -203,6 +211,7 @@ async function answer(v) {
   catch (e) { pendingKey = ''; renderGame(); }
 }
 let pendingKey = '';
+$('bBingo').onclick = () => { if (!$('bBingo').disabled) answer(1); };
 $('gGuessBtn').onclick = () => { const v = parseFloat(String($('gGuess').value).replace(',', '.')); if (isFinite(v)) answer(v); };
 
 /* toques */
@@ -249,8 +258,15 @@ function renderGame(force) {
   if (st === 'lobby') { $('wSub').textContent = ''; return gstep('wait'); }
   if (st === 'q') {
     const q = live.q || {}; const done = mine.ansQ === live.qKey || pendingKey === live.qKey;
-    if (done) { $('sentH').textContent = t(q.k === 'poll' ? 'gVoted' : 'gSent'); return gstep('sent'); }
+    if (done) { $('sentH').textContent = t(q.k === 'poll' ? 'gVoted' : q.k === 'bingo' ? 'gBingoSent' : 'gSent'); return gstep('sent'); }
     $('qText').textContent = q.q + (q.unit ? ` (${q.unit})` : '');
+    $('qBingo').classList.toggle('hidden', q.k !== 'bingo'); $('qBar').parentElement.classList.toggle('hidden', q.k === 'bingo');
+    if (q.k === 'bingo') { $('qAns').innerHTML = ''; $('qAns').dataset.k = ''; $('qGuess').classList.add('hidden');
+      const card = bingoCard(me.uid, live.qKey, (q.o || []).length), dr = live.drawn || [];
+      $('bCard').innerHTML = card.map(i => `<div class="${dr.includes(i) ? 'on' : ''}">${esc((q.o || [])[i] || '')}</div>`).join('');
+      const ok = bingoHas(card, dr); $('bBingo').disabled = !ok; $('bBingo').classList.toggle('pulse', ok);
+      if (ok && renderGame.buzz !== live.qKey) { renderGame.buzz = live.qKey; if (navigator.vibrate) navigator.vibrate([40, 40, 40]); }
+      return gstep('q'); }
     if (q.k === 'guess') { $('qAns').innerHTML = ''; $('qGuess').classList.remove('hidden'); }
     else { $('qGuess').classList.add('hidden');
       if ($('qAns').dataset.k !== live.qKey || force) { $('qAns').dataset.k = live.qKey;
@@ -266,6 +282,7 @@ function renderGame(force) {
     if (!answered) { icon = '⏰'; h = t('gTimeUp'); }
     else if (q.k === 'trivia') { const ok = mine.ans === live.ans; icon = ok ? '🎉' : '🤍'; h = t(ok ? 'gRight' : 'gWrong'); if (!ok && q.o) s = t('xRight') + ' ' + q.o[live.ans]; }
     else if (q.k === 'poll') { icon = '🗳️'; h = t('gVoted'); }
+    else if (q.k === 'bingo') { icon = gain >= 300 ? '🎉' : '🎱'; h = gain >= 300 ? t('gBingo') : t('gLook'); }
     else { icon = '🎯'; h = live.ans !== null && live.ans !== undefined ? t('xReal') + ': ' + live.ans + (q.unit ? ' ' + q.unit : '') : t('gLook'); }
     $('rIcon').textContent = icon; $('rH').textContent = h; $('rS').textContent = s; $('rPts').textContent = gain ? t('gPts', {n: gain}) : '';
     return gstep('res');

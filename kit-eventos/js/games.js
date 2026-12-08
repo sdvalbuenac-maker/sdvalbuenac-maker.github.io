@@ -5,18 +5,49 @@
      guess  : predicción numérica; gana el más cercano (si el anfitrión pone la respuesta)
      tap    : toques colectivos (globo, piñata, brindis, cohete) — solo evento completo
      wall   : muro de mensajes en la TV — solo evento completo
+     bingo  : cartón 3x3 en cada celular; el anfitrión saca palabras en la TV y gana quien canta ¡Bingo! primero
    {n} en un texto se reemplaza por el nombre de los homenajeados. e:1 = "personalízala". */
 
-const PARTY_TYPES = ['baby', 'boda', 'cumple', 'empresa'];
+const PARTY_TYPES = ['baby', 'boda', 'cumple', 'infantil', 'empresa', 'concierto'];
 const FREE_QS = 5;                                   // preguntas que se juegan en la versión gratis
 const PRO_KINDS = ['tap', 'wall'];
+/* juegos que el anfitrión puede agregar en el panel, según el tipo de evento */
+const KINDS_BY_TYPE = {
+  baby: ['trivia', 'poll', 'guess', 'bingo', 'tap', 'wall'],
+  boda: ['trivia', 'poll', 'guess', 'tap', 'wall'],
+  cumple: ['trivia', 'poll', 'guess', 'tap', 'wall'],
+  infantil: ['trivia', 'poll', 'bingo', 'tap', 'wall'],
+  empresa: ['trivia', 'poll', 'guess', 'tap', 'wall'],
+  concierto: ['poll', 'trivia', 'guess', 'tap', 'wall'],
+};
+/* eventos donde se juega por grupos (equipos en la empresa, mesas en la boda) */
+const GROUP_TYPES = ['empresa', 'boda'];
 
 const EV = {
-  baby: {icon: '🍼', theme: 'baby', tapIcon: '🎈', tapEnd: '💥', confetti: ['#FFC2D6', '#BFE3FF', '#E8D9FF', '#F2DDA0', '#fff']},
-  boda: {icon: '💍', theme: 'boda', tapIcon: '🥂', tapEnd: '🍾', confetti: ['#F3C766', '#FFF1C4', '#FFFFFF', '#E9D7B0', '#C8902E']},
-  cumple: {icon: '🎂', theme: 'cumple', tapIcon: '🪅', tapEnd: '🍬', confetti: ['#FFD56B', '#B98CFF', '#FF7EB6', '#7FD0FF', '#6DFFB0']},
-  empresa: {icon: '🏆', theme: 'empresa', tapIcon: '🚀', tapEnd: '🌟', confetti: ['#F3C766', '#7FB6FF', '#FFFFFF', '#9FE0FF', '#C8902E']},
+  baby: {icon: '🍼', theme: 'baby', tapIcon: '🎈', tapEnd: '💥', fl: ['🎈', '🍼', '🧸'], confetti: ['#FFC2D6', '#BFE3FF', '#E8D9FF', '#F2DDA0', '#fff']},
+  boda: {icon: '💍', theme: 'boda', tapIcon: '🥂', tapEnd: '🍾', fl: ['🤍', '✨', '🕊️'], confetti: ['#F3C766', '#FFF1C4', '#FFFFFF', '#E9D7B0', '#C8902E']},
+  cumple: {icon: '🎂', theme: 'cumple', tapIcon: '🪅', tapEnd: '🍬', fl: ['🎈', '🎉', '⭐'], confetti: ['#FFD56B', '#B98CFF', '#FF7EB6', '#7FD0FF', '#6DFFB0']},
+  infantil: {icon: '🎈', theme: 'infantil', tapIcon: '🚀', tapEnd: '🪐', fl: ['🪐', '👽', '⭐'], confetti: ['#6DFFB0', '#FFD56B', '#7FD0FF', '#FF7EB6', '#B98CFF']},
+  empresa: {icon: '🏆', theme: 'empresa', tapIcon: '🚀', tapEnd: '🌟', fl: ['✨', '⭐', '🏆'], confetti: ['#F3C766', '#7FB6FF', '#FFFFFF', '#9FE0FF', '#C8902E']},
+  concierto: {icon: '🎤', theme: 'concierto', tapIcon: '📣', tapEnd: '🔊', fl: ['🎵', '🎸', '✨'], confetti: ['#FF3D9A', '#00E5FF', '#FFD56B', '#FFFFFF', '#B98CFF']},
 };
+
+/* mensaje de invitación por WhatsApp, distinto para cada evento (incluida la revelación) */
+const WA = {
+  es: {reveal: '💕 ¡{n} te invitan a su revelación de sexo! ¿Niño o niña?', baby: '🧸 ¡{n} te invitan a su baby shower!', boda: '💍 ¡Te invitamos a la boda de {n}!',
+    cumple: '🎂 ¡Te invitamos al cumpleaños de {n}!', infantil: '🎈 ¡Te invitamos al cumpleaños de {n}! Habrá juegos para todos.', empresa: '🏆 ¡Te invitamos a la fiesta de {n}!',
+    concierto: '🎤 ¡Te invitamos al concierto de {n}!', link: '👉 Confirma tu asistencia aquí: {u}'},
+  pt: {reveal: '💕 {n} convidam você para o chá revelação! Menino ou menina?', baby: '🧸 {n} convidam você para o chá de bebê!', boda: '💍 Convidamos você para o casamento de {n}!',
+    cumple: '🎂 Convidamos você para o aniversário de {n}!', infantil: '🎈 Convidamos você para o aniversário de {n}! Vai ter brincadeira para todos.', empresa: '🏆 Convidamos você para a festa da {n}!',
+    concierto: '🎤 Convidamos você para o show de {n}!', link: '👉 Confirme sua presença aqui: {u}'},
+  en: {reveal: '💕 {n} invite you to their gender reveal! Boy or girl?', baby: '🧸 {n} invite you to their baby shower!', boda: "💍 You're invited to the wedding of {n}!",
+    cumple: "🎂 You're invited to {n}'s birthday!", infantil: "🎈 You're invited to {n}'s birthday party! Games for everyone.", empresa: "🏆 You're invited to the {n} party!",
+    concierto: "🎤 You're invited to the {n} concert!", link: '👉 RSVP here: {u}'},
+};
+function waMessage(ev, url, when) {
+  const W = WA[L] || WA.es, ty = W[ev.type] ? ev.type : 'reveal';
+  return [W[ty].replace('{n}', ev.names || ''), when ? '📅 ' + when : '', ev.place ? '📍 ' + ev.place : '', W.link.replace('{u}', url)].filter(Boolean).join('\n');
+}
 
 /* textos por evento */
 const EVT = {
@@ -25,18 +56,24 @@ const EVT = {
     boda: {name: 'Boda', kick: 'Te invitamos a la boda de', title: 'Nuestra boda', honor: 'Nombre de los novios', honorPh: 'Carla y Bruno', wall: 'Escribe un mensaje para los novios', tap: '¡Brindis! Llenen la copa', tapS: 'Toca la copa lo más rápido que puedas', tapDone: '¡Salud por los novios!', welcome: '¡Bienvenido a la boda!'},
     cumple: {name: 'Cumpleaños', kick: 'Te invitamos al cumpleaños de', title: '¡Mi cumpleaños!', honor: 'Nombre del cumpleañero', honorPh: 'Luisa', wall: 'Escribe tu deseo de cumpleaños', tap: '¡Rompan la piñata!', tapS: 'Dale golpes a la piñata tocando rápido', tapDone: '¡La piñata se rompió!', welcome: '¡Bienvenido a la fiesta!'},
     empresa: {name: 'Fiesta de empresa', kick: 'Te invitamos a la fiesta de', title: 'Fiesta de fin de año', honor: 'Nombre de la empresa', honorPh: 'Acme Brasil', wall: 'Reconoce a un compañero', tap: '¡Lancen el cohete del equipo!', tapS: 'Toca rápido para darle potencia a tu equipo', tapDone: '¡Despegamos!', welcome: '¡Bienvenido a la fiesta!'},
+    infantil: {name: 'Cumpleaños infantil', kick: 'Te invitamos al cumpleaños de', title: '¡Mi cumpleaños!', honor: 'Nombre del cumpleañero', honorPh: 'Mateo', wall: 'Mándale un saludo al cumpleañero', tap: '¡Despeguen el cohete!', tapS: 'Toca el cohete lo más rápido que puedas', tapDone: '¡Llegamos a la luna!', welcome: '¡Bienvenido a la fiesta!'},
+    concierto: {name: 'Concierto', kick: 'Te invitamos al concierto de', title: '¡Concierto en vivo!', honor: 'Nombre del artista o banda', honorPh: 'Los Panas', wall: 'Pide tu canción o manda un saludo', tap: '¡Hagan ruido!', tapS: 'Toca rápido para subir el volumen del público', tapDone: '¡El público enloqueció!', welcome: '¡Bienvenido al concierto!'},
   },
   pt: {
     baby: {name: 'Chá de bebê', kick: 'Convidamos você para o nosso', title: 'Chá de bebê', honor: 'Nome dos papais', honorPh: 'Ana e Luís', wall: 'Deixe um conselho para os papais', tap: 'Encham o balão juntos!', tapS: 'Toque no balão o mais rápido que puder', tapDone: 'O balão estourou!', welcome: 'Bem-vindo ao chá de bebê!'},
     boda: {name: 'Casamento', kick: 'Convidamos você para o casamento de', title: 'Nosso casamento', honor: 'Nome dos noivos', honorPh: 'Carla e Bruno', wall: 'Escreva uma mensagem para os noivos', tap: 'Brinde! Encham a taça', tapS: 'Toque na taça o mais rápido que puder', tapDone: 'Saúde aos noivos!', welcome: 'Bem-vindo ao casamento!'},
     cumple: {name: 'Aniversário', kick: 'Convidamos você para o aniversário de', title: 'Meu aniversário!', honor: 'Nome do aniversariante', honorPh: 'Luísa', wall: 'Escreva seu desejo de aniversário', tap: 'Quebrem a piñata!', tapS: 'Bata na piñata tocando rápido', tapDone: 'A piñata quebrou!', welcome: 'Bem-vindo à festa!'},
     empresa: {name: 'Festa da empresa', kick: 'Convidamos você para a festa da', title: 'Festa de fim de ano', honor: 'Nome da empresa', honorPh: 'Acme Brasil', wall: 'Reconheça um colega', tap: 'Lancem o foguete da equipe!', tapS: 'Toque rápido para dar potência à sua equipe', tapDone: 'Decolamos!', welcome: 'Bem-vindo à festa!'},
+    infantil: {name: 'Aniversário infantil', kick: 'Convidamos você para o aniversário de', title: 'Meu aniversário!', honor: 'Nome do aniversariante', honorPh: 'Mateus', wall: 'Mande um recado para o aniversariante', tap: 'Decolem o foguete!', tapS: 'Toque no foguete o mais rápido que puder', tapDone: 'Chegamos à lua!', welcome: 'Bem-vindo à festa!'},
+    concierto: {name: 'Show', kick: 'Convidamos você para o show de', title: 'Show ao vivo!', honor: 'Nome do artista ou banda', honorPh: 'Os Parças', wall: 'Peça sua música ou mande um recado', tap: 'Façam barulho!', tapS: 'Toque rápido para aumentar o volume da galera', tapDone: 'A galera foi à loucura!', welcome: 'Bem-vindo ao show!'},
   },
   en: {
     baby: {name: 'Baby shower', kick: 'You are invited to our', title: 'Baby shower', honor: "Parents' names", honorPh: 'Ana & Luis', wall: 'Leave some advice for the parents', tap: 'Inflate the balloon together!', tapS: 'Tap the balloon as fast as you can', tapDone: 'The balloon popped!', welcome: 'Welcome to the baby shower!'},
     boda: {name: 'Wedding', kick: 'You are invited to the wedding of', title: 'Our wedding', honor: "Couple's names", honorPh: 'Carla & Bruno', wall: 'Write a message for the couple', tap: 'Cheers! Fill the glass', tapS: 'Tap the glass as fast as you can', tapDone: 'Cheers to the couple!', welcome: 'Welcome to the wedding!'},
     cumple: {name: 'Birthday', kick: "You are invited to the birthday of", title: 'My birthday!', honor: "Birthday person's name", honorPh: 'Luisa', wall: 'Write your birthday wish', tap: 'Break the piñata!', tapS: 'Hit the piñata by tapping fast', tapDone: 'The piñata broke!', welcome: 'Welcome to the party!'},
     empresa: {name: 'Company party', kick: 'You are invited to the party of', title: 'Year-end party', honor: 'Company name', honorPh: 'Acme Inc.', wall: 'Give a shout-out to a coworker', tap: "Launch your team's rocket!", tapS: 'Tap fast to power up your team', tapDone: 'Lift-off!', welcome: 'Welcome to the party!'},
+    infantil: {name: "Kids' birthday", kick: 'You are invited to the birthday of', title: 'My birthday!', honor: "Birthday kid's name", honorPh: 'Mateo', wall: 'Send a message to the birthday kid', tap: 'Launch the rocket!', tapS: 'Tap the rocket as fast as you can', tapDone: 'We reached the moon!', welcome: 'Welcome to the party!'},
+    concierto: {name: 'Concert', kick: 'You are invited to the concert of', title: 'Live concert!', honor: 'Artist or band name', honorPh: 'The Buddies', wall: 'Request a song or send a shout-out', tap: 'Make some noise!', tapS: 'Tap fast to turn up the crowd', tapDone: 'The crowd went wild!', welcome: 'Welcome to the concert!'},
   },
 };
 
@@ -49,6 +86,7 @@ const TPL = {
       Q('poll', '¿A quién se parecerá el bebé?', ['A mamá', 'A papá', 'A los abuelos', '¡A nadie, será único!']),
       Q('trivia', '¿Cuántos pañales usa un recién nacido al día, más o menos?', ['2 o 3', '4 o 5', '8 a 12', 'Más de 20'], 2),
       Q('guess', '¿Cuánto pesará el bebé al nacer?', null, null, {unit: 'kg'}),
+      Q('bingo', 'Bingo de regalos: se marca lo que vaya saliendo al abrir los regalos', ['Pañales', 'Biberón', 'Body', 'Toallitas', 'Manta', 'Chupete', 'Peluche', 'Baberos', 'Medias', 'Gorrito', 'Sonajero', 'Crema', 'Termómetro', 'Bañera', 'Cuento', 'Mordedor']),
       Q('poll', '¿Quién va a cambiar más pañales?', ['Mamá', 'Papá']),
       Q('trivia', '¿Qué sentido está MENOS desarrollado al nacer?', ['La vista', 'El oído', 'El olfato', 'El tacto'], 0),
       Q('trivia', '¿Cuántas horas duerme un recién nacido al día?', ['6 a 8', '10 a 12', '14 a 17', '20 a 22'], 2),
@@ -78,7 +116,28 @@ const TPL = {
       Q('trivia', '¿Cuál es el color favorito de {n}?', ['Azul', 'Rojo', 'Verde', 'Morado'], 3, {e: 1}),
       Q('tap', ''), Q('wall', ''),
     ],
-    empresa: [
+    infantil: [
+      Q('trivia', '¿Cuántos años cumple {n}?', ['3', '5', '7', '10'], 1, {e: 1}),
+      Q('poll', '¿Qué superhéroe le gusta más a {n}?', ['Spider-Man', 'Mujer Maravilla', 'Batman', 'Otro'], null, {e: 1}),
+      Q('trivia', '¿Cuál es el planeta más cercano al Sol?', ['Marte', 'Mercurio', 'Venus', 'La Tierra'], 1),
+      Q('bingo', 'Bingo galáctico: marca lo que salga en la pantalla', ['Cohete', 'Luna', 'Estrella', 'Alien', 'Planeta', 'Cometa', 'Astronauta', 'Sol', 'Robot', 'Ovni', 'Telescopio', 'Satélite', 'Meteorito', 'Galaxia', 'Nave', 'Marciano']),
+      Q('trivia', '¿Qué animal hace "muuu"?', ['El perro', 'La vaca', 'El gato', 'El pato'], 1),
+      Q('poll', '¿Cuál es el mejor sabor de torta?', ['Chocolate', 'Vainilla', 'Fresa', 'Arcoíris']),
+      Q('trivia', '¿Cuántas patas tiene una araña?', ['4', '6', '8', '10'], 2),
+      Q('trivia', '¿De qué color es el cielo en un día soleado?', ['Verde', 'Azul', 'Rojo', 'Amarillo'], 1),
+      Q('tap', ''), Q('wall', ''),
+    ],
+    concierto: [
+      Q('poll', '🎵 ¿Qué canción quieres escuchar ahora?', ['Canción 1', 'Canción 2', 'Canción 3', 'Canción 4'], null, {e: 1}),
+      Q('trivia', '¿En qué año empezó {n}?', ['2010', '2015', '2018', '2022'], 2, {e: 1}),
+      Q('poll', '¿De dónde vienes hoy?', ['De cerca', 'De otra ciudad', 'De otro estado', '¡De otro país!']),
+      Q('trivia', '¿Cuántas cuerdas tiene una guitarra normal?', ['4', '5', '6', '8'], 2),
+      Q('guess', '¿Cuántas personas hay hoy en el concierto?', null, null, {unit: '', e: 1}),
+      Q('poll', '🎤 ¿Cuál es la mejor canción de {n}?', ['Canción 1', 'Canción 2', 'Canción 3', 'Canción 4'], null, {e: 1}),
+      Q('trivia', '¿Qué instrumento marca el ritmo en una banda?', ['La flauta', 'La batería', 'El violín', 'El piano'], 1),
+      Q('poll', '🔥 ¿Con qué canción cerramos?', ['Canción 1', 'Canción 2', 'Canción 3'], null, {e: 1}),
+      Q('tap', ''), Q('wall', ''),
+    ],    empresa: [
       Q('trivia', '¿Cuál es el planeta más grande del sistema solar?', ['Saturno', 'Júpiter', 'Neptuno', 'La Tierra'], 1),
       Q('poll', '🏆 Premio de la noche: compañero del año', ['Nombre 1', 'Nombre 2', 'Nombre 3', 'Nombre 4'], null, {e: 1}),
       Q('trivia', '¿Cuántos huesos tiene el cuerpo humano adulto?', ['186', '206', '226', '256'], 1),
@@ -96,6 +155,7 @@ const TPL = {
       Q('poll', 'Com quem o bebê vai se parecer?', ['Com a mamãe', 'Com o papai', 'Com os avós', 'Com ninguém, vai ser único!']),
       Q('trivia', 'Quantas fraldas um recém-nascido usa por dia, mais ou menos?', ['2 ou 3', '4 ou 5', '8 a 12', 'Mais de 20'], 2),
       Q('guess', 'Quanto o bebê vai pesar ao nascer?', null, null, {unit: 'kg'}),
+      Q('bingo', 'Bingo dos presentes: marca o que for saindo ao abrir os presentes', ['Fraldas', 'Mamadeira', 'Body', 'Lenços', 'Manta', 'Chupeta', 'Pelúcia', 'Babadores', 'Meias', 'Touca', 'Chocalho', 'Pomada', 'Termômetro', 'Banheira', 'Livrinho', 'Mordedor']),
       Q('poll', 'Quem vai trocar mais fraldas?', ['Mamãe', 'Papai']),
       Q('trivia', 'Qual sentido é o MENOS desenvolvido ao nascer?', ['A visão', 'A audição', 'O olfato', 'O tato'], 0),
       Q('trivia', 'Quantas horas um recém-nascido dorme por dia?', ['6 a 8', '10 a 12', '14 a 17', '20 a 22'], 2),
@@ -125,7 +185,28 @@ const TPL = {
       Q('trivia', 'Qual é a cor favorita de {n}?', ['Azul', 'Vermelho', 'Verde', 'Roxo'], 3, {e: 1}),
       Q('tap', ''), Q('wall', ''),
     ],
-    empresa: [
+    infantil: [
+      Q('trivia', 'Quantos anos {n} está fazendo?', ['3', '5', '7', '10'], 1, {e: 1}),
+      Q('poll', 'Qual super-herói {n} mais gosta?', ['Homem-Aranha', 'Mulher-Maravilha', 'Batman', 'Outro'], null, {e: 1}),
+      Q('trivia', 'Qual é o planeta mais perto do Sol?', ['Marte', 'Mercúrio', 'Vênus', 'A Terra'], 1),
+      Q('bingo', 'Bingo galáctico: marca o que aparecer na tela', ['Foguete', 'Lua', 'Estrela', 'Alien', 'Planeta', 'Cometa', 'Astronauta', 'Sol', 'Robô', 'Óvni', 'Telescópio', 'Satélite', 'Meteorito', 'Galáxia', 'Nave', 'Marciano']),
+      Q('trivia', 'Qual animal faz "muuu"?', ['O cachorro', 'A vaca', 'O gato', 'O pato'], 1),
+      Q('poll', 'Qual é o melhor sabor de bolo?', ['Chocolate', 'Baunilha', 'Morango', 'Arco-íris']),
+      Q('trivia', 'Quantas patas tem uma aranha?', ['4', '6', '8', '10'], 2),
+      Q('trivia', 'De que cor é o céu num dia de sol?', ['Verde', 'Azul', 'Vermelho', 'Amarelo'], 1),
+      Q('tap', ''), Q('wall', ''),
+    ],
+    concierto: [
+      Q('poll', '🎵 Que música você quer ouvir agora?', ['Música 1', 'Música 2', 'Música 3', 'Música 4'], null, {e: 1}),
+      Q('trivia', 'Em que ano {n} começou?', ['2010', '2015', '2018', '2022'], 2, {e: 1}),
+      Q('poll', 'De onde você veio hoje?', ['De perto', 'De outra cidade', 'De outro estado', 'De outro país!']),
+      Q('trivia', 'Quantas cordas tem um violão comum?', ['4', '5', '6', '8'], 2),
+      Q('guess', 'Quantas pessoas estão no show hoje?', null, null, {unit: '', e: 1}),
+      Q('poll', '🎤 Qual é a melhor música de {n}?', ['Música 1', 'Música 2', 'Música 3', 'Música 4'], null, {e: 1}),
+      Q('trivia', 'Qual instrumento marca o ritmo numa banda?', ['A flauta', 'A bateria', 'O violino', 'O piano'], 1),
+      Q('poll', '🔥 Com qual música a gente fecha?', ['Música 1', 'Música 2', 'Música 3'], null, {e: 1}),
+      Q('tap', ''), Q('wall', ''),
+    ],    empresa: [
       Q('trivia', 'Qual é o maior planeta do sistema solar?', ['Saturno', 'Júpiter', 'Netuno', 'A Terra'], 1),
       Q('poll', '🏆 Prêmio da noite: colega do ano', ['Nome 1', 'Nome 2', 'Nome 3', 'Nome 4'], null, {e: 1}),
       Q('trivia', 'Quantos ossos tem o corpo humano adulto?', ['186', '206', '226', '256'], 1),
@@ -143,6 +224,7 @@ const TPL = {
       Q('poll', 'Who will the baby look like?', ['Mom', 'Dad', 'The grandparents', 'Nobody, totally unique!']),
       Q('trivia', 'Roughly how many diapers does a newborn use per day?', ['2 or 3', '4 or 5', '8 to 12', 'More than 20'], 2),
       Q('guess', 'How much will the baby weigh at birth?', null, null, {unit: 'kg'}),
+      Q('bingo', 'Gift bingo: words get marked as the gifts are opened', ['Diapers', 'Bottle', 'Onesie', 'Wipes', 'Blanket', 'Pacifier', 'Teddy', 'Bibs', 'Socks', 'Beanie', 'Rattle', 'Cream', 'Thermometer', 'Bathtub', 'Storybook', 'Teether']),
       Q('poll', 'Who will change more diapers?', ['Mom', 'Dad']),
       Q('trivia', 'Which sense is the LEAST developed at birth?', ['Sight', 'Hearing', 'Smell', 'Touch'], 0),
       Q('trivia', 'How many hours a day does a newborn sleep?', ['6 to 8', '10 to 12', '14 to 17', '20 to 22'], 2),
@@ -172,7 +254,28 @@ const TPL = {
       Q('trivia', "What is {n}'s favorite color?", ['Blue', 'Red', 'Green', 'Purple'], 3, {e: 1}),
       Q('tap', ''), Q('wall', ''),
     ],
-    empresa: [
+    infantil: [
+      Q('trivia', 'How old is {n} turning?', ['3', '5', '7', '10'], 1, {e: 1}),
+      Q('poll', "Which superhero does {n} like best?", ['Spider-Man', 'Wonder Woman', 'Batman', 'Another one'], null, {e: 1}),
+      Q('trivia', 'Which planet is closest to the Sun?', ['Mars', 'Mercury', 'Venus', 'Earth'], 1),
+      Q('bingo', 'Space bingo: mark what shows up on the screen', ['Rocket', 'Moon', 'Star', 'Alien', 'Planet', 'Comet', 'Astronaut', 'Sun', 'Robot', 'UFO', 'Telescope', 'Satellite', 'Meteor', 'Galaxy', 'Spaceship', 'Martian']),
+      Q('trivia', 'Which animal says "moo"?', ['The dog', 'The cow', 'The cat', 'The duck'], 1),
+      Q('poll', 'What is the best cake flavor?', ['Chocolate', 'Vanilla', 'Strawberry', 'Rainbow']),
+      Q('trivia', 'How many legs does a spider have?', ['4', '6', '8', '10'], 2),
+      Q('trivia', 'What color is the sky on a sunny day?', ['Green', 'Blue', 'Red', 'Yellow'], 1),
+      Q('tap', ''), Q('wall', ''),
+    ],
+    concierto: [
+      Q('poll', '🎵 Which song do you want to hear now?', ['Song 1', 'Song 2', 'Song 3', 'Song 4'], null, {e: 1}),
+      Q('trivia', 'What year did {n} start?', ['2010', '2015', '2018', '2022'], 2, {e: 1}),
+      Q('poll', 'Where did you come from today?', ['Nearby', 'Another city', 'Another state', 'Another country!']),
+      Q('trivia', 'How many strings does a standard guitar have?', ['4', '5', '6', '8'], 2),
+      Q('guess', 'How many people are at the concert today?', null, null, {unit: '', e: 1}),
+      Q('poll', "🎤 What is {n}'s best song?", ['Song 1', 'Song 2', 'Song 3', 'Song 4'], null, {e: 1}),
+      Q('trivia', 'Which instrument keeps the beat in a band?', ['The flute', 'The drums', 'The violin', 'The piano'], 1),
+      Q('poll', '🔥 Which song should we close with?', ['Song 1', 'Song 2', 'Song 3'], null, {e: 1}),
+      Q('tap', ''), Q('wall', ''),
+    ],    empresa: [
       Q('trivia', 'What is the largest planet in the solar system?', ['Saturn', 'Jupiter', 'Neptune', 'Earth'], 1),
       Q('poll', '🏆 Award of the night: coworker of the year', ['Name 1', 'Name 2', 'Name 3', 'Name 4'], null, {e: 1}),
       Q('trivia', 'How many bones does the adult human body have?', ['186', '206', '226', '256'], 1),
@@ -190,6 +293,16 @@ const evText = (type, k) => ((EVT[L] || EVT.es)[type] || EVT.es.baby)[k];
 const fillN = (s, names) => String(s || '').replace(/\{n\}/g, names || '');
 const template = (type, lang) => JSON.parse(JSON.stringify(((TPL[lang] || TPL.es)[type]) || TPL.es.baby));
 const isParty = type => PARTY_TYPES.includes(type);
+/* bingo: cartón de 9 palabras, igual en el celular y en la TV (semilla = invitado + pregunta) */
+function bingoCard(uid, key, n) {
+  let h = 2166136261; for (const ch of uid + '|' + key) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+  const rnd = () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return (h >>> 0) / 4294967296; };
+  const idx = [...Array(n).keys()];
+  for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  return idx.slice(0, 9);
+}
+const BINGO_LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+const bingoHas = (card, drawn) => { const d = new Set(drawn || []); return BINGO_LINES.some(l => l.every(i => card[i] !== undefined && d.has(card[i]))); };
 /* preguntas que se juegan según el plan */
 function playable(qs, paid) {
   const out = []; let n = 0;

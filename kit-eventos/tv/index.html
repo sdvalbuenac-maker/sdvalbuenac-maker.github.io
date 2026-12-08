@@ -99,6 +99,7 @@ body.fs .tvwrap{padding:0}
   <div class="ctrl" id="ctrl">
     <b data-t="ctrlH">Control del anfitrión</b>
     <button id="bNext" class="go"></button>
+    <button id="bDraw" class="go hidden" data-t="xDraw"></button>
     <select id="prog"></select>
     <button id="bRank" data-t="xRank"></button>
     <button id="bRaffle" data-t="xRaffle"></button>
@@ -118,7 +119,7 @@ body.fs .tvwrap{padding:0}
 <script src="../js/qr.js"></script>
 <script src="../js/fx.js"></script>
 <script type="module">
-import {db, doc, getDoc, setDoc, updateDoc, onSnapshot, collection, serverTimestamp, onUser, googleLogin, eventId, inviteUrl, roomUrl, FREE_LIMIT} from '../js/fb.js';
+import {db, doc, getDoc, setDoc, updateDoc, onSnapshot, collection, serverTimestamp, onUser, googleLogin, loginReturn, loginError, eventId, inviteUrl, roomUrl, FREE_LIMIT} from '../js/fb.js';
 
 const $ = id => document.getElementById(id);
 const ID = eventId();
@@ -129,7 +130,8 @@ const ms = ts => ts && ts.toMillis ? ts.toMillis() : (typeof ts === 'number' ? t
 
 /* ---------- acceso: solo el dueño ---------- */
 function gate(h, s, btn) { $('room').classList.add('hidden'); $('gate').classList.remove('hidden'); $('gateH').textContent = h; $('gateS').textContent = s; $('gateBtn').classList.toggle('hidden', !btn); }
-$('gateBtn').onclick = () => googleLogin().catch(e => $('gateS').textContent = e.message || e);
+$('gateBtn').onclick = () => googleLogin().catch(e => { const m = loginError(e); if (m) $('gateS').textContent = m; });
+loginReturn().then(e => { const m = e && loginError(e); if (m) $('gateS').textContent = m; });
 onUser(async u => {
   if (!ID) return gate(t('notFound'), '', false);
   if (!u || u.isAnonymous) return gate(t('pLoginH'), t('onlyOwner'), true);
@@ -152,7 +154,7 @@ let skyDone = '';
 function sky() {
   if (!ev || skyDone === ev.type) return; skyDone = ev.type; const s = $('psky'); s.innerHTML = '';
   for (let i = 0; i < 40; i++) { const d = document.createElement('i'); d.className = 'st'; d.style.left = Math.random() * 100 + '%'; d.style.top = Math.random() * 100 + '%'; d.style.animationDelay = -Math.random() * 3 + 's'; s.appendChild(d); }
-  const fl = {baby: ['🎈', '🍼', '🧸'], boda: ['🤍', '✨', '🕊️'], cumple: ['🎈', '🎉', '⭐'], empresa: ['✨', '⭐', '🏆']}[ev.type];
+  const fl = (EV[ev.type] || EV.cumple).fl;
   for (let i = 0; i < 7; i++) { const d = document.createElement('div'); d.className = 'fl'; d.textContent = fl[i % 3]; d.style.left = (5 + i * 13) + '%'; d.style.animationDuration = (16 + i * 3) + 's'; d.style.animationDelay = -i * 4 + 's'; s.appendChild(d); }
 }
 
@@ -162,7 +164,7 @@ function room() { const r = guests.filter(g => g.inRoom).sort((a, b) => ms(a.joi
 const setLive = d => updateDoc(doc(db, 'events', ID, 'live', 'state'), d);
 const nameOf = uid => (guests.find(g => g.uid === uid) || {}).name || '—';
 const teamOf = uid => (guests.find(g => g.uid === uid) || {}).team || '';
-const kname = k => t({trivia: 'kTrivia', poll: 'kPoll', guess: 'kGuess', tap: 'kTap', wall: 'kWall'}[k]);
+const kname = k => t({trivia: 'kTrivia', poll: 'kPoll', guess: 'kGuess', bingo: 'kBingo', tap: 'kTap', wall: 'kWall'}[k]);
 const fmtN = v => (Math.round(v * 100) / 100).toLocaleString(t('dateFmt'));
 function ranking() {
   const inRoom = new Set(room().map(g => g.uid));
@@ -182,6 +184,9 @@ function fillProg() {
 /* ---------- control ---------- */
 SFX.init && document.addEventListener('click', () => { try { SFX.init(); } catch (e) {} }, {once: true});
 $('bNext').onclick = next;
+$('bDraw').onclick = () => { if (!live || live.stage !== 'q' || !live.q || live.q.k !== 'bingo') return;
+  const dr = live.drawn || [], left = (live.q.o || []).map((_, i) => i).filter(i => !dr.includes(i)); if (!left.length) return;
+  setLive({drawn: [...dr, left[Math.floor(Math.random() * left.length)]]}); SFX.pop(); };
 $('prog').onchange = e => startItem(+e.target.value);
 $('bRank').onclick = () => setLive({stage: 'rank'});
 $('bEnd').onclick = () => setLive({stage: 'podium'});
@@ -209,7 +214,7 @@ function startItem(i) {
   if (it.k === 'tap') return setLive({stage: 'tap', pi: i, tapKey: key, tapStart: serverTimestamp(), tapDur: 25, goal: Math.max(80, room().length * 30), tapTot: 0, mvp: null});
   if (it.k === 'wall') return setLive({stage: 'wall', pi: i, wallSince: Date.now()});
   const q = {k: it.k, q: fillN(it.q, ev.names), o: (it.o || []).map(o => fillN(o, ev.names)), unit: it.unit || ''};
-  setLive({stage: 'q', pi: i, qKey: key, q, qStart: serverTimestamp(), qDur: it.k === 'guess' ? 30 : 20, ans: null, stats: null});
+  setLive({stage: 'q', pi: i, qKey: key, q, qStart: serverTimestamp(), qDur: it.k === 'guess' ? 30 : it.k === 'bingo' ? 0 : 20, ans: null, stats: null, drawn: []});
 }
 let revealing = '';
 async function doReveal() {
@@ -219,7 +224,10 @@ async function doReveal() {
   const ans = room().filter(g => g.ansQ === live.qKey && g.ans !== undefined && g.ans !== null);
   const pts = {...(scores.pts || {})}, last = {}; const add = (u, p) => { pts[u] = (pts[u] || 0) + p; last[u] = p; };
   const stats = {n: ans.length};
-  if (it.k === 'guess') {
+  if (it.k === 'bingo') {   /* solo cuenta el bingo si el cartón de verdad tiene una línea con las palabras que salieron */
+    const ok = ans.filter(g => bingoHas(bingoCard(g.uid, live.qKey, (live.q.o || []).length), live.drawn)).sort((a, b) => ms(a.ansAt) - ms(b.ansAt));
+    stats.win = ok.slice(0, 3).map((g, i) => { add(g.uid, [800, 500, 300][i]); return {n: g.name}; }); ok.slice(3).forEach(g => add(g.uid, 100));
+  } else if (it.k === 'guess') {
     const vals = ans.map(g => +g.ans).filter(v => isFinite(v));
     stats.avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
     const real = (it.a === null || it.a === undefined || it.a === '') ? null : +it.a;
@@ -235,7 +243,7 @@ async function doReveal() {
     else ans.forEach(g => add(g.uid, 100));
   }
   await setDoc(doc(db, 'events', ID, 'live', 'scores'), {pts, last, key: live.qKey});
-  setLive({stage: 'reveal', ans: it.k === 'poll' ? null : (it.k === 'guess' ? stats.real : it.a), stats});
+  setLive({stage: 'reveal', ans: it.k === 'poll' || it.k === 'bingo' ? null : (it.k === 'guess' ? stats.real : (it.a ?? null)), stats});
 }
 let finishing = '';
 async function finishTap() {
@@ -260,6 +268,7 @@ function renderAll(force) {
   $('bNext').textContent = t(st === 'lobby' ? 'xStart' : st === 'q' ? 'xReveal' : 'xNext');
   $('bNext').disabled = st === 'podium' || (!prog.length);
   $('bRaffle').disabled = !r.length;
+  $('bDraw').classList.toggle('hidden', !(st === 'q' && live.q && live.q.k === 'bingo'));
   if (pi >= 0 && pi < prog.length) $('prog').value = pi;
   $('now').textContent = t('xNow', {s: st === 'q' || st === 'reveal' ? `${pi + 1}. ${kname(it ? it.k : 'trivia')}` : ({lobby: 'Lobby', rank: t('xRank'), tap: t('kTap'), tapdone: t('kTap'), wall: t('kWall'), raffle: t('xRaffle'), podium: t('xEnd')}[st] || st)});
   const key = st + ':' + (live.qKey || '') + ':' + (live.tapKey || '') + ':' + (live.raffleAt || '');
@@ -280,10 +289,17 @@ function renderQ(entering, prev) {
   $('qKind').textContent = kname(q.k); $('qNum').textContent = t('xQof', {a: live.pi + 1, b: prog.length});
   $('qText').textContent = q.q + (q.unit ? ` (${q.unit})` : '');
   const ans = room().filter(g => g.ansQ === live.qKey);
-  $('qAnswered').textContent = live.stage === 'q' ? t('xAnswered', {n: ans.length}) : '';
+  $('qAnswered').textContent = live.stage === 'q' ? (q.k === 'bingo' ? (ans.length ? t('xBingoW') + ' ' + ans.sort((a, b) => ms(a.ansAt) - ms(b.ansAt)).map(g => g.name).join(', ') : t('xBingoS')) : t('xAnswered', {n: ans.length})) : '';
+  $('bDraw').classList.toggle('hidden', !(live.stage === 'q' && q.k === 'bingo'));
   ans.forEach(g => { const k = live.qKey + g.uid; if (!seen.has(k)) { seen.add(k); if (live.stage === 'q') SFX.pop(); } });
   const rev = live.stage === 'reveal', S = live.stats || {};
-  if (q.k === 'guess') {
+  if (q.k === 'bingo') {
+    $('qOpts').classList.add('hidden'); $('qGuess').classList.remove('hidden');
+    const dr = live.drawn || [], o = q.o || [], lastW = dr.length ? o[dr[dr.length - 1]] : '🎱';
+    $('qGuess').innerHTML = rev
+      ? `<div class="ts">${t('xBingoW')}</div><div class="guesslist">${(S.win || []).map((c, i) => `<div>${['🥇', '🥈', '🥉'][i]} ${esc(c.n)}</div>`).join('') || `<div>${t('xNoAns')}</div>`}</div>`
+      : `<div class="bgo-last">${esc(lastW)}</div><div class="ts">${t('xDrawn', {n: dr.length + ' / ' + o.length})}</div><div class="bgo-drawn">${o.map((w, i) => `<span class="${dr.includes(i) ? 'on' : ''}">${esc(w)}</span>`).join('')}</div>`;
+  } else if (q.k === 'guess') {
     $('qOpts').classList.add('hidden'); $('qGuess').classList.remove('hidden');
     if (!rev) $('qGuess').innerHTML = `<div class="guessbig">?</div>`;
     else { const u = q.unit ? ' ' + esc(q.unit) : '';
@@ -300,9 +316,10 @@ function renderQ(entering, prev) {
       el.querySelector('.bar').style.width = rev ? Math.round((c[i] || 0) / tot * 100) + '%' : '0';
       el.querySelector('b').textContent = rev ? `${c[i] || 0}` : ''; });
   }
-  if (entering && rev && prev) { if (q.k === 'trivia' || (q.k === 'guess' && S.real !== null)) { confetti(EV[ev.type].confetti, 120); SFX.fanfare(); } else SFX.sparkle(); }
+  if (entering && rev && prev) { if (q.k === 'trivia' || q.k === 'bingo' || (q.k === 'guess' && S.real !== null)) { confetti(EV[ev.type].confetti, 120); SFX.fanfare(); } else SFX.sparkle(); }
   clearInterval(timer);
-  if (live.stage === 'q') {
+  if (live.stage === 'q' && q.k === 'bingo') $('qTimer').classList.add('hidden');
+  else if (live.stage === 'q') {
     const tick = () => { const left = Math.max(0, (ms(live.qStart) + (live.qDur || 20) * 1000) - Date.now());
       $('qSec').textContent = Math.ceil(left / 1000); $('qTimer').style.setProperty('--p', left / ((live.qDur || 20) * 1000));
       if (left <= 5000 && left > 0 && Math.ceil(left / 1000) !== tick.l) { tick.l = Math.ceil(left / 1000); SFX.tick(); }

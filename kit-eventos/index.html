@@ -41,11 +41,11 @@ main{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:30px 18px
 .plan li:before{content:'✓';position:absolute;left:0;top:6px;font-weight:700;color:#3aa66b}
 .plan a{text-align:center;padding:14px;border-radius:16px;font-weight:700;text-decoration:none;background:#fff;color:var(--ink);box-shadow:0 0 0 2px #EADFE6 inset}
 .plan.pro a{background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#5b4413;box-shadow:none}
-.types{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
+.types{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:16px}
 .types a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px;border-radius:18px;background:#fff;box-shadow:0 0 0 2px #EADFE6 inset;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;text-align:center;transition:transform .2s,box-shadow .2s}
 .types a:hover{transform:translateY(-3px);box-shadow:0 0 0 2px var(--gold) inset,0 10px 24px rgba(90,74,99,.12)}
 .types a span{font-size:34px}
-@media(max-width:720px){.types{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){.types{grid-template-columns:repeat(4,1fr)}}.types a{min-height:104px;justify-content:center}
 footer{text-align:center;font-size:13px;color:var(--ink-s);margin-top:34px}
 footer a{color:inherit}
 @media(max-width:720px){.steps,.plans{grid-template-columns:1fr}.sec{padding:22px}}
@@ -83,7 +83,9 @@ footer a{color:inherit}
       <a href="panel/?type=baby"><span>🧸</span><b data-t="tyBaby">Baby shower</b></a>
       <a href="panel/?type=boda"><span>💍</span><b data-t="tyBoda">Boda</b></a>
       <a href="panel/?type=cumple"><span>🎂</span><b data-t="tyCumple">Cumpleaños</b></a>
+      <a href="panel/?type=infantil"><span>🎈</span><b data-t="tyInfantil">Infantil</b></a>
       <a href="panel/?type=empresa"><span>🏆</span><b data-t="tyEmpresa">Empresa</b></a>
+      <a href="panel/?type=concierto"><span>🎤</span><b data-t="tyConcierto">Concierto</b></a>
     </div>
     <p style="text-align:center;margin-top:16px"><a href="guia/juegos/" style="color:var(--ink);font-weight:600" data-t="gGuide"></a></p>
   </section>
