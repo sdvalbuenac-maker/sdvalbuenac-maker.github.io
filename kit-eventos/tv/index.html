@@ -143,6 +143,8 @@ onUser(async u => {
   const url = inviteUrl(ID, s.data().type) + '&live=1';
   $('qrBox').innerHTML = vrfQR.svg(url, {color: '#1b1838', margin: 0}); $('qrCode').textContent = t('scanJoin') + ' · ' + ID;
   onSnapshot(doc(db, 'events', ID), x => { ev = x.data(); document.body.className = 'party tvpage th-' + EV[ev.type].theme + (document.body.classList.contains('fs') ? ' fs' : '');
+    /* la pantalla habla el idioma del evento, salvo que el anfitrión haya elegido otro */
+    if (!window._lgDone) { window._lgDone = 1; if (ev.lang && ev.lang !== L && !localStorage.getItem('vrf_lang')) { L = ev.lang; relang(); } }
     $('freemark').classList.toggle('hidden', !!ev.paid); sky(); prog = playable(qs, ev.paid); fillProg(); renderAll(true); });
   onSnapshot(doc(db, 'events', ID, 'private', 'games'), x => { qs = (x.data() || {}).qs || []; prog = playable(qs, ev && ev.paid); fillProg(); renderAll(); });
   onSnapshot(collection(db, 'events', ID, 'guests'), x => { guests = x.docs.map(d => ({uid: d.id, ...d.data({serverTimestamps: 'estimate'})})); renderAll(); });
