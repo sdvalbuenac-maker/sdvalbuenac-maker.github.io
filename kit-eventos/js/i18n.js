@@ -162,7 +162,8 @@ Object.assign(T.en,{tyInfantil:'Kids',tyConcierto:'Concert',kBingo:'Bingo',fMesa
  revGamesH:'Your gender reveal games',revGames1:'🗳️ Live vote: boy or girl? Each guest votes from their phone',revGames2:'⏱️ Countdown on the TV and reveal with confetti and music',revGames3:'🎁 Prize draw among those who guessed right',
  inApp:"You're inside WhatsApp/Instagram. Google doesn't allow signing in here: open this link in Chrome or Safari.",inAppCopy:'Copy link',inAppCopied:'Copied! Paste it in Chrome or Safari',loginRetry:'Try again',loginWait:'Coming back from Google…'});
 
-let L=localStorage.getItem('vrf_lang')||'es'; if(!T[L])L='es';
+/* primera visita: navegador en portugués → portugués (Brasil); si no, español */
+let L=localStorage.getItem('vrf_lang')||(/^pt/i.test(navigator.language||'')?'pt':'es'); if(!T[L])L='es';
 const t=(k,v={})=>(T[L][k]??T.es[k]??k).replace(/\{(\w)\}/g,(_,x)=>v[x]??'');
 /* aplica textos a [data-t] / [data-ph] y conecta el selector .langs; onChange se llama al cambiar */
 function i18nInit(onChange){
